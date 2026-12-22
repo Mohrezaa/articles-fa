@@ -57,6 +57,10 @@ def md_to_html(body):
         if not line.strip():
             i += 1
             continue
+        if line.strip().startswith("<"):
+            out.append(line.strip())
+            i += 1
+            continue
         img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", line.strip())
         if img:
             alt, src = img.group(1).strip(), img.group(2).strip()
@@ -206,7 +210,7 @@ def card(a, prefix=""):
     return f'''<article class="card" data-category="{html.escape(a['category'])}"
   data-search="{html.escape(a['title'] + ' ' + a['excerpt'] + ' ' + ' '.join(a['tags']))}">
   <a class="card-cover" href="{prefix}articles/{a['slug']}/index.html">
-    <img src="{prefix}articles/{a['slug']}/cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}" loading="lazy">
+    <img src="{prefix}articles/{a['slug']}/{a.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}" loading="lazy">
   </a>
   <div class="card-body">
     <div class="card-meta"><span class="chip">{html.escape(a['category'])}</span>
@@ -232,7 +236,10 @@ def build():
         meta.setdefault("date", "")
         meta.setdefault("excerpt", "")
         meta.setdefault("title", meta["slug"])
-        words = len(re.findall(r"\S+", re.sub(r"[#>*`\-]", " ", body)))
+        plain = re.sub(r"<[^>]+>", " ", body)
+        plain = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", plain)
+        plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", plain)
+        words = len(re.findall(r"\S+", re.sub(r"[#>*`\-]", " ", plain)))
         meta["reading"] = int(meta["reading"]) if meta.get("reading","").isdigit() else max(1, round(words / 170))
         meta.setdefault("author", AUTHOR)
         meta["html"], meta["toc"] = md_to_html(body)
@@ -253,7 +260,7 @@ def build():
         for c in categories
     )
     index = head(f"{SITE_TITLE} | {TAGLINE}", f"{TAGLINE} — مقاله‌های خواندنی و کاربردی از {AUTHOR}",
-                 BASE_URL + "/", BASE_URL + f"/articles/{featured['slug']}/cover.svg", "")
+                 BASE_URL + "/", BASE_URL + f"/articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}", "")
     index += f'''<main>
 <section class="hero">
   <p class="eyebrow">{SITE_TITLE}</p>
@@ -266,7 +273,7 @@ def build():
   <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
   <div class="featured-card">
     <a href="articles/{featured['slug']}/index.html">
-      <img src="articles/{featured['slug']}/cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(featured['title'])}"></a>
+      <img src="articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(featured['title'])}"></a>
     <div>
       <div class="card-meta"><span class="chip">{html.escape(featured['category'])}</span>
       <span>{fa_num(featured['reading'])} دقیقه مطالعه</span><span>{html.escape(featured['date'])}</span></div>
@@ -300,8 +307,9 @@ def build():
     for idx, a in enumerate(articles):
         out_dir = os.path.join(ROOT, "articles", a["slug"])
         os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "cover.svg"), "w", encoding="utf-8") as f:
-            f.write(cover_svg(a["slug"]))
+        if not a.get("cover"):
+            with open(os.path.join(out_dir, "cover.svg"), "w", encoding="utf-8") as f:
+                f.write(cover_svg(a["slug"]))
         url = f"{BASE_URL}/articles/{a['slug']}/"
         toc_items = "".join(
             f'<li class="toc-l{level}"><a href="#{hid}">{html.escape(text)}</a></li>'
@@ -318,14 +326,14 @@ def build():
         if next_a:
             nav += f'<a class="pn" href="../{next_a["slug"]}/index.html">مقاله‌ی بعدی ←<br><strong>{html.escape(next_a["title"])}</strong></a>'
         page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
-                    f"{BASE_URL}/articles/{a['slug']}/cover.svg", "../../")
+                    f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}", "../../")
         page += f'''<div id="progress"></div>
 <main class="article-wrap">
 <article class="article">
   <div class="card-meta center"><span class="chip">{html.escape(a['category'])}</span></div>
   <h1>{html.escape(a['title'])}</h1>
   <p class="lede">{html.escape(a['excerpt'])}</p>
-  <img class="cover" src="cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}">
+  <img class="cover" src="{a.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}">
   <div class="byline">
     <span>✍️ نویسنده: <strong>{html.escape(a['author'])}</strong></span>
     <span>🗓️ {html.escape(a['date'])}</span>
@@ -366,7 +374,7 @@ def build():
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
     nf = head(f"صفحه پیدا نشد | {SITE_TITLE}", "این صفحه وجود ندارد.", BASE_URL + "/404.html",
-              BASE_URL + f"/articles/{featured['slug']}/cover.svg", "/articles-fa/")
+              BASE_URL + f"/articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}", "/articles-fa/")
     nf += '''<main class="center not-found">
 <h1>۴۰۴</h1><p>این صفحه پیدا نشد؛ شاید آدرسش عوض شده باشد.</p>
 <p><a class="btn" href="/articles-fa/index.html">بازگشت به صفحه‌ی اصلی ←</a></p></main>
