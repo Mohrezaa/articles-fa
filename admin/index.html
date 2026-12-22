@@ -300,7 +300,7 @@ img.author-avatar-preview{background:var(--surface-soft)}
           <input id="f-slug" type="text" dir="ltr">
           <span class="hint" id="slug-hint"></span></label>
         <label class="field"><span>دسته‌بندی</span><input id="f-category" type="text" list="category-list"><datalist id="category-list"></datalist></label>
-        <label class="field"><span>تاریخ انتشار (شمسی)</span><input id="f-date" type="text" placeholder="۱ دی ۱۴۰۴"></label>
+        <label class="field"><span>تاریخ انتشار (شمسی)</span><input id="f-date" type="text" placeholder="۱ دی ۱۴۰۵"></label>
         <label class="field"><span>نویسنده</span><input id="f-author" type="text"></label>
         <label class="field"><span>ترتیب نمایش در فهرست</span><input id="f-order" type="text" dir="ltr" inputmode="numeric">
           <span class="hint">عدد کوچک‌تر یعنی بالاتر در فهرست صفحه‌ی اصلی.</span></label>
@@ -1446,7 +1446,7 @@ function blockBodyHtml(b){
           ${fld("authorName","نام نویسنده",b.authorName,"نام نویسنده‌ی مقاله")}
           ${fld("handle","شناسه‌ی نویسنده (اختیاری)",b.handle?"@"+b.handle.replace(/^@/,""):"","@example",'dir="ltr" style="text-align:left"')}
           ${fld("translator","نام مترجم (اختیاری)",b.translator,"اگر مقاله ترجمه است")}
-          ${fld("date","تاریخ انتشار",b.date,"۱ دی ۱۴۰۴")}
+          ${fld("date","تاریخ انتشار",b.date,"۱ دی ۱۴۰۵")}
           ${fld("reading","زمان مطالعه (دقیقه)",b.reading?faNum(faToEnDigits(b.reading)):"","خالی = خودکار",'inputmode="numeric"')}
         </div>
         <p class="muted small" style="margin:.2rem 0 0">این مشخصات بالای مقاله دیده می‌شود و با فرم مشخصات بالای صفحه یکی است؛

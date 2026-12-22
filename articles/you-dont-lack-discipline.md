@@ -2,7 +2,7 @@
 title: مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید
 slug: you-dont-lack-discipline
 category: تغییر رفتار و روان‌شناسی
-date: ۱ دی ۱۴۰۴
+date: ۱ دی ۱۴۰۵
 excerpt: اگر مدام شروع می‌کنید و رها می‌کنید، مشکل اغلب انضباط نیست؛ پنج الگوی محافظت و برنامه‌ی ۱۴روزه‌ی بررسی و تغییر الگو
 tags: انضباط, خودناتوان‌سازی, اجتناب, اهمال‌کاری, روان‌شناسی, توسعه فردی
 featured: false
@@ -53,7 +53,7 @@ og_image: cover.jpg
 <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
 <span><strong>نویسنده:</strong> سم اسمیت (Sam Smith) ‏@FitWithDrSam</span>
 <span><strong>ترجمه:</strong> سید محمدرضا جلالی خیرآبادی</span>
-<span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۴</span>
+<span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۵</span>
 <span><strong>زمان مطالعه:</strong> حدود ۳۲ دقیقه</span>
 </div>
 <div class="article-toolbar">

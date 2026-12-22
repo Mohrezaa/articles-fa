@@ -2,7 +2,7 @@
 title: تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها
 slug: first-principles-thinking
 category: تفکر و توسعه‌ی فردی
-date: ۱ دی ۱۴۰۴
+date: ۱ دی ۱۴۰۵
 excerpt: مقاله‌ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها
 tags: تفکر اصول اولیه, حل مسئله, توسعه فردی, یادگیری, تصمیم‌گیری
 featured: false
@@ -53,7 +53,7 @@ og_image: cover.svg
 <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
 <span><strong>نویسنده:</strong> charu</span>
 <span><strong>ترجمه:</strong> سید محمدرضا جلالی</span>
-<span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۴</span>
+<span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۵</span>
 <span><strong>زمان مطالعه:</strong> حدود ۱۷ دقیقه</span>
 </div>
 <div class="article-toolbar">

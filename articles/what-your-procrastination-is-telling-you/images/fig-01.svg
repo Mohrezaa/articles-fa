@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="چرخه‌ی اجتناب با پیکان‌های برچسب‌دار: تکلیف احساس بد می‌سازد، اجتناب آرامش فوری می‌دهد و احساس گناه تکلیف را سنگین‌تر برمی‌گرداند">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="چرخه‌ی اجتناب با پیکان‌های برچسب‌دار: کار احساس بد می‌سازد، اجتناب آسودگی فوری می‌دهد و احساس گناه کار را سنگین‌تر برمی‌گرداند">
 <rect width="800" height="480" fill="#fbfaf7"/>
 <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker><marker id="ahd" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2f36"/></marker></defs>
 <text x="760" y="44" text-anchor="end" font-size="23" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >چرخه‌ی اجتناب — پیکان‌ها را به ترتیب شماره دنبال کنید</text>
 <rect x="310" y="62" width="180" height="54" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/>
-<text x="400" y="97" text-anchor="middle" font-size="21" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >تکلیف</text>
+<text x="400" y="97" text-anchor="middle" font-size="21" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >کار</text>
 <circle cx="490" cy="62" r="15" fill="#b91c1c"/><text x="490" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Vazirmatn,Tahoma,sans-serif" >۱</text>
 <rect x="520" y="200" width="200" height="72" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/>
 <text x="620" y="230" text-anchor="middle" font-size="19" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >احساس بد</text>
@@ -13,7 +13,7 @@
 <text x="400" y="387" text-anchor="middle" font-size="21" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >اجتناب</text>
 <circle cx="490" cy="352" r="15" fill="#b91c1c"/><text x="490" y="358" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Vazirmatn,Tahoma,sans-serif" >۳</text>
 <rect x="80" y="200" width="200" height="72" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/>
-<text x="180" y="230" text-anchor="middle" font-size="19" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >آرامشِ همین حالا</text>
+<text x="180" y="230" text-anchor="middle" font-size="19" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >آسودگی همین حالا</text>
 <text x="180" y="256" text-anchor="middle" font-size="17" font-weight="400" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >احساس گناهِ بعداً</text>
 <circle cx="280" cy="200" r="15" fill="#b91c1c"/><text x="280" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Vazirmatn,Tahoma,sans-serif" >۴</text>
 <path d="M495,92 C560,120 600,155 612,194" stroke="#b91c1c" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
@@ -21,9 +21,9 @@
 <path d="M545,272 C520,310 505,330 496,348" stroke="#b91c1c" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
 <rect x="380" y="301" width="145" height="30" rx="7" fill="#fbfaf7"/><text x="452" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >فرار از این حس</text>
 <path d="M305,380 C255,345 220,310 202,278" stroke="#b91c1c" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
-<rect x="126" y="331" width="172" height="30" rx="7" fill="#fbfaf7"/><text x="212" y="352" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >آرامش فوری می‌دهد</text>
+<rect x="126" y="331" width="172" height="30" rx="7" fill="#fbfaf7"/><text x="212" y="352" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >آسودگی فوری می‌دهد</text>
 <path d="M175,194 C210,150 265,118 304,100" stroke="#b91c1c" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
-<rect x="124" y="107" width="145" height="30" rx="7" fill="#fbfaf7"/><text x="196" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >گناه، تکلیف را</text>
+<rect x="124" y="107" width="145" height="30" rx="7" fill="#fbfaf7"/><text x="196" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >گناه، کار را</text>
 <rect x="96" y="131" width="200" height="30" rx="7" fill="#fbfaf7"/><text x="196" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >سنگین‌تر برمی‌گرداند</text>
 <text x="400" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif" >و چرخه از نو</text>
 <text x="400" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif" >شروع می‌شود</text>
