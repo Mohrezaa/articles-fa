@@ -3,11 +3,11 @@ title: تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها
 slug: first-principles-thinking
 category: تفکر و توسعه‌ی فردی
 date: ۱ دی ۱۴۰۴
-excerpt: ترجمه‌ی کامل و روان فارسی مقاله‌ی charu درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها، با نمودارها و توضیح‌های تکمیلی.
+excerpt: مقاله ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها
 tags: تفکر اصول اولیه, حل مسئله, توسعه فردی, یادگیری, تصمیم‌گیری
 featured: false
 order: 05
-author: charu (@charureadss)
+author: Mohreza
 cover: cover.svg
 format: html
 layout: rich
@@ -15,6 +15,7 @@ seo_title: تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ه�
 og_description: چطور از پاسخ‌های قرضی عبور کنیم، مسئله را تا حقیقت‌های بنیادین باز کنیم و راه‌حل را از نو و با آزمایش‌های کوچک بسازیم.
 og_image: cover.svg
 ---
+
 <header class="topbar">
 <div class="topbar-inner">
 <a aria-label="بازگشت به همه مقالات" class="back-link" href="../../index.html">
@@ -51,7 +52,7 @@ og_image: cover.svg
 <p style="font-size:1.15rem;color:var(--text-muted);margin-bottom:18px;">شانزده گام برای فکرکردن از پایه</p>
 <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
 <span><strong>نویسنده:</strong> charu (<a class="ltr" href="https://x.com/charureadss" rel="noopener" target="_blank">@charureadss</a>)</span>
-<span><strong>ترجمه:</strong> سید محمدرضا جلالی خیرآبادی</span>
+<span><strong>ترجمه:</strong> سید محمدرضا جلالی </span>
 <span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۴</span>
 <span><strong>زمان مطالعه:</strong> حدود ۱۶ دقیقه</span>
 </div>
@@ -234,6 +235,6 @@ og_image: cover.svg
 <a class="btn" href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">مطالعه‌ی نسخه‌ی اصلی در X</a>
 </div>
 </div>
-<div class="translator-credit"><strong>نویسنده: charu (<span class="ltr">@charureadss</span>)</strong> — ترجمه با اجازه‌ی نویسنده منتشر شده است؛ <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">متن اصلی در X</a>. مترجم: سید محمدرضا جلالی خیرآبادی</div></article>
+<div class="translator-credit"><strong>نویسنده: charu (<span class="ltr">@charureadss</span>)</strong> — ترجمه با اجازه‌ی نویسنده منتشر شده است؛ <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">متن اصلی در X</a>. مترجم: سید محمدرضا جلالی </div></article>
 </main>
 <div class="toast" id="toast">لینک مقاله کپی شد ✓</div>
