@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="برنامه‌ی اگر آنگاه: اگر بعد از صبحانه، آنگاه ۲۰۰ کلمه می‌نویسم">
-<rect width="800" height="450" fill="#fbfaf7"/>
-<text x="760" y="60" text-anchor="end" font-size="27" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">برنامه‌ی اگر ـ آنگاه</text><text x="400" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">نشانه، خودش یادآوری می‌کند</text><rect x="470" y="160" width="240" height="96" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/><text x="590" y="198" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">اگر</text><text x="590" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">بعد از صبحانه</text><rect x="90" y="160" width="240" height="96" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/><text x="210" y="198" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">آنگاه</text><text x="210" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">۲۰۰ کلمه می‌نویسم</text><defs><marker id="ah95926" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker></defs><path d="M465,208 L338,208" stroke="#b91c1c" stroke-width="2.5" fill="none" marker-end="url(#ah95926)"/><text x="400" y="330" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">نشانه‌ی مشخص + اقدام مشخص + دوز کوچک</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="نمودار برنامه‌ی اگر آنگاه: جعبه‌ی راست نشانه و جعبه‌ی چپ اقدام کوچک">
+<rect width="800" height="500" fill="#fbfaf7"/>
+<defs><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker></defs>
+<text x="760" y="52" text-anchor="end" font-size="27" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">برنامه‌ی اگر ـ آنگاه</text>
+<text x="760" y="86" text-anchor="end" font-size="17" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">از راست به چپ بخوانید: نشانه، خودش یادآوری می‌کند</text>
+<rect x="460" y="150" width="280" height="130" rx="12" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<text x="600" y="190" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">اگر — نشانه</text>
+<text x="600" y="228" text-anchor="middle" font-size="22" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">بعد از صبحانه</text>
+<text x="600" y="260" text-anchor="middle" font-size="15" font-weight="400" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">رویدادی که حتماً اتفاق می‌افتد</text>
+<rect x="60" y="150" width="280" height="130" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="200" y="190" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">آنگاه — اقدام</text>
+<text x="200" y="228" text-anchor="middle" font-size="22" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">۲۰۰ کلمه می‌نویسم</text>
+<text x="200" y="260" text-anchor="middle" font-size="15" font-weight="400" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">اقدام کوچک و مشخص</text>
+<path d="M452,215 L348,215" stroke="#b91c1c" stroke-width="3" fill="none" marker-end="url(#ahr)"/>
+<rect x="322" y="112" width="156" height="30" rx="7" fill="#fbfaf7"/>
+<text x="400" y="133" text-anchor="middle" font-size="15" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">شروع خودکار اقدام</text>
+<line x1="400" y1="142" x2="400" y2="205" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="495" y="330" width="160" height="46" rx="23" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<text x="575" y="360" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">نشانه‌ی مشخص</text>
+<rect x="320" y="330" width="160" height="46" rx="23" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<text x="400" y="360" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">اقدام مشخص</text>
+<rect x="145" y="330" width="160" height="46" rx="23" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<text x="225" y="360" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">دوز کوچک</text>
+<text x="487" y="362" text-anchor="middle" font-size="22" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">+</text>
+<text x="312" y="362" text-anchor="middle" font-size="22" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">+</text>
+<text x="400" y="426" text-anchor="middle" font-size="16" font-weight="400" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">تصمیم را نسخه‌ی آرام شما از پیش گرفته است.</text>
+<text x="400" y="456" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">نیت مبهم منتظر انگیزه است؛ برنامه‌ی نشانه‌دار منتظر لحظه.</text>
 </svg>

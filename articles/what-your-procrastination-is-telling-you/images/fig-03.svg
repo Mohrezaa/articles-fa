@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="منحنی کاهش ارزش هذلولی در برابر نمایی">
-<rect width="800" height="450" fill="#fbfaf7"/>
-<text x="760" y="48" text-anchor="end" font-size="25" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">چرا «بعداً» بی‌ارزش به نظر می‌رسد؟</text><path d="M700,90 L700,370 L110,370" stroke="#2b2f36" stroke-width="2" fill="none"/><path d="M700,95 C640,240 560,320 430,352 C320,378 200,382 115,384" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M700,95 L120,330" stroke="#9aa3ad" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="8 7"/><text x="660" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">ارزشِ احساس‌شده</text><text x="430" y="235" text-anchor="middle" font-size="19" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">هذلولی (ذهن ما)</text><text x="300" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">نمایی (منطقی)</text><text x="700" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">الان</text><text x="405" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">زمان تا پاداش / مهلت</text><text x="115" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">بعداً</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="نمودار دو منحنی: خط قرمز پیوسته‌ی هذلولی که تند سقوط می‌کند و خط خاکستری خط‌چین نمایی که یکنواخت‌تر پایین می‌آید">
+<rect width="800" height="500" fill="#fbfaf7"/>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker><marker id="ahd" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2f36"/></marker></defs>
+<text x="760" y="44" text-anchor="end" font-size="25" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >چرا «بعداً» بی‌ارزش به نظر می‌رسد؟</text>
+<rect x="52" y="62" width="330" height="92" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<line x1="330" y1="92" x2="362" y2="92" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+<text x="322" y="99" text-anchor="end" font-size="16" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >قرمز پیوسته = هذلولی (ذهن ما)</text>
+<line x1="330" y1="128" x2="362" y2="128" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+<text x="322" y="135" text-anchor="end" font-size="16" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif" >خاکستری خط‌چین = نمایی</text>
+<path d="M700,392 L700,112" stroke="#2b2f36" stroke-width="2" fill="none" marker-end="url(#ahd)"/>
+<path d="M700,392 L104,392" stroke="#2b2f36" stroke-width="2" fill="none" marker-end="url(#ahd)"/>
+<text x="762" y="96" text-anchor="end" font-size="17" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >ارزش احساس‌شده‌ی پاداش</text>
+<path d="M700,122 C645,268 555,348 425,374 C315,386 200,389 114,390" stroke="#b91c1c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M700,122 L118,346" stroke="#9aa3ad" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="9 7"/>
+<line x1="330" y1="205" x2="352" y2="252" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="197" y="176" width="206" height="29" rx="7" fill="#fbfaf7"/><text x="300" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#4b5563" font-family="Vazirmatn,Tahoma,sans-serif" >نمایی: کاهش یکنواخت‌تر</text>
+<line x1="478" y1="312" x2="500" y2="352" stroke="#b91c1c" stroke-width="1.5"/>
+<rect x="352" y="282" width="232" height="29" rx="7" fill="#fbfaf7"/><text x="468" y="302" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >هذلولی: سقوط تند، بعد صاف</text>
+<text x="578" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >پاداش نزدیک = ارزش بالا</text>
+<text x="212" y="362" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif" >پاداش دور = تقریباً بی‌ارزش</text>
+<text x="700" y="426" text-anchor="middle" font-size="18" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >الان</text>
+<text x="112" y="426" text-anchor="middle" font-size="18" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >بعداً</text>
+<text x="406" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif" >زمان تا پاداش / مهلت ←</text>
+<text x="400" y="466" text-anchor="middle" font-size="16" font-weight="400" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif" >ذهن ارزش پاداش دور را تندتر کم می‌کند؛ برای همین «بعداً» بی‌ارزش حس می‌شود.</text>
 </svg>

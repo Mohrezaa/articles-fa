@@ -1,4 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="الگوی انجام کار با مهلت‌های پخش‌شده در برابر یک مهلت تکی">
-<rect width="800" height="450" fill="#fbfaf7"/>
-<text x="760" y="48" text-anchor="end" font-size="24" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">چرا مهلت‌های پخش‌شده بر مهلت تکی می‌چربند؟</text><path d="M700,90 L700,370 L110,370" stroke="#2b2f36" stroke-width="2" fill="none"/><path d="M700,360 L600,330 L600,285 L480,255 L480,210 L350,180 L350,140 L160,105" stroke="#2b2f36" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M700,365 C560,360 420,345 300,300 C220,268 160,190 125,105" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round" /><text x="655" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">کار انجام‌شده</text><text x="520" y="300" text-anchor="middle" font-size="18" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">مهلت‌های پخش‌شده</text><text x="255" y="150" text-anchor="middle" font-size="18" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">یک مهلت تکی</text><text x="405" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">زمان</text><text x="125" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">موعد تحویل</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="نمودار دو خط: خط سیاه پلکانی مهلت‌های پخش‌شده و منحنی قرمز یک مهلت تکی، کار انجام‌شده در برابر زمان">
+<rect width="800" height="520" fill="#fbfaf7"/>
+<defs><marker id="ahd" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2f36"/></marker></defs>
+<text x="760" y="44" text-anchor="end" font-size="24" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">چرا پخش‌کردن بر انباشتن می‌چربد؟</text>
+<rect x="95" y="60" width="305" height="84" rx="10" fill="white" stroke="#2b2f36" stroke-width="2"/>
+<path d="M356,88 L338,88 L338,76 L320,76" stroke="#2b2f36" stroke-width="3.5" fill="none"/>
+<text x="312" y="90" text-anchor="end" font-size="15" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">سیاه پلکانی = مهلت‌های پخش‌شده</text>
+<path d="M356,122 C344,122 332,116 320,106" stroke="#b91c1c" stroke-width="3.5" fill="none"/>
+<text x="312" y="126" text-anchor="end" font-size="15" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">قرمز منحنی = یک مهلت تکی</text>
+<path d="M690,410 L690,120" stroke="#2b2f36" stroke-width="2" fill="none" marker-end="url(#ahd)"/>
+<path d="M690,410 L105,410" stroke="#2b2f36" stroke-width="2" fill="none" marker-end="url(#ahd)"/>
+<text x="760" y="112" text-anchor="end" font-size="17" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">کار انجام‌شده‌ی انباشته</text>
+<text x="690" y="440" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">شروع</text>
+<text x="120" y="440" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">موعد تحویل</text>
+<text x="405" y="440" text-anchor="middle" font-size="17" font-weight="700" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">زمان ←</text>
+<line x1="560" y1="410" x2="560" y2="424" stroke="#2b2f36" stroke-width="2.5"/>
+<line x1="430" y1="410" x2="430" y2="424" stroke="#2b2f36" stroke-width="2.5"/>
+<line x1="300" y1="410" x2="300" y2="424" stroke="#2b2f36" stroke-width="2.5"/>
+<text x="430" y="466" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">نشان‌های روی محور زمان = مهلت‌های میانی پخش‌شده</text>
+<path d="M690,402 L560,402 L560,322 L430,322 L430,242 L300,242 L300,162 L150,162 L128,150" stroke="#2b2f36" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M690,406 C520,404 380,398 300,378 C225,359 165,290 140,205 C132,178 128,162 128,150" stroke="#b91c1c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<line x1="495" y1="300" x2="495" y2="322" stroke="#2b2f36" stroke-width="1.5"/>
+<rect x="330" y="268" width="330" height="30" rx="7" fill="#fbfaf7"/>
+<text x="495" y="289" text-anchor="middle" font-size="16" font-weight="800" fill="#2b2f36" font-family="Vazirmatn,Tahoma,sans-serif">مهلت‌های پخش‌شده: هر مهلت، یک گام کار</text>
+<line x1="470" y1="372" x2="470" y2="396" stroke="#b91c1c" stroke-width="1.5"/>
+<rect x="300" y="340" width="340" height="30" rx="7" fill="#fbfaf7"/>
+<text x="470" y="361" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c" font-family="Vazirmatn,Tahoma,sans-serif">یک مهلت تکی: تا نزدیک موعد، تقریباً هیچ کاری</text>
+<text x="400" y="498" text-anchor="middle" font-size="16" font-weight="400" fill="#6b7280" font-family="Vazirmatn,Tahoma,sans-serif">با مهلت‌های پخش‌شده کار زودتر جلو می‌افتد؛ با یک مهلت تکی، همه‌چیز در پایان انباشته می‌شود.</text>
 </svg>
