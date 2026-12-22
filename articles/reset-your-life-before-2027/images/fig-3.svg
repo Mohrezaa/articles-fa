@@ -3,14 +3,14 @@
 <text x="400" y="48" text-anchor="middle" font-size="35" font-weight="800" fill="#33261a">هدف، آدم تازه شدن تا نیمه‌شب نیست</text>
 <g font-size="28" font-weight="800" text-anchor="middle">
 <rect x="520" y="95" width="210" height="150" rx="18" fill="#e6f4ea" stroke="#1e8449" stroke-width="3"/>
-<text x="625" y="145" fill="#145a32">زنجیره‌ی در حال اجرا</text>
+<text x="625" y="145" font-size="24" fill="#145a32">روند پیوسته‌ی عادت</text>
 <text x="625" y="195" font-size="25" font-weight="400" fill="#1e4633">۲۰ دقیقه، هر روز</text>
 <rect x="295" y="95" width="210" height="150" rx="18" fill="#eaf2f8" stroke="#2476a6" stroke-width="3"/>
 <text x="400" y="145" fill="#123c55">یک هدف روشن</text>
-<text x="400" y="195" font-size="25" font-weight="400" fill="#33566b">به شکل اقدام هفتگی</text>
+<text x="400" y="195" font-size="22" font-weight="400" fill="#33566b">به شکل اقدام هفتگی</text>
 <rect x="70" y="95" width="210" height="150" rx="18" fill="#fff3e0" stroke="#e67e22" stroke-width="3"/>
-<text x="175" y="145" fill="#9a4a0a">یک تحمل کمتر</text>
-<text x="175" y="195" font-size="25" font-weight="400" fill="#6b4a2a">کف زندگی بالاتر می‌رود</text>
+<text x="175" y="145" font-size="24" fill="#9a4a0a">یک آزاردهنده‌ی کمتر</text>
+<text x="175" y="195" font-size="22" font-weight="400" fill="#6b4a2a">کف زندگی بالاتر می‌رود</text>
 </g>
 <text x="400" y="300" text-anchor="middle" font-size="27" fill="#6b5a4a">با همین سه چیز وارد ۲۰۲۷ شوید؛ انگیزه‌ی شب سال نو لازم نیست</text>
 </svg>

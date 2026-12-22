@@ -14,13 +14,13 @@
 <circle cx="124" cy="150" r="26" fill="#2476a6"/><text x="124" y="158" fill="#fff">۳۰</text>
 </g>
 <circle cx="62" cy="150" r="30" fill="#e67e22"/><text x="62" y="158" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">۳۱</text>
-<g font-size="24" fill="#123c55" text-anchor="middle">
-<text x="700" y="215">حذف تحمل</text><text x="628" y="215">نشتی بزرگ</text><text x="556" y="215">ساعت بیداری</text>
+<g font-size="16" fill="#123c55" text-anchor="middle">
+<text x="700" y="215">حذف آزار</text><text x="628" y="215">نشتی بزرگ</text><text x="556" y="215">بیداری</text>
 <text x="484" y="215">روز سبک</text><text x="412" y="215">یک هدف</text><text x="340" y="215" font-weight="800" fill="#145a32">۲۰ دقیقه</text>
-<text x="268" y="215">اصطکاک</text><text x="196" y="215">پاسخ‌گویی</text><text x="124" y="215">برنامه هفته</text>
+<text x="268" y="215">اصطکاک</text><text x="196" y="215">پاسخ‌گویی</text><text x="124" y="215">چیدن هفته</text>
 <text x="62" y="215" font-weight="800" fill="#9a4a0a">جمع‌بندی</text>
 </g>
 <text x="400" y="285" text-anchor="middle" font-size="27" fill="#33566b">از راست به چپ: ۲۲ دسامبر تا ۳۱ دسامبر؛ هر روز فقط همان یک کار</text>
 <rect x="190" y="310" width="420" height="44" rx="22" fill="#fff3e0" stroke="#e67e22" stroke-width="2"/>
-<text x="400" y="339" text-anchor="middle" font-size="26" font-weight="700" fill="#9a4a0a">هدف: ورود به ۲۰۲۷ با یک زنجیره‌ی در حال اجرا</text>
+<text x="400" y="339" text-anchor="middle" font-size="26" font-weight="700" fill="#9a4a0a">هدف: ورود به ۲۰۲۷ با روندی پیوسته</text>
 </svg>
