@@ -186,3 +186,21 @@ main{max-width:980px}
 .content th,.content td{padding:.6rem .85rem;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
 .content thead th{background:var(--chip);color:var(--accent-dark)}
 .content tbody tr:last-child td{border-bottom:none}
+
+/* ---- هیروی فشرده‌ی صفحه‌ی اصلی ---- */
+main{padding-top:.7rem}
+.hero{padding:1.5rem 1rem .5rem}
+.hero h1{font-size:1.85rem;font-weight:800;line-height:1.55;margin:0;letter-spacing:-.01em}
+.hero-accent{color:var(--accent-dark)}
+.hero-sub{max-width:620px;margin:.45rem auto 0;font-size:.98rem;line-height:1.85;font-weight:400}
+.hero-star{margin:.7rem 0 0}
+.btn.ghost.small{padding:.28rem 1rem;font-size:.86rem;font-weight:600;margin:0;border-width:1px}
+.featured .section-title{margin:1.1rem 0 .8rem;font-size:1.3rem}
+@media (max-width:720px){
+  main{padding-top:.4rem}
+  .hero{padding:.9rem .4rem .3rem}
+  .hero h1{font-size:1.38rem;line-height:1.6}
+  .hero-sub{font-size:.92rem;line-height:1.8;margin-top:.35rem}
+  .hero-star{margin-top:.55rem}
+  .featured .section-title{margin:.9rem 0 .7rem;font-size:1.2rem}
+}
