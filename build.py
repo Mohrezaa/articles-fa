@@ -283,9 +283,8 @@ def build():
     index += f'''<main>
 <section class="hero">
   <h1>مقاله‌های خواندنی، کاربردی و <span class="hero-accent">ماندگار</span></h1>
-  <p class="hero-sub">آموزش، هوش مصنوعی، برنامه‌ریزی، توسعه‌ی فردی، روان‌شناسی و عادت‌ها؛
-  مقاله‌هایی کامل و خوانا برای مطالعه‌ی راحت.</p>
-  <p class="hero-star"><a class="btn ghost small" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود در گیت‌هاب Star بدهید</a></p>
+  <p class="hero-sub">آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی، روان‌شناسی و عادت‌ها</p>
+  <p class="hero-star"><a class="hero-star-link" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود، در گیت‌هاب Star بدهید</a></p>
 </section>
 <section class="featured">
   <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
