@@ -130,6 +130,14 @@ code{background:var(--surface-soft);border:1px solid var(--border);border-radius
 .block-card.type-gamegrid{border-right-color:#7c3aed}
 .block-card.type-image{border-right-color:#0891b2}
 .block-card.type-special{border-right-color:#cbd5e1;background:#f8fafc}
+.block-card.type-authorbar{border-right-color:#b45309;background:#fffdf7}
+.authorbar-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+@media(max-width:640px){.authorbar-grid{grid-template-columns:1fr}}
+.authorbar-grid .mini-field input{padding:.6rem .85rem;font-size:1rem}
+.author-avatar-row{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 .2rem}
+.author-avatar-preview{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-soft);
+  background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.45rem;font-weight:900;flex-shrink:0}
+img.author-avatar-preview{background:var(--surface-soft)}
 .block-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem}
 .block-kind{font-weight:800;font-size:.92rem;color:var(--accent-dark);white-space:nowrap}
 .block-snippet{flex:1;min-width:0;color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -617,6 +625,7 @@ function openEditor(slug){
     rich,blocks:parsed.blocks,prefix:parsed.prefix,suffix:parsed.suffix,
     trailing:parsed.trailing,headingsDirty:false
   };
+  ensureAuthorBarBlock();
   fillEditor(a.meta.title||slug);
   maybeRestoreDraft();
 }
@@ -633,6 +642,7 @@ function newArticle(){
     body:NEW_TEMPLATE,blocks:[],prefix:"",suffix:"",trailing:"\n",headingsDirty:false
   };
   editing.blocks=parseBodyToBlocks(NEW_TEMPLATE,false).blocks;
+  ensureAuthorBarBlock();
   fillEditor("✍️ مقاله‌ی جدید از صفر");
   maybeRestoreDraft();
 }
@@ -696,6 +706,7 @@ function maybeRestoreDraft(){
       editing.trailing=d.trailing??"\n";editing.headingsDirty=!!d.headingsDirty}
     else{const p=parseBodyToBlocks(d.body,editing.rich);
       editing.blocks=p.blocks;editing.prefix=p.prefix;editing.suffix=p.suffix;editing.trailing=p.trailing}
+    ensureAuthorBarBlock();
     fillEditor($("editor-title").textContent);
     notice($("editor-notices"),'<div class="notice ok">پیش‌نویس برگردانده شد؛ برای نهایی‌شدن «انتشار تغییرات» را بزنید.</div>');
     dirty=true;
@@ -740,6 +751,7 @@ const BLOCK_TYPES={
   divider:{icon:"―",label:"خط جداکننده"},
   table:{icon:"▦",label:"جدول"},
   badges:{icon:"🏷️",label:"برچسب‌های بالای مقاله"},
+  authorbar:{icon:"👤",label:"مشخصات نویسنده و تاریخ"},
   richtext:{icon:"✉️",label:"متن ویژه"},
   special:{icon:"🧩",label:"بخش ویژه"}
 };
@@ -786,7 +798,8 @@ function htmlToMd(html){
   return decodeEntities(s).replace(/[ \t]+\n/g,"\n").trim();
 }
 function blockText(b){
-  const parts=[b.html,b.title,b.bodyHtml,b.caption,b.alt,b.author,b.label];
+  const parts=[b.html,b.title,b.bodyHtml,b.caption,b.alt,b.author,b.label,
+    b.authorName,b.handle,b.translator,b.date];
   if(b.items)parts.push(b.items.join(" "));
   if(b.cards)parts.push(b.cards.map(c=>c.title+" "+c.bodyHtml).join(" "));
   if(b.rows)parts.push(b.rows.flat().join(" "));
@@ -842,6 +855,64 @@ function splitElement(raw){
   const close=new RegExp(`</${tag}\\s*>\\s*$`,"i");
   inner=inner.replace(close,"");
   return {tag,attrsRaw:m[2]||"",attrs:parseAttrs(m[2]||""),inner,selfClose:m[3]==="/"};
+}
+/* ----- مشخصات نویسنده و تاریخ (نوار بالای مقاله) ----- */
+function faToEnDigits(s){return String(s||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))}
+function parseAuthorBar(inner){
+  const out={authorName:"",handle:"",handleHref:"",translator:"",translatorInBar:false,
+    date:"",reading:"",avatar:"",editedFields:{}};
+  const img=inner.match(/<img((?:\s+[^<>]*?)?)\/?>/i);
+  if(img)out.avatar=parseAttrs(img[1]).src||"";
+  for(const m of inner.matchAll(/<span[^>]*>([\s\S]*?)<\/span>/gi)){
+    const span=m[1];
+    const labelM=span.match(/<strong[^>]*>([\s\S]*?)<\/strong>/i);
+    const label=labelM?stripTags(decodeEntities(labelM[1])).replace(/[:：]\s*$/,"").trim():"";
+    const rest=labelM?span.slice(labelM.index+labelM[0].length):span;
+    const text=stripTags(decodeEntities(rest)).trim();
+    if(label==="نویسنده"){
+      const link=rest.match(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+      if(link){
+        out.handleHref=decodeEntities(link[1]);
+        out.handle=stripTags(decodeEntities(link[2])).trim().replace(/^@/,"");
+      }
+      out.authorName=text.replace(/\(@?[^)]*\)\s*$/,"").trim();
+    }else if(label==="ترجمه"||label==="مترجم"){
+      out.translator=text;out.translatorInBar=true;
+    }else if(label==="تاریخ انتشار"||label==="تاریخ"){
+      out.date=text;
+    }else if(label==="زمان مطالعه"){
+      const n=faToEnDigits(text).match(/\d+/);
+      out.reading=n?n[0]:"";
+    }
+  }
+  return out;
+}
+function authorBarFromFields(fields){
+  return {authorName:getField(fields,"author")||"سید محمدرضا جلالی خیرآبادی",
+    handle:(getField(fields,"author_handle")||"").replace(/^@/,""),handleHref:"",
+    translator:getField(fields,"translator")||"",translatorInBar:!!getField(fields,"translator"),
+    date:getField(fields,"date")||"",reading:getField(fields,"reading")||"",
+    avatar:getField(fields,"author_avatar")||"",editedFields:{}};
+}
+/* اگر مقاله نوار نویسنده ندارد (مقاله‌های معمولی و تازه)، یک کارت مجازی
+   در ابتدای بخش‌ها می‌نشیند که فقط مشخصات را ویرایش می‌کند و در متن ذخیره نمی‌شود. */
+function ensureAuthorBarBlock(){
+  if(!editing||!editing.blocks)return;
+  let bar=editing.blocks.find(b=>b.type==="authorbar");
+  if(bar){
+    if(!bar.avatar)bar.avatar=getField(editing.fields,"author_avatar")||"";
+    if(!bar.editedFields)bar.editedFields={};
+    return bar;
+  }
+  bar={id:newBlockId(),type:"authorbar",virtual:!editing.rich,sep:editing.rich?"\n":"",
+    dirty:!!editing.rich,collapsed:false,raw:editing.rich?null:"",
+    attrsRaw:' class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;"',
+    ...authorBarFromFields(editing.fields)};
+  if(editing.rich){
+    const h1=editing.blocks.findIndex(b=>b.type==="heading"&&b.level===1);
+    editing.blocks.splice(h1===-1?0:h1+1,0,bar);
+  }else editing.blocks.unshift(bar);
+  return bar;
 }
 function classifyHtmlBlock(raw,sep){
   const b={id:newBlockId(),raw,sep:sep??"\n",dirty:false,collapsed:false};
@@ -922,8 +993,11 @@ function classifyHtmlBlock(raw,sep){
       label:cls.includes("newsletter-strip")?"نوار خبرنامه":"اعتبار مترجم",
       tag:el.tag,bodyHtml:inner.trim(),attrsRaw:el.attrsRaw};
   }
+  if(cls.includes("author-bar")){
+    const bar=parseAuthorBar(inner);
+    return {...b,type:"authorbar",attrsRaw:el.attrsRaw,...bar};
+  }
   const specialLabels={
-    "author-bar":["مشخصات نویسنده و تاریخ","این نوار مشخصات بالای مقاله است و در ویرایش دیداری دست‌نخورده می‌ماند؛ نام نویسنده و تاریخ را از فرم بالای صفحه عوض کنید."],
     "article-toolbar":["دکمه‌های اشتراک‌گذاری و چاپ","این دکمه‌ها خودکار کار می‌کنند و نیازی به ویرایش ندارند؛ دست‌نخورده می‌مانند."],
     "toc":["فهرست مطالب (خودکار)","فهرست مطالب از روی تیترهای مقاله ساخته می‌شود؛ اگر تیتری را عوض کنید، فهرست هم هنگام انتشار به‌روز می‌شود."],
     "author-footer":["باکس پایانی نویسنده","باکس مشخصات و دکمه‌های پایان مقاله است و دست‌نخورده می‌ماند."]
@@ -1031,6 +1105,27 @@ function serializeBlock(b,rich){
   if(!b.dirty&&b.raw!=null)return b.raw;
   const html=cleanHtml(b.html||"");
   const bodyHtml=cleanHtml(b.bodyHtml||"");
+  if(b.type==="authorbar"){
+    if(!rich||b.virtual)return "";
+    const handle=(b.handle||"").trim().replace(/^@/,"");
+    let href=(b.handleHref||"").trim();
+    if(handle){
+      if(!href||/^https?:\/\/(www\.)?x\.com\//i.test(href))href="https://x.com/"+handle;
+    }
+    const avatar=(b.avatar||"").trim()
+      ?`<img class="author-avatar" src="${esc(b.avatar.trim())}" alt="">`:"";
+    const spans=[];
+    spans.push(`<span>${avatar}<strong>نویسنده:</strong> ${esc((b.authorName||"").trim())}`+
+      (handle?` (<a class="ltr" href="${esc(href)}" rel="noopener" target="_blank">@${esc(handle)}</a>)`:"")+"</span>");
+    if((b.translator||"").trim()&&(b.translatorInBar||(b.editedFields&&b.editedFields.translator)))
+      spans.push(`<span><strong>ترجمه:</strong> ${esc(b.translator.trim())}</span>`);
+    if((b.date||"").trim())
+      spans.push(`<span><strong>تاریخ انتشار:</strong> ${esc(b.date.trim())}</span>`);
+    const reading=faToEnDigits(b.reading||"").replace(/\D/g,"");
+    if(reading)
+      spans.push(`<span><strong>زمان مطالعه:</strong> حدود ${faNum(reading)} دقیقه</span>`);
+    return `<div${attrsOf(b,' class="author-bar"')}>\n${spans.join("\n")}\n</div>`;
+  }
   if(!rich){
     switch(b.type){
       case "heading":return "#".repeat(b.level||2)+" "+htmlToMd(html);
@@ -1133,6 +1228,36 @@ function serializeBlocks(){
           heads.map(h=>`<li><a href="#${esc(h.hid)}">${esc(stripTags(decodeEntities(h.html)))}</a></li>`).join("\n")+
           "\n</ul>\n</nav>";
         b.dirty=false;
+      }
+    }
+  }
+  // همگام‌سازی باکس پایانی نویسنده و اعتبار مترجم با کارت مشخصات
+  if(rich){
+    const bar=editing.blocks.find(b=>b.type==="authorbar");
+    const ef=(bar&&bar.editedFields)||{};
+    if(bar&&(ef.authorName||ef.handle||ef.translator)){
+      const handle=(bar.handle||"").trim().replace(/^@/,"");
+      for(const b of editing.blocks){
+        if(b.type==="special"&&b.specialKind==="author-footer"&&b.raw){
+          let raw=b.raw;
+          if(ef.authorName)
+            raw=raw.replace(/<strong[^>]*>[\s\S]*?<\/strong>/i,
+              `<strong>${esc((bar.authorName||"").trim())}</strong>`);
+          if(ef.handle){
+            if(handle)
+              raw=raw.replace(/\(<a[^>]*href="[^"]*"[^>]*>[\s\S]*?<\/a>\)/i,
+                `(<a class="ltr" href="https://x.com/${esc(handle)}" rel="noopener" target="_blank">@${esc(handle)}</a>)`);
+            else raw=raw.replace(/\s*\(<a[^>]*>[\s\S]*?<\/a>\)/i,"");
+          }
+          b.raw=raw;
+        }
+        if(b.type==="richtext"&&b.label==="اعتبار مترجم"&&ef.translator&&(bar.translator||"").trim()){
+          const name=esc(bar.translator.trim());
+          if(b.dirty&&b.bodyHtml!=null)
+            b.bodyHtml=b.bodyHtml.replace(/(مترجم:\s*)[^<]+/,"$1"+name);
+          else if(b.raw)
+            b.raw=b.raw.replace(/(مترجم:\s*)[^<]+/,"$1"+name);
+        }
       }
     }
   }
@@ -1300,6 +1425,33 @@ function blockBodyHtml(b){
         <textarea rows="3" data-block="${b.id}" data-field="lines">${esc((b.lines||[]).join("\n"))}</textarea></label>`;
     case "richtext":
       return `<div class="box-preview richtext">${ceField(b,"bodyHtml",b.bodyHtml,"متن را اینجا بنویسید…")}</div>`;
+    case "authorbar":{
+      const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+      const pending=b.avatar?editing.pendingImages.get(`articles/${slug}/${b.avatar}`):null;
+      const avatarSrc=b.avatar?(pending?pending.dataUrl:`${SITE}/articles/${slug}/${b.avatar}`):"";
+      const initial=(b.authorName||"ن").trim().charAt(0)||"ن";
+      const fld=(field,label,value,ph,extra="")=>`
+        <label class="mini-field"><span>${label}</span>
+          <input type="text" data-block="${b.id}" data-field="${field}" value="${esc(value||"")}"
+            placeholder="${esc(ph)}" ${extra}></label>`;
+      return `<div class="author-avatar-row">
+          ${avatarSrc
+            ?`<img class="author-avatar-preview" src="${esc(avatarSrc)}" alt="" onerror="this.style.display='none'">`
+            :`<span class="author-avatar-preview" aria-hidden="true">${esc(initial)}</span>`}
+          <label class="btn ghost small" style="cursor:pointer">${b.avatar?"🔄 تغییر عکس نویسنده":"⬆️ افزودن عکس نویسنده"}
+            <input type="file" accept="image/*" class="hidden" data-block="${b.id}" data-setting="avatar-file"></label>
+          ${b.avatar?`<button type="button" class="btn ghost small" data-act="remove-avatar" data-block="${b.id}">حذف عکس</button>`:""}
+        </div>
+        <div class="authorbar-grid">
+          ${fld("authorName","نام نویسنده",b.authorName,"نام نویسنده‌ی مقاله")}
+          ${fld("handle","شناسه‌ی نویسنده (اختیاری)",b.handle?"@"+b.handle.replace(/^@/,""):"","@example",'dir="ltr" style="text-align:left"')}
+          ${fld("translator","نام مترجم (اختیاری)",b.translator,"اگر مقاله ترجمه است")}
+          ${fld("date","تاریخ انتشار",b.date,"۱ دی ۱۴۰۴")}
+          ${fld("reading","زمان مطالعه (دقیقه)",b.reading?faNum(faToEnDigits(b.reading)):"","خالی = خودکار",'inputmode="numeric"')}
+        </div>
+        <p class="muted small" style="margin:.2rem 0 0">این مشخصات بالای مقاله دیده می‌شود و با فرم مشخصات بالای صفحه یکی است؛
+        هرکدام را عوض کنید، دیگری هم همان می‌شود. فیلد اختیاریِ خالی روی سایت دیده نمی‌شود.</p>`;
+    }
     case "special":
       return `<p class="special-note">🔒 ${esc(b.note||"این بخش قالب خاصی دارد و دست‌نخورده می‌ماند.")}</p>`;
     default:
@@ -1321,7 +1473,7 @@ function renderVisual(keepScroll=false){
   const addRow=idx=>q?"":`<div class="add-row">
       <button type="button" class="add-btn" data-act="add-menu" data-index="${idx}">➕ افزودن بخش اینجا</button>
     </div>`;
-  let html=addRow(0);
+  let html=editing.blocks[0]&&editing.blocks[0].type==="authorbar"?"":addRow(0);
   editing.blocks.forEach((b,idx)=>{
     const text=blockText(b);
     const match=!q||text.includes(q)||blockLabel(b).includes(q);
@@ -1333,10 +1485,11 @@ function renderVisual(keepScroll=false){
         <span class="block-kind">${BLOCK_TYPES[b.type]?BLOCK_TYPES[b.type].icon:"🧩"} ${esc(blockLabel(b))}</span>
         <span class="block-snippet">${b.collapsed?esc(snippet):""}</span>
         <span class="block-controls">
+          ${b.type==="authorbar"?"":`
           <button type="button" class="icon-action" data-act="up" data-block="${b.id}" title="جابه‌جایی به بالا" ${idx===0?"disabled":""}>↑</button>
           <button type="button" class="icon-action" data-act="down" data-block="${b.id}" title="جابه‌جایی به پایین" ${idx===editing.blocks.length-1?"disabled":""}>↓</button>
           <button type="button" class="icon-action" data-act="dup" data-block="${b.id}" title="تکثیر این بخش">⧉</button>
-          <button type="button" class="icon-action danger" data-act="del" data-block="${b.id}" title="حذف این بخش">🗑️</button>
+          <button type="button" class="icon-action danger" data-act="del" data-block="${b.id}" title="حذف این بخش">🗑️</button>`}
           <button type="button" class="icon-action" data-act="toggle" data-block="${b.id}" title="${b.collapsed?"باز کردن":"جمع کردن"}">${b.collapsed?"▾":"▴"}</button>
         </span>
       </header>
@@ -1363,6 +1516,34 @@ function touchBlock(b){
   }
   markDirty();
 }
+/* همگام‌سازی کارت مشخصات نویسنده با فرم بالای صفحه و مشخصات مقاله */
+function syncAuthorBarField(b,field){
+  b.editedFields=b.editedFields||{};
+  b.editedFields[field]=true;
+  if(field==="authorName")$("f-author").value=b.authorName;
+  else if(field==="date")$("f-date").value=b.date;
+  else if(field==="handle")
+    setField(editing.fields,"author_handle",(b.handle||"").trim().replace(/^@/,""));
+  else if(field==="translator"){
+    setField(editing.fields,"translator",(b.translator||"").trim());
+    if((b.translator||"").trim())b.translatorInBar=true;
+  }
+  else if(field==="reading")
+    setField(editing.fields,"reading",faToEnDigits(b.reading||"").replace(/\D/g,""));
+  else if(field==="avatar")
+    setField(editing.fields,"author_avatar",(b.avatar||"").trim());
+}
+function syncFormToAuthorBar(field,value){
+  if(!editing||!editing.blocks)return;
+  const bar=editing.blocks.find(b=>b.type==="authorbar");
+  if(!bar)return;
+  bar[field]=value;
+  bar.dirty=true;
+  bar.editedFields=bar.editedFields||{};
+  bar.editedFields[field]=true;
+  const inp=document.querySelector(`#block-${bar.id} input[data-field="${field}"]`);
+  if(inp&&inp.value!==value)inp.value=value;
+}
 let draftTimer=null;
 function markDirtySoon(){
   dirty=true;updateWordCount();
@@ -1384,6 +1565,7 @@ function initBlockEditor(){
     else if(field==="lines"){b.lines=value.split("\n")}
     else b[field]=value;
     b.dirty=true;
+    if(b.type==="authorbar")syncAuthorBarField(b,field);
     if(b.type==="heading"){
       editing.headingsDirty=true;
       if(b.level===1)$("f-title").value=stripTags(decodeEntities(b.html));
@@ -1416,6 +1598,15 @@ function initBlockEditor(){
       }
       await stageImage(file,`articles/${slug}/${rel}`);
       b.src=rel;touchBlock(b);renderVisual(true);renderImages();
+    }
+    else if(setting==="avatar-file"&&el.files[0]){
+      const file=el.files[0];
+      const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+      if(!slug||!SLUG_RE.test(slug)){toast("اول عنوان و آدرس انگلیسی مقاله را کامل کنید، بعد عکس نویسنده را انتخاب کنید.",6000);return}
+      const ext=(file.name.match(/\.[a-z0-9]+$/i)||[".jpg"])[0].toLowerCase();
+      const rel=b.avatar||`images/author-avatar${ext}`;
+      await stageImage(file,`articles/${slug}/${rel}`);
+      b.avatar=rel;syncAuthorBarField(b,"avatar");touchBlock(b);renderVisual(true);renderImages();
     }
   });
   wrap.addEventListener("click",async e=>{
@@ -1481,6 +1672,10 @@ function initBlockEditor(){
       case "del-col":
         if((b.rows[0]||[]).length<=1){toast("دست‌کم یک ستون باید بماند.");break}
         b.rows.forEach(r=>r.pop());touchBlock(b);renderVisual(true);break;
+      case "remove-avatar":
+        b.avatar="";syncAuthorBarField(b,"avatar");touchBlock(b);renderVisual(true);
+        toast("عکس نویسنده برداشته شد؛ با انتشار تغییرات روی سایت اعمال می‌شود.");
+        break;
       case "make-cover":{
         setField(editing.fields,"cover",b.src);markDirty();renderImages();
         toast("کاور مقاله عوض شد؛ با انتشار تغییرات روی سایت می‌آید.");
@@ -1566,6 +1761,7 @@ async function applyCodeIfNeeded(){
   const parsed=parseBodyToBlocks(code,editing.rich);
   editing.blocks=parsed.blocks;editing.prefix=parsed.prefix;
   editing.suffix=parsed.suffix;editing.trailing=parsed.trailing;
+  ensureAuthorBarBlock();
   editing.headingsDirty=true;codeEdited=false;
   markDirty();renderVisual();renderImages();
   toast("کد اعمال شد و به بلوک‌های دیداری برگشت.");
@@ -1684,6 +1880,17 @@ function renderPreview(){
       <link rel="stylesheet" href="../../assets/rich-article.css"></head><body>${body}</body></html>`;
   }else{
     const [inner]=mdToHtml(body);
+    const bar=editing.blocks.find(b=>b.type==="authorbar")||{};
+    const handle=(bar.handle||"").trim().replace(/^@/,"");
+    const words=(body.replace(/<[^>]+>/g," ").match(/\S+/g)||[]).length;
+    const reading=faToEnDigits(bar.reading||"").replace(/\D/g,"")||Math.max(1,Math.round(words/170));
+    const byline=[
+      `<span>${bar.avatar?`<img class="author-avatar" src="${esc(bar.avatar)}" alt="">`:""}✍️ نویسنده: <strong>${esc(bar.authorName||$("f-author").value||"سید محمدرضا جلالی خیرآبادی")}</strong>`+
+        (handle?` (<a class="ltr" href="https://x.com/${esc(handle)}" target="_blank" rel="noopener">@${esc(handle)}</a>)`:"")+"</span>",
+      (bar.translator||"").trim()?`<span>🌐 مترجم: <strong>${esc(bar.translator.trim())}</strong></span>`:"",
+      (bar.date||$("f-date").value)?`<span>🗓️ ${esc(bar.date||$("f-date").value)}</span>`:"",
+      `<span>⏱️ حدود ${faNum(reading)} دقیقه مطالعه</span>`
+    ].filter(Boolean).join("\n    ");
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">
@@ -1691,6 +1898,9 @@ function renderPreview(){
       <main class="article-wrap"><article class="article">
       <h1>${esc($("f-title").value||"بدون عنوان")}</h1>
       <p class="lede">${esc($("f-excerpt").value||"")}</p>
+      <div class="byline">
+    ${byline}
+  </div>
       <div class="content">${inner}</div>
       </article></main></body></html>`;
   }
@@ -1791,7 +2001,7 @@ ${circles}
 </svg>
 `;
 }
-function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null){
+function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null){
   const font=rich
     ?'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
     :'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">';
@@ -1811,6 +2021,7 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null){
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${pyEsc(title)}</title>
 <meta name="description" content="${pyEsc(desc)}">
+<meta name="author" content="${pyEsc(authorName||AUTHOR)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${pyEsc(title)}">
@@ -1930,7 +2141,7 @@ ${arts.map(a=>cardHtml(a)).join("")}
     const url=`${BASE_URL}/articles/${a.slug}/`;
     if(a.layout==="rich"){
       let page=headHtml(a.seo_title||`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
-        `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description);
+        `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description,a.author);
       page+=a.html;
       page+='<script src="../../assets/app.js"><\/script>\n</body>\n</html>\n';
       out.set(`articles/${a.slug}/index.html`,page);continue;
@@ -1944,7 +2155,15 @@ ${arts.map(a=>cardHtml(a)).join("")}
     if(prev)nav+=`<a class="pn" href="../${prev.slug}/index.html">→ مقاله‌ی قبلی<br><strong>${pyEsc(prev.title)}</strong></a>`;
     if(next)nav+=`<a class="pn" href="../${next.slug}/index.html">مقاله‌ی بعدی ←<br><strong>${pyEsc(next.title)}</strong></a>`;
     let page=headHtml(`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
-      `${BASE_URL}/articles/${a.slug}/${a.cover||"cover.svg"}`,"../../");
+      `${BASE_URL}/articles/${a.slug}/${a.cover||"cover.svg"}`,"../../",false,null,a.author);
+    const aHandle=(a.author_handle||"").replace(/^@/,"");
+    const byline=[
+      `<span>${a.author_avatar?`<img class="author-avatar" src="${pyEsc(a.author_avatar)}" alt="">`:""}✍️ نویسنده: <strong>${pyEsc(a.author)}</strong>`+
+        (aHandle?` (<a class="ltr" href="https://x.com/${pyEsc(aHandle)}" target="_blank" rel="noopener">@${pyEsc(aHandle)}</a>)`:"")+"</span>",
+      a.translator?`<span>🌐 مترجم: <strong>${pyEsc(a.translator)}</strong></span>`:"",
+      a.date?`<span>🗓️ ${pyEsc(a.date)}</span>`:"",
+      `<span>⏱️ حدود ${faNum(a.reading)} دقیقه مطالعه</span>`
+    ].filter(Boolean).join("\n    ");
     page+=`<div id="progress"></div>
 <main class="article-wrap">
 <article class="article">
@@ -1953,9 +2172,7 @@ ${arts.map(a=>cardHtml(a)).join("")}
   <p class="lede">${pyEsc(a.excerpt)}</p>
   <img class="cover" src="${a.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(a.title)}">
   <div class="byline">
-    <span>✍️ نویسنده: <strong>${pyEsc(a.author)}</strong></span>
-    <span>🗓️ ${pyEsc(a.date)}</span>
-    <span>⏱️ حدود ${faNum(a.reading)} دقیقه مطالعه</span>
+    ${byline}
   </div>
   <details class="toc" open>
     <summary>فهرست مطالب</summary>
@@ -2117,6 +2334,8 @@ $("apply-code-btn").onclick=async()=>{if(await applyCodeIfNeeded())switchTab("vi
 initBlockEditor();
 for(const id of ["f-title","f-category","f-date","f-author","f-order","f-excerpt","f-tags"])
   $(id).addEventListener("input",markDirty);
+$("f-author").addEventListener("input",e=>syncFormToAuthorBar("authorName",e.target.value));
+$("f-date").addEventListener("input",e=>syncFormToAuthorBar("date",e.target.value));
 $("f-featured").addEventListener("change",markDirty);
 $("f-title").addEventListener("input",()=>{
   if(editing&&editing.isNew&&!$("f-slug").dataset.touched)

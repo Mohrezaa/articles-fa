@@ -85,6 +85,8 @@ h1{
   color:var(--text-muted);font-size:14.5px;margin-bottom:24px;
   padding-bottom:18px;border-bottom:1px solid var(--border);
 }
+.author-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;
+  vertical-align:-11px;margin-left:8px;border:1px solid var(--border)}
 h2{
   font-size:1.44rem;font-weight:800;margin:48px 0 18px;padding-top:24px;
   border-top:1px solid var(--border);color:var(--text);

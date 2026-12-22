@@ -164,7 +164,7 @@ def cover_svg(slug):
 '''
 
 
-def head(title, desc, url, og_image, prefix, rich=False, og_desc=None):
+def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None):
     font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
@@ -187,6 +187,7 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta name="author" content="{html.escape(author or AUTHOR)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)}">
@@ -332,7 +333,7 @@ def build():
         if a.get("layout") == "rich":
             page = head(a.get("seo_title") or f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
                         f"{BASE_URL}/articles/{a['slug']}/{a.get('og_image') or a.get('cover', 'cover.svg')}",
-                        "../../", rich=True, og_desc=a.get("og_description"))
+                        "../../", rich=True, og_desc=a.get("og_description"), author=a["author"])
             page += a["html"]
             page += '<script src="../../assets/app.js"></script>\n</body>\n</html>\n'
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -353,7 +354,26 @@ def build():
         if next_a:
             nav += f'<a class="pn" href="../{next_a["slug"]}/index.html">مقاله‌ی بعدی ←<br><strong>{html.escape(next_a["title"])}</strong></a>'
         page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
-                    f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}", "../../")
+                    f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}", "../../",
+                    author=a["author"])
+        handle = (a.get("author_handle") or "").lstrip("@")
+        byline_parts = [
+            "<span>"
+            + (f'<img class="author-avatar" src="{html.escape(a["author_avatar"])}" alt="">'
+               if a.get("author_avatar") else "")
+            + f"✍️ نویسنده: <strong>{html.escape(a['author'])}</strong>"
+            + (f' (<a class="ltr" href="https://x.com/{html.escape(handle)}" target="_blank" '
+               f'rel="noopener">@{html.escape(handle)}</a>)' if handle else "")
+            + "</span>"
+        ]
+        if a.get("translator"):
+            byline_parts.append(
+                f"<span>🌐 مترجم: <strong>{html.escape(a['translator'])}</strong></span>")
+        if a["date"]:
+            byline_parts.append(f"<span>🗓️ {html.escape(a['date'])}</span>")
+        byline_parts.append(
+            f"<span>⏱️ حدود {fa_num(a['reading'])} دقیقه مطالعه</span>")
+        byline = "\n    ".join(byline_parts)
         page += f'''<div id="progress"></div>
 <main class="article-wrap">
 <article class="article">
@@ -362,9 +382,7 @@ def build():
   <p class="lede">{html.escape(a['excerpt'])}</p>
   <img class="cover" src="{a.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}">
   <div class="byline">
-    <span>✍️ نویسنده: <strong>{html.escape(a['author'])}</strong></span>
-    <span>🗓️ {html.escape(a['date'])}</span>
-    <span>⏱️ حدود {fa_num(a['reading'])} دقیقه مطالعه</span>
+    {byline}
   </div>
   <details class="toc" open>
     <summary>فهرست مطالب</summary>
