@@ -1,0 +1,68 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'>
+<rect width='1200' height='800' fill='#fffdf8'/>
+<circle cx='600' cy='400' r='268' fill='none' stroke='#e7ddd0' stroke-width='26'/>
+<path d='M665 140 A268 268 0 0 1 738 170' fill='none' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='738' y1='170' x2='716' y2='169' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='738' y1='170' x2='727' y2='151' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M830 262 A268 268 0 0 1 860 335' fill='none' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='860' y1='335' x2='845' y2='319' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='860' y1='335' x2='865' y2='314' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M860 465 A268 268 0 0 1 830 538' fill='none' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='830' y1='538' x2='831' y2='516' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='830' y1='538' x2='849' y2='527' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M738 630 A268 268 0 0 1 665 660' fill='none' stroke='#be123c' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='665' y1='660' x2='681' y2='645' stroke='#be123c' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='665' y1='660' x2='686' y2='665' stroke='#be123c' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M535 660 A268 268 0 0 1 462 630' fill='none' stroke='#b45309' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='462' y1='630' x2='484' y2='631' stroke='#b45309' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='462' y1='630' x2='473' y2='649' stroke='#b45309' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M370 538 A268 268 0 0 1 340 465' fill='none' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='340' y1='465' x2='355' y2='481' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='340' y1='465' x2='335' y2='486' stroke='#0f766e' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M340 335 A268 268 0 0 1 370 262' fill='none' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='370' y1='262' x2='369' y2='284' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='370' y1='262' x2='351' y2='273' stroke='#1d4ed8' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<path d='M462 170 A268 268 0 0 1 535 140' fill='none' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.55'/>
+<line x1='535' y1='140' x2='519' y2='155' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<line x1='535' y1='140' x2='514' y2='135' stroke='#6d28d9' stroke-width='7' stroke-linecap='round' opacity='.8'/>
+<circle cx='600' cy='132' r='74' fill='#0f766e'/>
+<circle cx='600' cy='106' r='17' fill='#ffffff' opacity='.92'/>
+<text x='600.0' y='114.0' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#0f766e' font-family='Vazirmatn,Tahoma,sans-serif'>۱</text>
+<text x='600.0' y='166.0' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>هدف</text>
+<circle cx='790' cy='210' r='74' fill='#1d4ed8'/>
+<circle cx='790' cy='184' r='17' fill='#ffffff' opacity='.92'/>
+<text x='789.5046173579948' y='192.49538264200527' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#1d4ed8' font-family='Vazirmatn,Tahoma,sans-serif'>۲</text>
+<text x='789.5046173579948' y='232.49538264200527' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>ادراک</text>
+<text x='789.5046173579948' y='264.49538264200527' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>گزینشی</text>
+<circle cx='868' cy='400' r='74' fill='#6d28d9'/>
+<circle cx='868' cy='374' r='17' fill='#ffffff' opacity='.92'/>
+<text x='868.0' y='382.0' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#6d28d9' font-family='Vazirmatn,Tahoma,sans-serif'>۳</text>
+<text x='868.0' y='434.0' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>یادگیری</text>
+<circle cx='790' cy='590' r='74' fill='#be123c'/>
+<circle cx='790' cy='564' r='17' fill='#ffffff' opacity='.92'/>
+<text x='789.5046173579948' y='571.5046173579947' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#be123c' font-family='Vazirmatn,Tahoma,sans-serif'>۴</text>
+<text x='789.5046173579948' y='611.5046173579947' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>عمل</text>
+<text x='789.5046173579948' y='643.5046173579947' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>و بازخورد</text>
+<circle cx='600' cy='668' r='74' fill='#b45309'/>
+<circle cx='600' cy='642' r='17' fill='#ffffff' opacity='.92'/>
+<text x='600.0' y='650.0' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#b45309' font-family='Vazirmatn,Tahoma,sans-serif'>۵</text>
+<text x='600.0' y='702.0' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>شرطی‌شدن</text>
+<circle cx='410' cy='590' r='74' fill='#0f766e'/>
+<circle cx='410' cy='564' r='17' fill='#ffffff' opacity='.92'/>
+<text x='410.49538264200527' y='571.5046173579948' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#0f766e' font-family='Vazirmatn,Tahoma,sans-serif'>۶</text>
+<text x='410.49538264200527' y='611.5046173579948' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>تصویر</text>
+<text x='410.49538264200527' y='643.5046173579948' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>از خود</text>
+<circle cx='332' cy='400' r='74' fill='#1d4ed8'/>
+<circle cx='332' cy='374' r='17' fill='#ffffff' opacity='.92'/>
+<text x='332.0' y='382.00000000000006' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#1d4ed8' font-family='Vazirmatn,Tahoma,sans-serif'>۷</text>
+<text x='332.0' y='422.00000000000006' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>دفاع</text>
+<text x='332.0' y='454.00000000000006' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>از هویت</text>
+<circle cx='410' cy='210' r='74' fill='#6d28d9'/>
+<circle cx='410' cy='184' r='17' fill='#ffffff' opacity='.92'/>
+<text x='410.4953826420052' y='192.49538264200527' text-anchor='middle' direction='rtl' font-size='24' font-weight='900' fill='#6d28d9' font-family='Vazirmatn,Tahoma,sans-serif'>۸</text>
+<text x='410.4953826420052' y='232.49538264200527' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>هدف</text>
+<text x='410.4953826420052' y='264.49538264200527' text-anchor='middle' direction='rtl' font-size='26' font-weight='800' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>تازه</text>
+<circle cx='600' cy='400' r='118' fill='#292524'/>
+<text x='600' y='392' text-anchor='middle' direction='rtl' font-size='52' font-weight='900' fill='#ffffff' font-family='Vazirmatn,Tahoma,sans-serif'>هویت</text>
+<text x='600' y='444' text-anchor='middle' direction='rtl' font-size='30' font-weight='700' fill='#f59e0b' font-family='Vazirmatn,Tahoma,sans-serif'>«من کی‌ام؟»</text>
+</svg>

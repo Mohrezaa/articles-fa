@@ -1,0 +1,34 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 760'>
+<rect width='1200' height='760' fill='#fffdf8'/>
+<circle cx='1090' cy='105' r='52' fill='#f59e0b' opacity='.9'/>
+<circle cx='1090' cy='105' r='78' fill='#f59e0b' opacity='.18'/>
+<rect x='1012' y='602' width='110' height='58' rx='10' fill='#fda4af'/>
+<text x='1067.0' y='586' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۱</text>
+<text x='1067.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 1067.0 636)'>تکانشی</text>
+<rect x='894' y='544' width='110' height='116' rx='10' fill='#fca5a5'/>
+<text x='949.0' y='528' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۲</text>
+<text x='949.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 949.0 636)'>خودمحافظ</text>
+<rect x='776' y='486' width='110' height='174' rx='10' fill='#fdba74'/>
+<text x='831.0' y='470' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۳</text>
+<text x='831.0' y='636' text-anchor='middle' direction='rtl' font-size='25' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 831.0 636)'>همرنگ جماعت</text>
+<rect x='658' y='428' width='110' height='232' rx='10' fill='#fcd34d'/>
+<text x='713.0' y='412' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۴</text>
+<text x='713.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 713.0 636)'>خودآگاه</text>
+<rect x='540' y='370' width='110' height='290' rx='10' fill='#a3e635'/>
+<text x='595.0' y='354' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۵</text>
+<text x='595.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 595.0 636)'>اصول‌محور</text>
+<rect x='422' y='312' width='110' height='348' rx='10' fill='#34d399'/>
+<text x='477.0' y='296' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۶</text>
+<text x='477.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 477.0 636)'>فردگرا</text>
+<rect x='304' y='254' width='110' height='406' rx='10' fill='#2dd4bf'/>
+<text x='359.0' y='238' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۷</text>
+<text x='359.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 359.0 636)'>استراتژیست</text>
+<rect x='186' y='196' width='110' height='464' rx='10' fill='#38bdf8'/>
+<text x='241.0' y='180' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۸</text>
+<text x='241.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 241.0 636)'>ساختارآگاه</text>
+<rect x='68' y='138' width='110' height='522' rx='10' fill='#a78bfa'/>
+<text x='123.0' y='122' text-anchor='middle' direction='rtl' font-size='30' font-weight='900' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif'>۹</text>
+<text x='123.0' y='636' text-anchor='middle' direction='rtl' font-size='27' font-weight='800' fill='#292524' font-family='Vazirmatn,Tahoma,sans-serif' transform='rotate(-90 123.0 636)'>یگانه</text>
+<line x1='40' y1='668' x2='1160' y2='668' stroke='#78716c' stroke-width='4' stroke-linecap='round'/>
+<text x='600' y='722' text-anchor='middle' direction='rtl' font-size='29' font-weight='600' fill='#78716c' font-family='Vazirmatn,Tahoma,sans-serif'>هر پله، دنیای بزرگ‌تری را می‌بیند؛ هیچ‌کس برای همیشه روی یک پله نمی‌ماند</text>
+</svg>

@@ -166,3 +166,13 @@ main{max-width:980px}
   .card-cover img{aspect-ratio:1200/630;min-height:0}
   .hero h1{font-size:1.7rem}
 }
+
+/* ---- تصویر و جدول داخل مقاله ---- */
+.content figure{margin:1.8rem 0}
+.content figure img{width:100%;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface)}
+.content figcaption{text-align:center;color:var(--muted);font-size:.92rem;margin-top:.55rem;line-height:1.8}
+.content .table-wrap{overflow-x:auto;margin:1.4rem 0;border:1px solid var(--border);border-radius:12px}
+.content table{width:100%;border-collapse:collapse;font-size:.98rem;line-height:1.85;background:var(--surface)}
+.content th,.content td{padding:.6rem .85rem;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
+.content thead th{background:var(--chip);color:var(--accent-dark)}
+.content tbody tr:last-child td{border-bottom:none}

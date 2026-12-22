@@ -57,6 +57,33 @@ def md_to_html(body):
         if not line.strip():
             i += 1
             continue
+        img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", line.strip())
+        if img:
+            alt, src = img.group(1).strip(), img.group(2).strip()
+            out.append(
+                f'<figure><img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">'
+                + (f"<figcaption>{inline(alt)}</figcaption>" if alt else "")
+                + "</figure>"
+            )
+            i += 1
+            continue
+        if line.strip().startswith("|") and i + 1 < len(lines) and re.match(
+            r"^\|[\s:|-]+\|$", lines[i + 1].strip()
+        ):
+            def cells(row):
+                return [c.strip() for c in row.strip().strip("|").split("|")]
+            head_cells = cells(line)
+            i += 2
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(cells(lines[i]))
+                i += 1
+            thead = "".join(f"<th>{inline(c)}</th>" for c in head_cells)
+            tbody = "".join(
+                "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows
+            )
+            out.append(f"<div class='table-wrap'><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>")
+            continue
         m = re.match(r"^(#{2,3})\s+(.*)$", line)
         if m:
             level, text = len(m.group(1)), m.group(2).strip()
@@ -95,7 +122,7 @@ def md_to_html(body):
         para = [line]
         i += 1
         while i < len(lines) and lines[i].strip() and not re.match(
-            r"^(#{2,3}\s|>|[-*]\s|\d+[.)]\s)", lines[i].strip()
+            r"^(#{2,3}\s|>|[-*]\s|\d+[.)]\s|!\[|\|)", lines[i].strip()
         ):
             para.append(lines[i].rstrip())
             i += 1
