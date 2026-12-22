@@ -1,0 +1,252 @@
+/* صفحه‌ی مقاله‌ی غنی — تجربه‌ی خواندن هم‌سبک با نمونه:
+   کارت سفید روی پس‌زمینه‌ی کرمی، لهجه‌ی کهربایی، باکس‌های رنگی و کارت‌های بازی.
+   فقط روی همین صفحه بارگذاری می‌شود تا داشبورد و مقاله‌های دیگر دست نخورند. */
+:root{
+  --bg:#f8f7f4; --surface:#ffffff; --surface-soft:#f3f1ec;
+  --text:#1c1e26; --text-muted:#58606e; --border:#e3dfd6;
+  --accent:#b45309; --accent-soft:#fef3c7; --quote-bg:#faf8f3;
+  --badge-bg:#f5efe6; --badge-text:#92400e;
+  --shadow:0 10px 34px rgba(24,24,27,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f1116; --surface:#171a22; --surface-soft:#1f232e;
+  --text:#e8eaef; --text-muted:#9ca3b3; --border:#2c3240;
+  --accent:#f59e0b; --accent-soft:#2a2114; --quote-bg:#1c202a;
+  --badge-bg:#292218; --badge-text:#fbbf24;
+  --shadow:0 12px 38px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+  font-size:17.5px;line-height:2.02;
+  transition:background .25s ease,color .25s ease;
+}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+strong{font-weight:700;color:var(--text)}
+em{font-style:italic}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* نوار بالای چسبان */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--surface) 84%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.read-progress{
+  position:absolute;bottom:-1px;right:0;height:2.5px;width:0%;
+  background:var(--accent);transition:width .08s linear;
+}
+.topbar-inner{
+  max-width:840px;height:54px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;
+  color:var(--text-muted);padding:6px 10px;margin-right:-10px;border-radius:10px;
+  transition:background .15s ease,color .15s ease;
+}
+.back-link:hover{background:var(--surface-soft);color:var(--text);text-decoration:none}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid transparent;background:transparent;
+  color:var(--text-muted);cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease;
+}
+.icon-btn:hover{background:var(--surface-soft);border-color:var(--border);color:var(--accent);text-decoration:none}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px;display:block}
+.icon-btn .icon-moon{display:block}
+.icon-btn .icon-sun{display:none}
+html[data-theme="dark"] .icon-btn .icon-moon{display:none}
+html[data-theme="dark"] .icon-btn .icon-sun{display:block}
+
+/* قاب مقاله */
+.container{max-width:840px;margin:24px auto 72px;padding:0 18px}
+article{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:40px 44px;box-shadow:var(--shadow);
+}
+.meta-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.badge{
+  font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;
+  background:var(--badge-bg);color:var(--badge-text);
+}
+h1{
+  font-size:clamp(1.75rem,3.4vw,2.35rem);line-height:1.45;font-weight:800;
+  margin:0 0 14px;color:var(--text);
+}
+.author-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;
+  color:var(--text-muted);font-size:14.5px;margin-bottom:24px;
+  padding-bottom:18px;border-bottom:1px solid var(--border);
+}
+h2{
+  font-size:1.44rem;font-weight:800;margin:48px 0 18px;padding-top:24px;
+  border-top:1px solid var(--border);color:var(--text);
+  scroll-margin-top:76px;line-height:1.55;
+}
+h3{
+  font-size:1.18rem;font-weight:800;margin:30px 0 12px;color:var(--accent);
+  scroll-margin-top:76px;
+}
+p{margin:0 0 17px}
+ul,ol{margin:0 0 20px;padding-right:26px;padding-left:0}
+li{margin-bottom:10px}
+
+/* دکمه‌های بالای مقاله */
+.article-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 0;margin:-10px 0 24px;border-bottom:1px solid var(--border);
+}
+.toolbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.action-pill{
+  font-family:inherit;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--border);
+  background:var(--surface-soft);color:var(--text);cursor:pointer;
+  transition:all .15s ease;
+}
+.action-pill:hover{border-color:var(--accent);color:var(--accent);background:var(--surface);text-decoration:none}
+.action-pill svg{width:15px;height:15px;flex-shrink:0}
+.btn{
+  font-family:inherit;font-size:13px;font-weight:600;padding:6px 13px;
+  border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);cursor:pointer;transition:all .15s ease;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.share-menu-wrap{position:relative;display:inline-flex;align-items:center;gap:6px}
+.share-popover{
+  display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:50;
+  min-width:190px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.14);
+}
+.share-popover.open{display:flex;flex-direction:column;gap:2px}
+.share-item{
+  font-family:inherit;font-size:13.5px;font-weight:600;
+  display:flex;align-items:center;gap:9px;width:100%;padding:8px 11px;
+  border:none;border-radius:9px;background:transparent;color:var(--text);
+  cursor:pointer;text-align:right;transition:background .12s ease,color .12s ease;
+}
+.share-item:hover{background:var(--surface-soft);color:var(--accent);text-decoration:none}
+.share-item svg{width:16px;height:16px;flex-shrink:0}
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--surface);padding:9px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;z-index:200;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* فهرست بخش‌ها */
+.toc{
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;
+  padding:20px 24px;margin:26px 0 34px;scroll-margin-top:76px;
+}
+.toc-title{font-weight:800;font-size:16px;margin-bottom:12px;color:var(--text)}
+.toc-list{
+  list-style:none;padding:0;margin:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:6px 18px;font-size:14.5px;
+}
+.toc-list li{margin:0}
+.toc-list a{display:block;padding:4px 0;color:var(--text-muted);font-weight:500}
+.toc-list a:hover{color:var(--accent)}
+
+/* تصویرها در قاب کرمی با کپشن */
+figure{
+  margin:26px 0;padding:12px;background:var(--surface-soft);
+  border:1px solid var(--border);border-radius:14px;text-align:center;
+}
+figure img{max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto}
+figcaption{margin-top:10px;font-size:13.5px;color:var(--text-muted)}
+
+/* نقل‌قول و باکس‌های رنگی */
+blockquote{
+  margin:24px 0;padding:18px 22px;background:var(--quote-bg);
+  border:1px solid var(--border);border-right:4px solid var(--accent);
+  border-radius:12px;color:var(--text);
+}
+blockquote p:last-child{margin-bottom:0}
+.quote-author{margin-top:10px;font-size:14px;font-weight:700;color:var(--text-muted)}
+.callout{
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));
+  border-radius:14px;padding:16px 20px;margin:24px 0;font-size:15.5px;
+}
+.protocol-box{
+  background:var(--surface-soft);border:1px solid var(--border);
+  border-radius:16px;padding:22px 24px;margin:24px 0;
+}
+.protocol-box h3{margin-top:0}
+.reminder-list{list-style:none;padding:0;margin:16px 0}
+.reminder-list li{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:10px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:baseline;
+}
+.time-pill{
+  flex-shrink:0;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;
+  background:var(--badge-bg);color:var(--badge-text);direction:ltr;
+}
+.newsletter-strip{
+  border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);
+  padding:14px 0;margin:26px 0;font-size:15px;color:var(--text-muted);text-align:center;
+}
+
+/* کارت‌های بازی */
+.game-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;margin:22px 0;
+}
+.game-card{
+  background:var(--surface-soft);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+}
+.game-card-title{font-weight:800;color:var(--accent);margin-bottom:4px;font-size:15.5px}
+.game-card p{margin:0;font-size:14.5px;line-height:1.8}
+
+/* پایان مقاله */
+.author-footer{
+  margin-top:40px;padding:20px 22px;border-radius:14px;
+  background:var(--surface-soft);border:1px solid var(--border);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+}
+.translator-credit{
+  margin-top:18px;padding:16px 20px;border-radius:14px;text-align:center;
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));
+  font-size:15px;
+}
+
+@media (max-width:680px){
+  /* در نمونه فقط همین چند مورد در موبایل عوض می‌شود؛ عنوان، باکس‌ها و
+     تصویرها همان اندازه‌ی دسکتاپ را نگه می‌دارند و ما هم همان را حفظ می‌کنیم. */
+  .topbar-inner{height:50px;padding:0 14px}
+  .back-link{font-size:13.5px}
+  .container{margin:14px auto 48px;padding:0 10px}
+  article{padding:20px 16px;border-radius:14px}
+  body{font-size:15.8px;line-height:1.9}
+}
+
+@page{size:A4;margin:18mm 16mm}
+@media print{
+  .topbar,.article-toolbar,.toast{display:none!important}
+  body{background:#ffffff!important;color:#111111!important;font-size:11.5pt;line-height:1.85}
+  .container{max-width:100%;margin:0;padding:0}
+  article{border:none;box-shadow:none;padding:0;background:#ffffff!important}
+  p,li{orphans:3;widows:3}
+  h1,h2,h3,.protocol-box h3{break-after:avoid;page-break-after:avoid}
+  h2{margin-top:24px;padding-top:14px}
+  figure,blockquote,.callout,.game-card,.reminder-list li,.author-footer,.translator-credit{break-inside:avoid;page-break-inside:avoid}
+  figure{padding:8px;margin:14px 0;background:#f8f7f4!important}
+  figure img{max-height:170mm;width:auto;max-width:100%}
+  .protocol-box{background:#faf9f6!important;border:1px solid #d6d3cd;padding:14px 16px;margin:16px 0;break-inside:auto}
+  .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  a{color:#92400e!important;text-decoration:none}
+}

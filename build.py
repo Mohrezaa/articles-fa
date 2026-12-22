@@ -164,7 +164,21 @@ def cover_svg(slug):
 '''
 
 
-def head(title, desc, url, og_image, prefix):
+def head(title, desc, url, og_image, prefix, rich=False):
+    font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
+            if rich else
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">')
+    css = "rich-article.css" if rich else "style.css"
+    header = "" if rich else f'''<header class="site-header">
+  <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
+  <nav>
+    <a href="{prefix}index.html#articles">مقالات</a>
+    <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
+  </nav>
+</header>
+'''
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -179,19 +193,12 @@ def head(title, desc, url, og_image, prefix):
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+{font}
+<link rel="stylesheet" href="{prefix}assets/{css}">
 <script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
-  <nav>
-    <a href="{prefix}index.html#articles">مقالات</a>
-    <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
-  </nav>
-</header>
-'''
+{header}'''
 
 
 FOOTER = f'''<footer class="site-footer">
@@ -242,7 +249,13 @@ def build():
         words = len(re.findall(r"\S+", re.sub(r"[#>*`\-]", " ", plain)))
         meta["reading"] = int(meta["reading"]) if meta.get("reading","").isdigit() else max(1, round(words / 170))
         meta.setdefault("author", AUTHOR)
-        meta["html"], meta["toc"] = md_to_html(body)
+        if meta.get("format") == "html":
+            # بدنه‌ی آماده‌ی HTML (مقاله‌ی غنی با باکس‌ها و کارت‌ها) — عیناً استفاده می‌شود
+            meta["html"] = body
+            meta["toc"] = [(2, m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
+                           for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S)]
+        else:
+            meta["html"], meta["toc"] = md_to_html(body)
         meta["words"] = words
         articles.append(meta)
     if not articles:
@@ -311,6 +324,15 @@ def build():
             with open(os.path.join(out_dir, "cover.svg"), "w", encoding="utf-8") as f:
                 f.write(cover_svg(a["slug"]))
         url = f"{BASE_URL}/articles/{a['slug']}/"
+        if a.get("layout") == "rich":
+            page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
+                        f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}",
+                        "../../", rich=True)
+            page += a["html"]
+            page += '<script src="../../assets/app.js"></script>\n</body>\n</html>\n'
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(page)
+            continue
         toc_items = "".join(
             f'<li class="toc-l{level}"><a href="#{hid}">{html.escape(text)}</a></li>'
             for level, hid, text in a["toc"] if level == 2
