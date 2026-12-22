@@ -14,6 +14,7 @@ layout: rich
 seo_title: تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها | شانزده گام برای فکرکردن از پایه
 og_description: چطور از پاسخ‌های قرضی عبور کنیم، مسئله را تا حقیقت‌های بنیادین باز کنیم و راه‌حل را از نو و با آزمایش‌های کوچک بسازیم.
 og_image: cover.svg
+translator: محمدرضا جلالی
 ---
 
 <header class="topbar">
@@ -51,8 +52,8 @@ og_image: cover.svg
 <h1>تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها</h1>
 <p style="font-size:1.15rem;color:var(--text-muted);margin-bottom:18px;">شانزده گام برای فکرکردن از پایه</p>
 <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
-<span><strong>نویسنده:</strong> charu (<a class="ltr" href="https://x.com/charureadss" rel="noopener" target="_blank">@charureadss</a>)</span>
-<span><strong>ترجمه:</strong> سید محمدرضا جلالی </span>
+<span><strong>نویسنده:</strong> charu</span>
+<span><strong>ترجمه:</strong> محمدرضا جلالی</span>
 <span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۴</span>
 <span><strong>زمان مطالعه:</strong> حدود ۱۶ دقیقه</span>
 </div>
@@ -224,7 +225,7 @@ og_image: cover.svg
 </ul>
 <div class="author-footer">
 <div>
-<strong>charu</strong> (<a class="ltr" href="https://x.com/charureadss" rel="noopener" target="_blank">@charureadss</a>)<br/>
+<strong>charu</strong><br/>
 <span style="font-size:14px; color:var(--text-muted);">ترجمه‌ی کامل مقاله‌ی «First Principles Thinking — Explained in 8 Pages»؛ شانزده گام، از فرض‌ها تا پاسخ‌ها</span>
 </div>
 <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -235,6 +236,6 @@ og_image: cover.svg
 <a class="btn" href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">مطالعه‌ی نسخه‌ی اصلی در X</a>
 </div>
 </div>
-<div class="translator-credit"><strong>نویسنده: charu (<span class="ltr">@charureadss</span>)</strong> — ترجمه با اجازه‌ی نویسنده منتشر شده است؛ <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">متن اصلی در X</a>. مترجم: سید محمدرضا جلالی </div></article>
+<div class="translator-credit"><strong>نویسنده: charu (<span class="ltr">@charureadss</span>)</strong> — ترجمه با اجازه‌ی نویسنده منتشر شده است؛ <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">متن اصلی در X</a>. مترجم: محمدرضا جلالی</div></article>
 </main>
 <div class="toast" id="toast">لینک مقاله کپی شد ✓</div>
