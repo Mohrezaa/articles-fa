@@ -254,3 +254,25 @@ blockquote p:last-child{margin-bottom:0}
   .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   a{color:#92400e!important;text-decoration:none}
 }
+
+/* گزارش ویژه: برچسب بخش، قاعده‌ی میدانی، مثال واقعی، جدول و منابع */
+.part-label{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#b91c1c;margin:38px 0 4px}
+html[data-theme="dark"] .part-label{color:#f87171}
+blockquote.field-rule{border-right:4px solid #b91c1c;background:#fef2f2}
+html[data-theme="dark"] blockquote.field-rule{background:#2a1414;border-right-color:#f87171}
+.example-box{background:#faf6ef;border:1px solid var(--border);border-top:3px solid #b91c1c;border-radius:14px;padding:16px 20px;margin:24px 0;font-size:15.5px}
+html[data-theme="dark"] .example-box{background:#221c16}
+.example-box .example-title{font-size:13px;font-weight:800;color:#b91c1c;margin-bottom:8px}
+html[data-theme="dark"] .example-box .example-title{color:#f87171}
+.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table.data-table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+table.data-table th{background:var(--surface-soft);text-align:right;padding:10px 14px;border-bottom:1px solid var(--border);font-weight:800}
+table.data-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+table.data-table tr:last-child td{border-bottom:none}
+.refs{font-size:13.5px;color:var(--text-muted);line-height:1.9}
+.refs li{margin-bottom:8px;direction:ltr;text-align:left}
+sup a{font-size:11px}
+@media (max-width:640px){
+  table.data-table{min-width:0;font-size:13.5px}
+  table.data-table th,table.data-table td{padding:8px 9px}
+}
