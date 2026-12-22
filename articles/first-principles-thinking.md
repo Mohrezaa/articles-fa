@@ -14,7 +14,6 @@ layout: rich
 seo_title: تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها | شانزده گام برای فکرکردن از پایه
 og_description: چطور از پاسخ‌های قرضی عبور کنیم، مسئله را تا حقیقت‌های بنیادین باز کنیم و راه‌حل را از نو و با آزمایش‌های کوچک بسازیم.
 og_image: cover.svg
-translator: محمدرضا جلالی
 ---
 
 <header class="topbar">
@@ -53,7 +52,7 @@ translator: محمدرضا جلالی
 <p style="font-size:1.15rem;color:var(--text-muted);margin-bottom:18px;">شانزده گام برای فکرکردن از پایه</p>
 <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
 <span><strong>نویسنده:</strong> charu</span>
-<span><strong>ترجمه:</strong> محمدرضا جلالی</span>
+<span><strong>ترجمه:</strong> سید محمدرضا جلالی</span>
 <span><strong>تاریخ انتشار:</strong> ۱ دی ۱۴۰۴</span>
 <span><strong>زمان مطالعه:</strong> حدود ۱۶ دقیقه</span>
 </div>
@@ -100,7 +99,7 @@ translator: محمدرضا جلالی
 <p>سریع‌ترین راه فکرکردن، کپی‌کردن است. کسی دیگر با مسئله‌ای مشابه روبه‌رو شده، پاسخی پیدا کرده و ما همان را قرض می‌گیریم؛ قیمت را، فرایند را، برنامه‌ی روزانه را، شیوه‌ای را که یک کار «باید» انجام شود. کپی‌کردن کارآمد است و اغلب هم جواب می‌دهد. اما پاسخ‌های قرضی، محدودیت‌های قرضی با خودشان می‌آورند و هیچ‌وقت نمی‌توانند خیلی بهتر از اصلشان شوند.</p>
 <p><strong>تفکر اصول اولیه</strong> عادتِ برعکس است: مسئله را آن‌قدر باز کنی تا به حقیقت‌هایی برسی که دیگر نمی‌شود کوچک‌ترشان کرد، و بعد پاسخ را از همان‌جا دوباره بسازی. این راهنما درباره‌ی خودِ فرایند است؛ اینکه چطور گام‌به‌گام انجامش دهیم، کجا خراب می‌شود و چطور تمرینش کنیم.</p>
 <p>از کپی‌کردن کندتر است و جادو هم نیست. چیزی که عرضه می‌کند، راهی است برای تشخیص تفاوت میان محدودیتی که طبیعت تعیین کرده و محدودیتی که عادت تعیین کرده است. بخش شگفت‌انگیزی از آنچه ثابت و تغییرناپذیر به نظر می‌رسد، از نوع دوم از آب درمی‌آید.</p>
-<div class="callout"><strong>درباره‌ی این ترجمه:</strong> این مقاله ترجمه‌ی کامل و روان فارسیِ «First Principles Thinking — Explained in 8 Pages» نوشته‌ی charu (<a class="ltr" href="https://x.com/charureadss" rel="noopener" target="_blank">@charureadss</a>) است که با اجازه‌ی نویسنده منتشر می‌شود؛ متن اصلی در <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">پست منبع در X</a>. نمودارها با برچسب فارسی بازسازی شده‌اند و هرجا توضیح اضافه‌ای آمده، در باکس‌های «توضیح تکمیلی» از متن ترجمه جداست.</div>
+<div class="callout"><strong>درباره‌ی این ترجمه:</strong> این مقاله ترجمه‌ی کامل و روان فارسیِ «First Principles Thinking — Explained in 8 Pages» نوشته‌ی charu&nbsp;است که با اجازه‌ی نویسنده منتشر می‌شود.</div>
 <nav class="toc" id="toc">
 <div class="toc-title">فهرست بخش‌های مقاله</div>
 <ul class="toc-list">
@@ -236,6 +235,6 @@ translator: محمدرضا جلالی
 <a class="btn" href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">مطالعه‌ی نسخه‌ی اصلی در X</a>
 </div>
 </div>
-<div class="translator-credit"><strong>نویسنده: charu (<span class="ltr">@charureadss</span>)</strong> — ترجمه با اجازه‌ی نویسنده منتشر شده است؛ <a href="https://x.com/charureadss/status/2135264606809628968" rel="noopener" target="_blank">متن اصلی در X</a>. مترجم: محمدرضا جلالی</div></article>
+<div class="translator-credit"><strong>نویسنده: charu -</strong>&nbsp;<a target="_blank" rel="noopener" href="https://x.com/charureadss/status/2135264606809628968">متن اصلی در X</a>. مترجم: سید محمدرضا جلالی</div></article>
 </main>
 <div class="toast" id="toast">لینک مقاله کپی شد ✓</div>
