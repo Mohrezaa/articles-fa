@@ -147,7 +147,7 @@ li{margin-bottom:10px}
 /* فهرست بخش‌ها */
 .toc{
   background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;
-  padding:20px 24px;margin:26px 0 34px;scroll-margin-top:76px;
+  padding:20px 24px;margin:26px 0 34px;
 }
 .toc-title{font-weight:800;font-size:16px;margin-bottom:12px;color:var(--text)}
 .toc-list{
@@ -155,7 +155,6 @@ li{margin-bottom:10px}
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:6px 18px;font-size:14.5px;
 }
-.toc-list li{margin:0}
 .toc-list a{display:block;padding:4px 0;color:var(--text-muted);font-weight:500}
 .toc-list a:hover{color:var(--accent)}
 
@@ -232,6 +231,9 @@ blockquote p:last-child{margin-bottom:0}
   .container{margin:14px auto 48px;padding:0 10px}
   article{padding:20px 16px;border-radius:14px}
   body{font-size:15.8px;line-height:1.9}
+  .article-toolbar{padding:10px 0;gap:8px}
+  .action-pill{font-size:12.5px;padding:5px 10px}
+  .reminder-list li{flex-direction:column}
 }
 
 @page{size:A4;margin:18mm 16mm}

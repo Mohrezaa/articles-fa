@@ -164,13 +164,14 @@ def cover_svg(slug):
 '''
 
 
-def head(title, desc, url, og_image, prefix, rich=False):
+def head(title, desc, url, og_image, prefix, rich=False, og_desc=None):
     font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
             if rich else
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">')
     css = "rich-article.css" if rich else "style.css"
+    rich_js = "true" if rich else "false"
     header = "" if rich else f'''<header class="site-header">
   <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
   <nav>
@@ -186,16 +187,20 @@ def head(title, desc, url, og_image, prefix, rich=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:description" content="{html.escape(og_desc or desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(og_desc or desc)}">
+<meta name="twitter:image" content="{og_image}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
 {font}
 <link rel="stylesheet" href="{prefix}assets/{css}">
-<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&{rich_js}&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body>
 {header}'''
@@ -325,9 +330,9 @@ def build():
                 f.write(cover_svg(a["slug"]))
         url = f"{BASE_URL}/articles/{a['slug']}/"
         if a.get("layout") == "rich":
-            page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
-                        f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}",
-                        "../../", rich=True)
+            page = head(a.get("seo_title") or f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
+                        f"{BASE_URL}/articles/{a['slug']}/{a.get('og_image') or a.get('cover', 'cover.svg')}",
+                        "../../", rich=True, og_desc=a.get("og_description"))
             page += a["html"]
             page += '<script src="../../assets/app.js"></script>\n</body>\n</html>\n'
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:

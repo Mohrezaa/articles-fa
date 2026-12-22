@@ -83,7 +83,7 @@
   var popover = document.getElementById('sharePopover');
   var toast = document.getElementById('toast');
   var pageUrl = location.href.split('#')[0];
-  var pageTitle = document.title;
+  var pageTitle = shareBtn.dataset.shareTitle || document.title;
   var x = document.getElementById('shareX');
   var tg = document.getElementById('shareTelegram');
   var wa = document.getElementById('shareWhatsApp');
