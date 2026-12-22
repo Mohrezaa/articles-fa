@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif">
+<rect width="800" height="370" rx="24" fill="#f4f8fb"/>
+
+<text x="650" y="55" text-anchor="middle" font-size="32" font-weight="700" fill="#1d7a4f">جریان ورودی: شیر</text>
+<path d="M650 70 V130" stroke="#1d7a4f" stroke-width="8"/><path d="M630 115 L650 145 L670 115" fill="none" stroke="#1d7a4f" stroke-width="7"/>
+<path d="M170 150 H630 L590 300 H220 Z" fill="#ffffff" stroke="#2476a6" stroke-width="5"/>
+<path d="M190 205 H612 L590 295 H222 Z" fill="#8fd0f2"/>
+<text x="400" y="255" text-anchor="middle" font-size="36" font-weight="700" fill="#123c55">انباره: سطح آب</text>
+<path d="M400 300 V335" stroke="#c0392b" stroke-width="8"/><path d="M380 320 L400 350 L420 320" fill="none" stroke="#c0392b" stroke-width="7"/>
+
+<text x="150" y="345" text-anchor="middle" font-size="30" font-weight="700" fill="#c0392b">جریان خروجی: راه‌آب</text>
+</svg>

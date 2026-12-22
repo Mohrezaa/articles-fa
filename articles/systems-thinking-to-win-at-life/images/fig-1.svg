@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif">
+<rect width="800" height="360" rx="24" fill="#f4f8fb"/>
+
+<path d="M400 35 L520 150 L280 150 Z" fill="#bfe3f5" stroke="#2476a6" stroke-width="3"/>
+<path d="M280 150 L520 150 L590 250 L210 250 Z" fill="#7fc3e8" stroke="#2476a6" stroke-width="3"/>
+<path d="M210 250 L590 250 L660 335 L140 335 Z" fill="#2476a6" stroke="#175a80" stroke-width="3"/>
+<line x1="60" y1="150" x2="740" y2="150" stroke="#175a80" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="400" y="118" text-anchor="middle" font-size="36" font-weight="700" fill="#123c55">رویداد</text>
+<text x="400" y="210" text-anchor="middle" font-size="36" font-weight="700" fill="#123c55">الگو</text>
+<text x="400" y="305" text-anchor="middle" font-size="36" font-weight="700" fill="#ffffff">ساختار</text>
+
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif">
+<rect width="800" height="360" rx="24" fill="#f4f8fb"/>
+
+<text x="590" y="48" text-anchor="middle" font-size="34" font-weight="700" fill="#c0392b">حلقه‌ی تقویت‌کننده</text>
+<circle cx="590" cy="180" r="95" fill="none" stroke="#c0392b" stroke-width="6" stroke-dasharray="14 8"/>
+<path d="M665 115 L690 105 L682 132" fill="none" stroke="#c0392b" stroke-width="7"/>
+<text x="590" y="170" text-anchor="middle" font-size="30" fill="#333">بیشتر ← رشد سریع‌تر</text>
+<text x="590" y="208" text-anchor="middle" font-size="27" fill="#666">پس‌انداز و بهره / بدهی</text>
+<text x="210" y="48" text-anchor="middle" font-size="34" font-weight="700" fill="#2476a6">حلقه‌ی متعادل‌کننده</text>
+<circle cx="210" cy="180" r="95" fill="none" stroke="#2476a6" stroke-width="6"/>
+<path d="M285 115 L310 105 L302 132" fill="none" stroke="#2476a6" stroke-width="7"/>
+<line x1="140" y1="180" x2="280" y2="180" stroke="#2476a6" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="210" y="165" text-anchor="middle" font-size="29" fill="#333">برگشت به سطح تنظیم‌شده</text>
+<text x="210" y="232" text-anchor="middle" font-size="27" fill="#666">ترموستات / وزن بدن</text>
+<text x="400" y="335" text-anchor="middle" font-size="27" fill="#333">یکی شتاب می‌دهد؛ دیگری نگه می‌دارد</text>
+</svg>
