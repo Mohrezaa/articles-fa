@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""سازنده‌ی سایت مقالات — بدون هیچ وابستگی خارجی.
+مقاله‌ها در پوشه‌ی articles/ به صورت Markdown هستند؛
+این اسکریپت صفحه‌ی اصلی، صفحه‌ی هر مقاله، sitemap و 404 را می‌سازد.
+"""
+import hashlib
+import html
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_TITLE = "مقالات محمدرضا جلالی"
+TAGLINE = "آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی"
+AUTHOR = "سید محمدرضا جلالی خیرآبادی"
+BASE_URL = "https://mohrezaa.github.io/articles-fa"
+
+FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def fa_num(n):
+    return str(n).translate(FA_DIGITS)
+
+
+def parse_frontmatter(text):
+    meta, body = {}, text
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            head = text[3:end]
+            body = text[end + 4:].lstrip("\n")
+            for line in head.splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip().strip('"').strip("'")
+    meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+    meta["featured"] = meta.get("featured", "").lower() in ("true", "yes", "1")
+    return meta, body
+
+
+def inline(s):
+    s = html.escape(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    return s
+
+
+def md_to_html(body):
+    """تبدیل زیرمجموعه‌ی ساده‌ی Markdown به HTML + ساخت فهرست مطالب."""
+    lines = body.splitlines()
+    out, toc = [], []
+    i, heading_no = 0, 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        if not line.strip():
+            i += 1
+            continue
+        m = re.match(r"^(#{2,3})\s+(.*)$", line)
+        if m:
+            level, text = len(m.group(1)), m.group(2).strip()
+            heading_no += 1
+            hid = f"h{heading_no}"
+            toc.append((level, hid, text))
+            out.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
+            i += 1
+            continue
+        if line.strip() in ("---", "***"):
+            out.append("<hr>")
+            i += 1
+            continue
+        if line.lstrip().startswith(">"):
+            quote = []
+            while i < len(lines) and lines[i].lstrip().startswith(">"):
+                quote.append(lines[i].lstrip()[1:].strip())
+                i += 1
+            inner = "<br>".join(inline(q) for q in quote if q)
+            out.append(f"<blockquote>{inner}</blockquote>")
+            continue
+        if re.match(r"^\s*[-*]\s+", line):
+            items = []
+            while i < len(lines) and re.match(r"^\s*[-*]\s+", lines[i]):
+                items.append(re.sub(r"^\s*[-*]\s+", "", lines[i]))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        if re.match(r"^\s*\d+[.)]\s+", line):
+            items = []
+            while i < len(lines) and re.match(r"^\s*\d+[.)]\s+", lines[i]):
+                items.append(re.sub(r"^\s*\d+[.)]\s+", "", lines[i]))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ol>")
+            continue
+        para = [line]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(
+            r"^(#{2,3}\s|>|[-*]\s|\d+[.)]\s)", lines[i].strip()
+        ):
+            para.append(lines[i].rstrip())
+            i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
+    return "\n".join(out), toc
+
+
+COVER_PALETTES = [
+    ("#0f766e", "#134e4a", "#f59e0b"),
+    ("#6d28d9", "#312e81", "#38bdf8"),
+    ("#b45309", "#7c2d12", "#fde68a"),
+    ("#1d4ed8", "#172554", "#34d399"),
+    ("#be123c", "#4c0519", "#fda4af"),
+]
+
+
+def cover_svg(slug):
+    h = int(hashlib.md5(slug.encode()).hexdigest(), 16)
+    c1, c2, accent = COVER_PALETTES[h % len(COVER_PALETTES)]
+    circles = []
+    for k in range(7):
+        cx = (h >> (k * 5)) % 1100 + 50
+        cy = (h >> (k * 3 + 2)) % 480 + 60
+        r = 30 + (h >> k) % 110
+        op = 0.08 + (k % 4) * 0.05
+        circles.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{accent}" opacity="{op:.2f}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+{''.join(circles)}
+<path d="M0 520 Q 300 430 600 500 T 1200 470 V630 H0 Z" fill="#000" opacity="0.18"/>
+<path d="M0 565 Q 350 490 700 545 T 1200 525 V630 H0 Z" fill="#fff" opacity="0.10"/>
+</svg>
+'''
+
+
+def head(title, desc, url, og_image, prefix):
+    return f'''<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
+  <nav>
+    <a href="{prefix}index.html#articles">مقالات</a>
+    <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
+  </nav>
+</header>
+'''
+
+
+FOOTER = f'''<footer class="site-footer">
+  <p>{SITE_TITLE} — {TAGLINE}</p>
+  <p class="muted">نوشته‌ها از {AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
+</footer>
+<script src="{{prefix}}assets/app.js"></script>
+</body>
+</html>
+'''
+
+
+def card(a, prefix=""):
+    external = (f'<a class="external-link" target="_blank" rel="noopener" href="{a["external_url"]}">متن کامل در منبع اصلی ↗</a>'
+                if a.get("external_url") else "")
+    return f'''<article class="card" data-category="{html.escape(a['category'])}"
+  data-search="{html.escape(a['title'] + ' ' + a['excerpt'] + ' ' + ' '.join(a['tags']))}">
+  <a class="card-cover" href="{prefix}articles/{a['slug']}/index.html">
+    <img src="{prefix}articles/{a['slug']}/cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">{html.escape(a['category'])}</span>
+    <span>{fa_num(a['reading'])} دقیقه مطالعه</span></div>
+    <h3><a href="{prefix}articles/{a['slug']}/index.html">{html.escape(a['title'])}</a></h3>
+    <p>{html.escape(a['excerpt'])}</p>
+    <div class="card-foot"><span>نویسنده: {html.escape(a['author'])}</span><span>{html.escape(a['date'])}</span></div>
+    <span class="card-actions"><a class="read-more" href="{prefix}articles/{a['slug']}/index.html">مطالعه‌ی مقاله ←</a>{external}</span>
+  </div>
+</article>'''
+
+
+def build():
+    src_dir = os.path.join(ROOT, "articles")
+    articles = []
+    for name in sorted(os.listdir(src_dir)):
+        if not name.endswith(".md"):
+            continue
+        with open(os.path.join(src_dir, name), encoding="utf-8") as f:
+            meta, body = parse_frontmatter(f.read())
+        meta.setdefault("slug", name[:-3])
+        meta.setdefault("category", "عمومی")
+        meta.setdefault("date", "")
+        meta.setdefault("excerpt", "")
+        meta.setdefault("title", meta["slug"])
+        words = len(re.findall(r"\S+", re.sub(r"[#>*`\-]", " ", body)))
+        meta["reading"] = int(meta["reading"]) if meta.get("reading","").isdigit() else max(1, round(words / 170))
+        meta.setdefault("author", AUTHOR)
+        meta["html"], meta["toc"] = md_to_html(body)
+        meta["words"] = words
+        articles.append(meta)
+    if not articles:
+        sys.exit("هیچ مقاله‌ای در پوشه‌ی articles پیدا نشد.")
+    articles.sort(key=lambda a: a.get("order", "99"))
+    featured = next((a for a in articles if a["featured"]), articles[0])
+    categories = []
+    for a in articles:
+        if a["category"] not in categories:
+            categories.append(a["category"])
+
+    # ---------- صفحه‌ی اصلی ----------
+    chips = '<button class="filter-chip active" data-filter="all" type="button">همه</button>' + "".join(
+        f'<button class="filter-chip" data-filter="{html.escape(c)}" type="button">{html.escape(c)}</button>'
+        for c in categories
+    )
+    index = head(f"{SITE_TITLE} | {TAGLINE}", f"{TAGLINE} — مقاله‌های خواندنی و کاربردی از {AUTHOR}",
+                 BASE_URL + "/", BASE_URL + f"/articles/{featured['slug']}/cover.svg", "")
+    index += f'''<main>
+<section class="hero">
+  <p class="eyebrow">{SITE_TITLE}</p>
+  <h1>مقاله‌های خواندنی، کاربردی و ماندگار</h1>
+  <p class="hero-sub">اینجا مقاله‌هایی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی
+  جمع می‌کنم؛ با ساختار خوانا و متن کامل برای مطالعه‌ی راحت.</p>
+  <p><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود در گیت‌هاب Star بدهید</a></p>
+</section>
+<section class="featured">
+  <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
+  <div class="featured-card">
+    <a href="articles/{featured['slug']}/index.html">
+      <img src="articles/{featured['slug']}/cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(featured['title'])}"></a>
+    <div>
+      <div class="card-meta"><span class="chip">{html.escape(featured['category'])}</span>
+      <span>{fa_num(featured['reading'])} دقیقه مطالعه</span><span>{html.escape(featured['date'])}</span></div>
+      <h3><a href="articles/{featured['slug']}/index.html">{html.escape(featured['title'])}</a></h3>
+      <p>{html.escape(featured['excerpt'])}</p>
+      <p class="muted">نویسنده: {html.escape(featured['author'])}</p>
+      <a class="btn" href="{featured.get('external_url') or 'articles/' + featured['slug'] + '/index.html'}"{(' target="_blank" rel="noopener"' if featured.get('external_url') else '')}>مطالعه‌ی مقاله ←</a>
+      {('<a class="btn ghost" href="articles/' + featured['slug'] + '/index.html">خلاصه و برداشت من</a>') if featured.get('external_url') else ''}
+    </div>
+  </div>
+</section>
+<section id="articles">
+  <h2 class="section-title">فهرست مقالات منتشرشده</h2>
+  <p class="count muted">{fa_num(len(articles))} مقاله</p>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات">
+    <div class="filters">{chips}</div>
+  </div>
+  <div class="grid" id="cards">
+{''.join(card(a) for a in articles)}
+  </div>
+  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد.</p>
+</section>
+</main>
+'''
+    index += FOOTER.replace("{prefix}", "")
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(index)
+
+    # ---------- صفحه‌ی هر مقاله ----------
+    for idx, a in enumerate(articles):
+        out_dir = os.path.join(ROOT, "articles", a["slug"])
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "cover.svg"), "w", encoding="utf-8") as f:
+            f.write(cover_svg(a["slug"]))
+        url = f"{BASE_URL}/articles/{a['slug']}/"
+        toc_items = "".join(
+            f'<li class="toc-l{level}"><a href="#{hid}">{html.escape(text)}</a></li>'
+            for level, hid, text in a["toc"] if level == 2
+        )
+        tags = "".join(f'<span class="chip soft">#{html.escape(t)}</span>' for t in a["tags"])
+        related = [x for x in articles if x["slug"] != a["slug"]][:2]
+        related_html = "".join(card(x, "../../") for x in related)
+        prev_a = articles[idx - 1] if idx > 0 else None
+        next_a = articles[idx + 1] if idx + 1 < len(articles) else None
+        nav = ""
+        if prev_a:
+            nav += f'<a class="pn" href="../{prev_a["slug"]}/index.html">→ مقاله‌ی قبلی<br><strong>{html.escape(prev_a["title"])}</strong></a>'
+        if next_a:
+            nav += f'<a class="pn" href="../{next_a["slug"]}/index.html">مقاله‌ی بعدی ←<br><strong>{html.escape(next_a["title"])}</strong></a>'
+        page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
+                    f"{BASE_URL}/articles/{a['slug']}/cover.svg", "../../")
+        page += f'''<div id="progress"></div>
+<main class="article-wrap">
+<article class="article">
+  <div class="card-meta center"><span class="chip">{html.escape(a['category'])}</span></div>
+  <h1>{html.escape(a['title'])}</h1>
+  <p class="lede">{html.escape(a['excerpt'])}</p>
+  <img class="cover" src="cover.svg" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}">
+  <div class="byline">
+    <span>✍️ نویسنده: <strong>{html.escape(a['author'])}</strong></span>
+    <span>🗓️ {html.escape(a['date'])}</span>
+    <span>⏱️ حدود {fa_num(a['reading'])} دقیقه مطالعه</span>
+  </div>
+  <details class="toc" open>
+    <summary>فهرست مطالب</summary>
+    <ul>{toc_items}</ul>
+  </details>
+  <div class="content">
+{a['html']}
+  </div>
+  <div class="tags">{tags}</div>
+  <div class="share">
+    <span>به اشتراک بگذارید:</span>
+    <button type="button" id="copy-link">🔗 کپی لینک</button>
+    <a target="_blank" rel="noopener" href="https://t.me/share/url?url={url}&text={html.escape(a['title'])}">تلگرام</a>
+    <a target="_blank" rel="noopener" href="https://wa.me/?text={html.escape(a['title'])}%20{url}">واتس‌اپ</a>
+  </div>
+  <nav class="prev-next">{nav}</nav>
+</article>
+<section class="related">
+  <h2 class="section-title">مقاله‌های دیگر</h2>
+  <div class="grid">{related_html}</div>
+</section>
+</main>
+'''
+        page += FOOTER.replace("{prefix}", "../../")
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+
+    # ---------- فایل‌های جانبی ----------
+    urls = [BASE_URL + "/"] + [f"{BASE_URL}/articles/{a['slug']}/" for a in articles]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap)
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+    nf = head(f"صفحه پیدا نشد | {SITE_TITLE}", "این صفحه وجود ندارد.", BASE_URL + "/404.html",
+              BASE_URL + f"/articles/{featured['slug']}/cover.svg", "/articles-fa/")
+    nf += '''<main class="center not-found">
+<h1>۴۰۴</h1><p>این صفحه پیدا نشد؛ شاید آدرسش عوض شده باشد.</p>
+<p><a class="btn" href="/articles-fa/index.html">بازگشت به صفحه‌ی اصلی ←</a></p></main>
+'''
+    nf += FOOTER.replace("{prefix}", "/articles-fa/")
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(nf)
+
+    print(f"✅ ساخته شد: {len(articles)} مقاله")
+    for a in articles:
+        print(f"   - {a['title']} ({a['words']} کلمه، {a['reading']} دقیقه)")
+
+
+if __name__ == "__main__":
+    build()
