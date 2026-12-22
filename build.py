@@ -399,7 +399,17 @@ def build():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap)
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: {BASE_URL}/sitemap.xml\n")
+    # پاک‌سازی خروجی مقاله‌هایی که فایلشان حذف شده است
+    live_slugs = {a["slug"] for a in articles}
+    for name in os.listdir(src_dir):
+        folder = os.path.join(src_dir, name)
+        if os.path.isdir(folder) and name not in live_slugs:
+            stale = os.path.join(folder, "index.html")
+            if os.path.exists(stale):
+                os.remove(stale)
+            if not os.listdir(folder):
+                os.rmdir(folder)
     nf = head(f"صفحه پیدا نشد | {SITE_TITLE}", "این صفحه وجود ندارد.", BASE_URL + "/404.html",
               BASE_URL + f"/articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}", "/articles-fa/")
     nf += '''<main class="center not-found">

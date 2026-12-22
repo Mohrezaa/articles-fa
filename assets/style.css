@@ -114,6 +114,14 @@ main{max-width:1080px;margin:0 auto;padding:1.2rem}
   margin:1.5rem 0;padding:1rem 1.4rem;background:var(--surface);
   border-right:5px solid var(--accent);border-radius:12px;font-size:1.08rem;
 }
+.content .callout{
+  background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;
+  padding:1rem 1.3rem;margin:1.5rem 0;
+}
+html[data-theme="dark"] .content .callout{background:#3a2f14;border-color:#92600a}
+.content figure{margin:1.5rem 0;text-align:center}
+.content figure img{border-radius:14px;margin:0 auto}
+.content figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem}
 .content ul,.content ol{padding-right:1.5rem}
 .content li{margin:.45rem 0}
 .content hr{border:none;border-top:1px dashed var(--border);margin:2.2rem 0}

@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>پنل مدیریت مقالات</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b45309'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f7f4; --surface:#ffffff; --surface-soft:#fbf7ee; --text:#292524;
+  --muted:#78716c; --accent:#b45309; --accent-dark:#92400e; --accent-soft:#fef3c7;
+  --border:#e7ddd0; --danger:#b91c1c; --danger-soft:#fee2e2; --ok:#15803d; --ok-soft:#dcfce7;
+  --shadow:0 10px 30px rgba(60,45,20,.10); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;font-size:16px}
+a{color:var(--accent-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--text)}
+.muted{color:var(--muted)} .small{font-size:.88rem} .ltr{direction:ltr;unicode-bidi:embed}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;gap:.7rem}
+.brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:1.25rem;font-weight:900;flex-shrink:0}
+.topbar h1{font-size:1.05rem;margin:0;line-height:1.4}
+.topbar .spacer{flex:1}
+main{max-width:1180px;margin:0 auto;padding:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:#fff;border:1px solid var(--accent);padding:.55rem 1.25rem;border-radius:999px;font-weight:700;font-size:.98rem}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{background:var(--surface-soft)}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.small{padding:.3rem .9rem;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:wait}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:.05rem .7rem;font-size:.82rem;font-weight:700}
+.chip.featured{background:var(--accent);color:#fff}
+label.field{display:block;margin-bottom:.9rem}
+label.field>span{display:block;font-weight:700;margin-bottom:.25rem;font-size:.95rem}
+label.field .hint{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+.field input[type=text],.field input[type=password],.field textarea,.field select{
+  width:100%;padding:.6rem .9rem;border:1px solid var(--border);border-radius:12px;background:#fff}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.switch-row{display:flex;align-items:center;gap:.6rem;font-weight:700;padding:.5rem 0}
+.switch-row input{width:22px;height:22px;accent-color:var(--accent)}
+.notice{border-radius:12px;padding:.8rem 1.1rem;margin:.8rem 0;border:1px solid var(--border);background:var(--surface-soft)}
+.notice.warn{background:var(--accent-soft);border-color:#fcd34d}
+.notice.error{background:var(--danger-soft);border-color:#fca5a5;color:#7f1d1d}
+.notice.ok{background:var(--ok-soft);border-color:#86efac;color:#14532d}
+ol.steps{padding-right:1.4rem;margin:.5rem 0}
+ol.steps li{margin:.45rem 0}
+code{background:var(--surface-soft);border:1px solid var(--border);border-radius:6px;padding:.05rem .45rem;font-size:.9em;direction:ltr;unicode-bidi:embed}
+/* فهرست مقالات */
+.list-head{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem}
+.list-head h2{margin:0;font-size:1.35rem}
+#search{flex:1;min-width:200px;padding:.6rem 1rem;border-radius:999px;border:1px solid var(--border);background:#fff}
+.article-row{display:flex;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.article-row:last-child{border-bottom:none}
+.article-row img{width:104px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--border);flex-shrink:0;background:var(--surface-soft)}
+.article-row .grow{flex:1;min-width:0}
+.article-row h3{margin:0 0 .15rem;font-size:1.05rem;line-height:1.6}
+.article-row .meta{color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.row-actions{display:flex;gap:.45rem;flex-shrink:0;flex-wrap:wrap}
+@media(max-width:640px){.article-row img{width:76px;height:52px}.row-actions{flex-direction:column}}
+/* ویرایشگر */
+.editor-head{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.editor-head h2{margin:0;font-size:1.3rem;flex:1;min-width:200px}
+.tabs{display:flex;gap:.45rem;margin:.8rem 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.4rem 1.1rem;font-weight:700}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+.toolbar button{border:1px solid var(--border);background:var(--surface-soft);border-radius:10px;padding:.3rem .75rem;font-size:.9rem;font-weight:600}
+.toolbar button:hover{border-color:var(--accent)}
+.toolbar .sep{width:1px;background:var(--border);margin:.2rem .15rem}
+#body-editor{width:100%;min-height:56vh;padding:1rem;border:1px solid var(--border);border-radius:14px;background:#fff;line-height:2;font-size:1.02rem;resize:vertical}
+.editor-cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+@media(max-width:900px){.editor-cols{grid-template-columns:1fr}}
+.preview{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;line-height:2.05;overflow-wrap:break-word;max-height:78vh;overflow:auto}
+.preview img{max-width:100%;border-radius:12px}
+.preview figure{margin:1.2rem 0;text-align:center}
+.preview figcaption{color:var(--muted);font-size:.88rem}
+.preview blockquote{margin:1.2rem 0;padding:.9rem 1.2rem;background:var(--surface-soft);border:1px solid var(--border);border-right:4px solid var(--accent);border-radius:12px}
+.preview .callout{background:var(--accent-soft);border:1px solid #fcd34d;border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.preview .protocol-box,.preview .game-card{background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.preview .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}
+.preview .newsletter-strip{border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:.8rem 0;margin:1.2rem 0;text-align:center;color:var(--muted)}
+.preview table{border-collapse:collapse;width:100%}
+.preview th,.preview td{border:1px solid var(--border);padding:.4rem .7rem}
+.block-row,.image-row{display:flex;gap:.7rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.block-row:last-child,.image-row:last-child{border-bottom:none}
+.block-row .grow,.image-row .grow{flex:1;min-width:0}
+.block-row .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.image-row img{width:84px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);flex-shrink:0}
+.save-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;z-index:55}
+.save-bar .grow{flex:1}
+.modal-back{position:fixed;inset:0;background:rgba(30,20,5,.5);z-index:100;display:grid;place-items:center;padding:1rem}
+.modal{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:1.4rem;box-shadow:var(--shadow)}
+.modal h3{margin-top:0}
+.modal .actions{display:flex;gap:.6rem;justify-content:flex-start;margin-top:1.1rem;flex-wrap:wrap}
+.toast{position:fixed;bottom:1.2rem;right:50%;transform:translateX(50%);background:#292524;color:#fff;border-radius:12px;padding:.7rem 1.3rem;z-index:120;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.hidden{display:none!important}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.token-row{display:flex;gap:.5rem}
+.token-row input{flex:1}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand-mark">م</span>
+    <h1>پنل مدیریت مقالات<br><span class="muted small">فقط برای خودتان — بازدیدکننده‌ها به اینجا دسترسی ندارند</span></h1>
+    <span class="spacer"></span>
+    <a class="btn ghost small" href="../index.html" target="_blank" rel="noopener">مشاهده‌ی سایت</a>
+    <button id="logout-btn" class="btn ghost small hidden" type="button">خروج</button>
+  </div>
+</header>
+<main>
+  <!-- ورود -->
+  <section id="login-view" class="card hidden">
+    <h2 style="margin-top:0">🔐 ورود به پنل مدیریت</h2>
+    <p>این پنل فقط برای شماست. برای اینکه بتوانید مقاله‌ها را ویرایش کنید، یک «کلید دسترسی» (توکن) گیت‌هاب لازم است؛
+    این کلید فقط در مرورگر همین دستگاه ذخیره می‌شود و هیچ‌جای دیگری فرستاده نمی‌شود، جز خود گیت‌هاب.
+    کسی که کلید نداشته باشد، هیچ تغییری نمی‌تواند بدهد.</p>
+    <div class="notice">
+      <strong>ساختن کلید، قدم‌به‌قدم (فقط یک بار):</strong>
+      <ol class="steps">
+        <li>روی این لینک بزنید و وارد حساب گیت‌هاب‌تان شوید:
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساختن توکن جدید در گیت‌هاب ↗</a></li>
+        <li>در قسمت <span class="ltr">Token name</span> یک اسم بنویسید، مثلاً <code>articles-admin</code>.</li>
+        <li>در قسمت <span class="ltr">Expiration</span> مدت اعتبار را انتخاب کنید (مثلاً ۹۰ روز؛ بعد از پایانش همین کار را تکرار می‌کنید).</li>
+        <li>در قسمت <span class="ltr">Repository access</span> گزینه‌ی <span class="ltr">Only select repositories</span> را بزنید و فقط مخزن <code>articles-fa</code> را انتخاب کنید.</li>
+        <li>در قسمت <span class="ltr">Permissions</span> و بخش <span class="ltr">Repository permissions</span>، جلوی <span class="ltr">Contents</span> گزینه‌ی <span class="ltr">Read and write</span> را انتخاب کنید. چیز دیگری لازم نیست.</li>
+        <li>دکمه‌ی سبز <span class="ltr">Generate token</span> را بزنید، کلید ساخته‌شده را کپی کنید و اینجا بچسبانید.</li>
+      </ol>
+    </div>
+    <label class="field"><span>کلید دسترسی (توکن)</span>
+      <span class="token-row">
+        <input id="token-input" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…">
+        <button id="toggle-token" class="btn ghost" type="button">نمایش</button>
+      </span>
+      <span class="hint">کلید را به هیچ‌کس ندهید؛ هرکس آن را داشته باشد می‌تواند مقاله‌های سایت را عوض کند.</span>
+    </label>
+    <div id="login-error"></div>
+    <button id="login-btn" class="btn" type="button">ورود به پنل</button>
+  </section>
+
+  <!-- فهرست مقالات -->
+  <section id="list-view" class="hidden">
+    <div class="card">
+      <div class="list-head">
+        <h2>📚 مقاله‌های من</h2>
+        <input id="search" type="search" placeholder="جستجو در مقاله‌ها…">
+        <button id="new-btn" class="btn" type="button">✍️ مقاله‌ی جدید</button>
+        <button id="refresh-btn" class="btn ghost" type="button">🔄 تازه‌سازی</button>
+      </div>
+      <div id="list-status"></div>
+      <div id="article-list"></div>
+    </div>
+    <p class="muted small">هر تغییری که اینجا «انتشار» کنید، مستقیم در گیت‌هاب ذخیره می‌شود و حدود ۱ تا ۲ دقیقه بعد روی سایت زنده دیده می‌شود.
+    این آدرس را در گوشی‌تان بوکمارک کنید تا همیشه دم دست باشد.</p>
+  </section>
+
+  <!-- ویرایشگر -->
+  <section id="editor-view" class="hidden">
+    <div class="card">
+      <div class="editor-head">
+        <button id="back-btn" class="btn ghost" type="button">→ بازگشت به فهرست</button>
+        <h2 id="editor-title">ویرایش مقاله</h2>
+        <a id="view-live" class="btn ghost small hidden" href="#" target="_blank" rel="noopener">مشاهده در سایت ↗</a>
+      </div>
+      <div id="editor-notices"></div>
+      <div class="grid2">
+        <label class="field"><span>عنوان مقاله</span><input id="f-title" type="text"></label>
+        <label class="field"><span>آدرس مقاله (انگلیسی)</span>
+          <input id="f-slug" type="text" dir="ltr">
+          <span class="hint" id="slug-hint"></span></label>
+        <label class="field"><span>دسته‌بندی</span><input id="f-category" type="text" list="category-list"><datalist id="category-list"></datalist></label>
+        <label class="field"><span>تاریخ انتشار (شمسی)</span><input id="f-date" type="text" placeholder="۱ دی ۱۴۰۴"></label>
+        <label class="field"><span>نویسنده</span><input id="f-author" type="text"></label>
+        <label class="field"><span>ترتیب نمایش در فهرست</span><input id="f-order" type="text" dir="ltr" inputmode="numeric">
+          <span class="hint">عدد کوچک‌تر یعنی بالاتر در فهرست صفحه‌ی اصلی.</span></label>
+      </div>
+      <label class="field"><span>خلاصه (در کارت صفحه‌ی اصلی دیده می‌شود)</span><textarea id="f-excerpt" rows="2"></textarea></label>
+      <div class="grid2">
+        <label class="field"><span>برچسب‌ها (با ویرگول جدا کنید)</span><input id="f-tags" type="text"></label>
+        <div class="switch-row"><input id="f-featured" type="checkbox"><label for="f-featured">⭐ مقاله‌ی برگزیده‌ی صفحه‌ی اصلی باشد</label></div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" data-tab="write" class="active">✏️ متن مقاله</button>
+        <button type="button" data-tab="preview">👁️ پیش‌نمایش</button>
+        <button type="button" data-tab="blocks">🧩 بخش‌ها، باکس‌ها و تصاویر</button>
+      </div>
+      <div id="tab-write">
+        <div class="toolbar" id="toolbar">
+          <button type="button" data-act="h2">تیتر بزرگ</button>
+          <button type="button" data-act="h3">تیتر کوچک</button>
+          <button type="button" data-act="bold"><strong>پررنگ</strong></button>
+          <button type="button" data-act="italic"><em>مورب</em></button>
+          <button type="button" data-act="ul">• فهرست</button>
+          <button type="button" data-act="ol">۱. فهرست شماره‌دار</button>
+          <button type="button" data-act="link">🔗 لینک</button>
+          <button type="button" data-act="hr">خط جداکننده</button>
+          <span class="sep"></span>
+          <button type="button" data-box="rule">📌 باکس قاعده</button>
+          <button type="button" data-box="supp">💡 توضیح تکمیلی</button>
+          <button type="button" data-box="callout">🟨 کادر رنگی</button>
+          <button type="button" data-box="quote">❝ نقل‌قول</button>
+          <button type="button" data-box="checklist">☑️ چک‌لیست</button>
+        </div>
+        <textarea id="body-editor" dir="rtl" spellcheck="false" placeholder="متن مقاله را اینجا بنویسید…"></textarea>
+        <p class="muted small"><span id="word-count"></span> · پیش‌نویس به‌صورت خودکار در همین مرورگر ذخیره می‌شود تا اگر صفحه بسته شد، نوشته‌تان نپرد.</p>
+      </div>
+      <div id="tab-preview" class="hidden">
+        <div id="preview" class="preview"></div>
+        <p class="muted small">پیش‌نمایش تقریبی است؛ ظاهر نهایی روی سایت همین قالب و رنگ‌ها را دارد.</p>
+      </div>
+      <div id="tab-blocks" class="hidden">
+        <h3>🧩 بخش‌ها و باکس‌های این مقاله</h3>
+        <p class="muted small">هر مورد را می‌توانید با دکمه‌ی حذف، دقیقاً از متن مقاله بردارید. حذف اول در پیش‌نویس اعمال می‌شود و با «انتشار تغییرات» نهایی می‌شود.</p>
+        <div id="block-list"></div>
+        <h3 style="margin-top:1.6rem">🖼️ تصاویر این مقاله</h3>
+        <p class="muted small">تصویر تازه آپلود کنید، تصویر موجود را جایگزین کنید، کاور مقاله را عوض کنید، یا تصویر را در جای نشانگرِ متن درج کنید.</p>
+        <div id="image-list"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+          <label class="btn ghost" style="cursor:pointer">⬆️ آپلود تصویر تازه
+            <input id="upload-input" type="file" accept="image/*" class="hidden"></label>
+          <label class="btn ghost" style="cursor:pointer">🌅 تغییر تصویر کاور
+            <input id="cover-input" type="file" accept="image/*" class="hidden"></label>
+        </div>
+        <p class="muted small">برای سبک ماندن سایت، تصویر زیر ۲ مگابایت بهتر است.</p>
+      </div>
+    </div>
+    <div class="save-bar">
+      <span class="grow" id="save-status"></span>
+      <button id="discard-draft-btn" class="btn ghost hidden" type="button">دور انداختن پیش‌نویس</button>
+      <button id="save-btn" class="btn" type="button">🚀 انتشار تغییرات</button>
+    </div>
+  </section>
+</main>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+"use strict";
+const OWNER="Mohrezaa", REPO="articles-fa", BRANCH="main";
+const API="https://api.github.com";
+const SITE="https://mohrezaa.github.io/articles-fa";
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
+const $=id=>document.getElementById(id);
+const faNum=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let token=localStorage.getItem("articles-admin-token")||"";
+let articles=[];        // {slug,path,sha,fields:[{k,v}],meta,body}
+let treePaths=[];       // همه‌ی مسیرهای مخزن
+let editing=null;       // وضعیت ویرایش جاری
+let dirty=false;
+
+/* ---------- ابزار پایه ---------- */
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function b64encodeText(text){
+  const bytes=new TextEncoder().encode(text);let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function b64decodeText(b64){
+  const bin=atob(b64.replace(/\s/g,""));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function toast(msg,ms=4200){
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  $("toast-root").appendChild(t);setTimeout(()=>t.remove(),ms);
+}
+function notice(el,msg,kind=""){
+  el.innerHTML=msg?`<div class="notice ${kind}">${msg}</div>`:"";
+}
+function modal(html){
+  return new Promise(resolve=>{
+    const root=$("modal-root");
+    root.innerHTML=`<div class="modal-back"><div class="modal">${html}</div></div>`;
+    root.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{
+      const v=b.dataset.close;
+      const inp=root.querySelector("input");
+      const val=inp?inp.value.trim():null;
+      root.innerHTML="";
+      resolve(inp?{ok:v==="yes",value:val}:(v==="yes"?true:v==="no"?false:v));
+    });
+    const inp=root.querySelector("input");if(inp)inp.focus();
+  });
+}
+async function confirmBox(title,body,yesLabel="بله، انجام شود"){
+  return modal(`<h3>${esc(title)}</h3><p>${body}</p>
+    <div class="actions"><button class="btn danger" data-close="yes">${esc(yesLabel)}</button>
+    <button class="btn ghost" data-close="no">انصراف</button></div>`);
+}
+function todayJalali(){
+  try{return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}
+  catch(e){return ""}
+}
+function slugify(title){
+  const map={"آ":"a","ا":"a","ب":"b","پ":"p","ت":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"gh","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","و":"v","ه":"h","ی":"y","ي":"y","ك":"k","ة":"h","ؤ":"o","ئ":"y","ء":"","‌":"-"};
+  let s="";for(const ch of title.toLowerCase())s+=map[ch]??ch;
+  s=s.replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").replace(/-{2,}/g,"-");
+  return s.slice(0,60).replace(/-+$/,"");
+}
+const SLUG_RE=/^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/* ---------- مشخصات بالای مقاله (frontmatter) ---------- */
+function parseArticle(text){
+  const fields=[];let body=text;
+  if(text.startsWith("---")){
+    const end=text.indexOf("\n---",3);
+    if(end!==-1){
+      const head=text.slice(3,end);body=text.slice(end+4).replace(/^\n+/,"");
+      for(const line of head.split("\n")){
+        const i=line.indexOf(":");
+        if(i>0)fields.push({k:line.slice(0,i).trim(),v:line.slice(i+1).trim().replace(/^["']|["']$/g,"")});
+      }
+    }
+  }
+  const meta={};for(const f of fields)meta[f.k]=f.v;
+  return {fields,meta,body};
+}
+function getField(fields,k){const f=fields.find(x=>x.k===k);return f?f.v:""}
+function setField(fields,k,v){
+  const f=fields.find(x=>x.k===k);
+  if(v===""||v==null){if(f)fields.splice(fields.indexOf(f),1);return}
+  if(f)f.v=v;else fields.push({k,v});
+}
+function serializeArticle(fields,body){
+  const head=fields.map(f=>`${f.k}: ${f.v}`).join("\n");
+  return `---\n${head}\n---\n\n${body.replace(/^\n+/,"").replace(/\s+$/,"")}\n`;
+}
+
+/* ---------- گیت‌هاب ---------- */
+async function gh(path,opts={}){
+  const res=await fetch(API+path,{
+    ...opts,
+    headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28",...(opts.headers||{})}
+  });
+  if(!res.ok){
+    let msg="";try{msg=(await res.json()).message||""}catch(e){}
+    const err=new Error(msg||("HTTP "+res.status));err.status=res.status;throw err;
+  }
+  return res.status===204?null:res.json();
+}
+function ghErrorFa(err){
+  if(err.status===401)return "کلید دسترسی معتبر نیست یا منقضی شده است. یک کلید تازه بسازید و دوباره وارد شوید.";
+  if(err.status===403)return "این کلید اجازه‌ی این کار را ندارد. مطمئن شوید هنگام ساخت کلید، مخزن articles-fa و دسترسی Contents: Read and write را انتخاب کرده‌اید.";
+  if(err.status===404)return "مخزن یا فایل پیدا نشد. مطمئن شوید کلید برای مخزن articles-fa ساخته شده است.";
+  if(err.status===409||err.status===422)return "نسخه‌ی سایت همین حالا تغییر کرده است؛ صفحه را تازه‌سازی کنید و دوباره تلاش کنید.";
+  return "خطا در ارتباط با گیت‌هاب: "+esc(err.message||err);
+}
+async function commitFiles(changes,message){
+  // changes: [{path, contentB64}] یا {path, delete:true}
+  const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+  const headSha=ref.object.sha;
+  const headCommit=await gh(`/repos/${OWNER}/${REPO}/git/commits/${headSha}`);
+  const treeEntries=[];
+  for(const ch of changes){
+    if(ch.delete){treeEntries.push({path:ch.path,mode:"100644",type:"blob",sha:null});continue}
+    const blob=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",
+      body:JSON.stringify({content:ch.contentB64,encoding:"base64"})});
+    treeEntries.push({path:ch.path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  const tree=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",
+    body:JSON.stringify({base_tree:headCommit.tree.sha,tree:treeEntries})});
+  const commit=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",
+    body:JSON.stringify({message,tree:tree.sha,parents:[headSha]})});
+  await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",
+    body:JSON.stringify({sha:commit.sha})});
+  return commit;
+}
+/* ---------- ورود و فهرست ---------- */
+function show(view){
+  for(const v of ["login-view","list-view","editor-view"])$(v).classList.toggle("hidden",v!==view);
+  $("logout-btn").classList.toggle("hidden",view==="login-view");
+  window.scrollTo(0,0);
+}
+async function validateToken(t){
+  token=t;
+  const repo=await gh(`/repos/${OWNER}/${REPO}`);
+  if(repo.permissions&&repo.permissions.push===false)
+    throw Object.assign(new Error("no push"),{status:403});
+  return repo;
+}
+async function loadArticles(){
+  notice($("list-status"),'<span class="spinner"></span> در حال خواندن مقاله‌ها از گیت‌هاب…');
+  const [dir,tree]=await Promise.all([
+    gh(`/repos/${OWNER}/${REPO}/contents/articles?ref=${BRANCH}`),
+    gh(`/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`)
+  ]);
+  treePaths=tree.tree.filter(x=>x.type==="blob").map(x=>x.path);
+  const mds=dir.filter(x=>x.name.endsWith(".md"));
+  articles=[];
+  for(const f of mds){
+    const file=await gh(`/repos/${OWNER}/${REPO}/contents/${f.path}?ref=${BRANCH}`);
+    const parsed=parseArticle(b64decodeText(file.content));
+    articles.push({slug:parsed.meta.slug||f.name.replace(/\.md$/,""),path:f.path,sha:file.sha,...parsed});
+  }
+  articles.sort((a,b)=>String(a.meta.order||"99").localeCompare(String(b.meta.order||"99")));
+  notice($("list-status"),"");
+  renderList();
+}
+function coverUrl(a){
+  const cover=a.meta.cover||"cover.svg";
+  return `${SITE}/articles/${a.slug}/${cover}`;
+}
+function renderList(){
+  const q=($("search").value||"").trim();
+  const list=articles.filter(a=>!q||(a.meta.title+" "+(a.meta.category||"")+" "+(a.meta.tags||"")).includes(q));
+  $("article-list").innerHTML=list.length?list.map(a=>`
+    <div class="article-row">
+      <img src="${esc(coverUrl(a))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div class="grow">
+        <h3>${esc(a.meta.title||a.slug)}</h3>
+        <div class="meta">
+          <span class="chip">${esc(a.meta.category||"عمومی")}</span>
+          ${a.meta.featured==="true"?'<span class="chip featured">⭐ برگزیده</span>':""}
+          <span>${esc(a.meta.date||"")}</span>
+          <span class="ltr small">${esc(a.slug)}</span>
+        </div>
+      </div>
+      <div class="row-actions">
+        <button class="btn small" data-edit="${esc(a.slug)}" type="button">✏️ ویرایش</button>
+        <a class="btn ghost small" href="${SITE}/articles/${esc(a.slug)}/" target="_blank" rel="noopener">مشاهده</a>
+        <button class="btn ghost small" data-del="${esc(a.slug)}" type="button" style="color:var(--danger)">🗑️ حذف</button>
+      </div>
+    </div>`).join("")
+    :'<p class="muted">مقاله‌ای پیدا نشد.</p>';
+  $("article-list").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
+  $("article-list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteArticle(b.dataset.del));
+  const cats=[...new Set(articles.map(a=>a.meta.category).filter(Boolean))];
+  $("category-list").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+}
+async function deleteArticle(slug){
+  const a=articles.find(x=>x.slug===slug);if(!a)return;
+  const typed=await modal(`<h3>🗑️ حذف مقاله</h3>
+    <p>مقاله‌ی «<strong>${esc(a.meta.title||slug)}</strong>» و همه‌ی تصویرهایش از سایت حذف می‌شود و دیگر برنمی‌گردد.</p>
+    <p>برای تأیید، کلمه‌ی <strong>حذف</strong> را بنویسید:</p>
+    <label class="field"><input id="del-confirm" type="text" autocomplete="off"></label>
+    <div class="actions"><button class="btn danger" data-close="yes">حذف نهایی مقاله</button>
+    <button class="btn ghost" data-close="no">انصراف</button></div>`);
+  if(!typed||!typed.ok)return;
+  if(typed.value!=="حذف"){toast("برای حذف، کلمه‌ی «حذف» را دقیق بنویسید.");return}
+  try{
+    toast("در حال حذف مقاله…",8000);
+    const paths=treePaths.filter(p=>p===a.path||p.startsWith(`articles/${slug}/`));
+    const remaining=articles.filter(x=>x.slug!==slug)
+      .map(x=>({slug:x.slug,fields:x.fields,body:x.body}));
+    const generated=await buildSite(remaining);
+    const changes=paths.map(p=>({path:p,delete:true}));
+    for(const [p,text] of generated)changes.push({path:p,contentB64:b64encodeText(text)});
+    await commitFiles(changes,`حذف مقاله: ${a.meta.title||slug}`);
+    localStorage.removeItem("articles-admin-draft-"+slug);
+    toast("✅ مقاله حذف شد؛ حدود ۱ تا ۲ دقیقه بعد از سایت هم برداشته می‌شود.");
+    await loadArticles();
+  }catch(err){toast(ghErrorFa(err),7000)}
+}
+
+/* ---------- ویرایشگر ---------- */
+const NEW_TEMPLATE=`اینجا مقدمه‌ی مقاله را بنویسید؛ در چند جمله بگویید این مقاله درباره‌ی چیست و خواننده چه چیزی به دست می‌آورد.
+
+## تیتر بخش اول
+
+متن این بخش را اینجا بنویسید. برای **پررنگ‌کردن** کلمه‌های مهم از دکمه‌ی نوار ابزار استفاده کنید.
+
+<div class="callout"><strong>توضیح تکمیلی:</strong> نکته‌ی اضافه یا مثال کاربردی را اینجا بنویسید.</div>
+
+## تیتر بخش دوم
+
+ادامه‌ی متن مقاله…
+
+- نکته‌ی اول
+- نکته‌ی دوم
+- نکته‌ی سوم
+
+> **قاعده:** جمله‌ی طلایی این بخش را اینجا بنویسید.
+
+## جمع‌بندی
+
+در پایان، حرف اصلی مقاله را در چند جمله جمع‌بندی کنید.
+
+- ☐ کار اول برای انجام
+- ☐ کار دوم برای انجام
+- ☐ کار سوم برای انجام`;
+function openEditor(slug){
+  const a=articles.find(x=>x.slug===slug);
+  editing={
+    isNew:false,slug:a.slug,path:a.path,sha:a.sha,
+    fields:a.fields.map(f=>({...f})),body:a.body,
+    pendingImages:new Map(), // path -> {b64,dataUrl,name}
+    rich:a.meta.format==="html"||a.meta.layout==="rich"
+  };
+  fillEditor(a.meta.title||slug);
+  maybeRestoreDraft();
+}
+function newArticle(){
+  const maxOrder=Math.max(0,...articles.map(a=>parseInt(a.meta.order)||0));
+  editing={
+    isNew:true,slug:"",path:"",sha:null,pendingImages:new Map(),rich:false,
+    fields:[
+      {k:"title",v:""},{k:"slug",v:""},{k:"category",v:"توسعه‌ی فردی"},
+      {k:"date",v:todayJalali()},{k:"excerpt",v:""},{k:"tags",v:""},
+      {k:"featured",v:"false"},{k:"order",v:String(maxOrder+1).padStart(2,"0")},
+      {k:"author",v:"سید محمدرضا جلالی خیرآبادی"}
+    ],
+    body:NEW_TEMPLATE
+  };
+  fillEditor("✍️ مقاله‌ی جدید از صفر");
+  maybeRestoreDraft();
+}
+function fillEditor(heading){
+  const f=editing.fields;
+  $("editor-title").textContent=heading;
+  $("f-title").value=getField(f,"title");
+  $("f-slug").value=getField(f,"slug");
+  $("f-slug").readOnly=!editing.isNew;
+  $("slug-hint").textContent=editing.isNew
+    ?"آدرس اینترنتی مقاله؛ فقط حروف انگلیسی کوچک، عدد و خط تیره. از روی عنوان پیشنهاد داده می‌شود و می‌توانید عوضش کنید."
+    :"آدرس مقاله ثابت است تا لینک‌هایی که قبلاً به اشتراک گذاشته‌اید خراب نشوند.";
+  $("f-category").value=getField(f,"category");
+  $("f-date").value=getField(f,"date");
+  $("f-author").value=getField(f,"author");
+  $("f-order").value=getField(f,"order");
+  $("f-excerpt").value=getField(f,"excerpt");
+  $("f-tags").value=getField(f,"tags");
+  $("f-featured").checked=getField(f,"featured")==="true";
+  $("body-editor").value=editing.body;
+  $("view-live").classList.toggle("hidden",editing.isNew);
+  if(!editing.isNew)$("view-live").href=`${SITE}/articles/${editing.slug}/`;
+  notice($("editor-notices"),
+    editing.rich?'<div class="notice warn">🎨 این مقاله قالب ویژه دارد؛ متن، باکس‌ها و تصویرهایش قابل ویرایش‌اند. مراقب باشید برچسب‌های HTML داخل متن را پاک نکنید؛ برای حذف باکس‌ها از تب «بخش‌ها، باکس‌ها و تصاویر» استفاده کنید.</div>':"");
+  dirty=false;updateWordCount();renderBlocks();renderImages();switchTab("write");
+  $("save-status").textContent="";
+  show("editor-view");
+}
+function collectFields(){
+  const f=editing.fields.map(x=>({...x}));
+  setField(f,"title",$("f-title").value.trim());
+  setField(f,"slug",$("f-slug").value.trim());
+  setField(f,"category",$("f-category").value.trim()||"عمومی");
+  setField(f,"date",$("f-date").value.trim());
+  setField(f,"author",$("f-author").value.trim());
+  setField(f,"order",$("f-order").value.trim()||"99");
+  setField(f,"excerpt",$("f-excerpt").value.trim());
+  setField(f,"tags",$("f-tags").value.trim());
+  setField(f,"featured",$("f-featured").checked?"true":"false");
+  return f;
+}
+function draftKey(){return "articles-admin-draft-"+(editing.isNew?"new":editing.slug)}
+function saveDraft(){
+  if(!editing)return;
+  const data={fields:collectFields(),body:$("body-editor").value,at:Date.now()};
+  try{localStorage.setItem(draftKey(),JSON.stringify(data))}catch(e){}
+  $("discard-draft-btn").classList.remove("hidden");
+}
+function maybeRestoreDraft(){
+  let raw=null;try{raw=localStorage.getItem(draftKey())}catch(e){}
+  $("discard-draft-btn").classList.toggle("hidden",!raw);
+  if(!raw)return;
+  let d;try{d=JSON.parse(raw)}catch(e){return}
+  if(d.body===editing.body&&JSON.stringify(d.fields)===JSON.stringify(collectFields()))return;
+  notice($("editor-notices"),
+    `<div class="notice warn">📝 یک پیش‌نویس ذخیره‌نشده از قبل دارید (${new Date(d.at).toLocaleString("fa-IR")}).
+     <button class="btn small" id="restore-draft" type="button">برگرداندن پیش‌نویس</button>
+     <button class="btn ghost small" id="ignore-draft" type="button">نادیده گرفتن</button></div>`);
+  $("restore-draft").onclick=()=>{
+    editing.fields=d.fields;editing.body=d.body;
+    fillEditor($("editor-title").textContent);
+    notice($("editor-notices"),'<div class="notice ok">پیش‌نویس برگردانده شد؛ برای نهایی‌شدن «انتشار تغییرات» را بزنید.</div>');
+    dirty=true;
+  };
+  $("ignore-draft").onclick=()=>{localStorage.removeItem(draftKey());notice($("editor-notices"),"");$("discard-draft-btn").classList.add("hidden")};
+}
+function updateWordCount(){
+  const words=($("body-editor").value.replace(/<[^>]+>/g," ").match(/\S+/g)||[]).length;
+  $("word-count").textContent=`${faNum(words)} کلمه · حدود ${faNum(Math.max(1,Math.round(words/170)))} دقیقه مطالعه`;
+}
+function markDirty(){dirty=true;saveDraft();updateWordCount()}
+function switchTab(name){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  for(const t of ["write","preview","blocks"])$("tab-"+t).classList.toggle("hidden",t!==name);
+  if(name==="preview")renderPreview();
+  if(name==="blocks"){renderBlocks();renderImages()}
+}
+/* ---------- ابزار متن و باکس‌ها ---------- */
+function insertAtCursor(text,selectStart=null,selectEnd=null){
+  const ta=$("body-editor");const s=ta.selectionStart,e=ta.selectionEnd;
+  ta.value=ta.value.slice(0,s)+text+ta.value.slice(e);
+  ta.focus();
+  if(selectStart!=null)ta.setSelectionRange(s+selectStart,s+selectEnd);
+  else ta.setSelectionRange(s+text.length,s+text.length);
+  markDirty();
+}
+function wrapSelection(before,after,placeholder){
+  const ta=$("body-editor");const s=ta.selectionStart,e=ta.selectionEnd;
+  const sel=ta.value.slice(s,e)||placeholder;
+  insertAtCursor(before+sel+after,before.length,before.length+sel.length);
+}
+function linePrefix(prefix){
+  const ta=$("body-editor");const s=ta.selectionStart;
+  const lineStart=ta.value.lastIndexOf("\n",s-1)+1;
+  ta.value=ta.value.slice(0,lineStart)+prefix+ta.value.slice(lineStart);
+  ta.focus();ta.setSelectionRange(s+prefix.length,s+prefix.length);markDirty();
+}
+const BOX_TEMPLATES={
+  rule:rich=>rich
+    ?'\n\n<blockquote><p><strong>قاعده:</strong> جمله‌ی طلایی این بخش را اینجا بنویسید.</p></blockquote>\n\n'
+    :'\n\n> **قاعده:** جمله‌ی طلایی این بخش را اینجا بنویسید.\n\n',
+  supp:()=>'\n\n<div class="callout"><strong>توضیح تکمیلی:</strong> نکته‌ی اضافه یا مثال کاربردی برای همه‌ی خواننده‌ها را اینجا بنویسید.</div>\n\n',
+  callout:()=>'\n\n<div class="callout"><strong>نکته:</strong> متن کادر رنگی را اینجا بنویسید.</div>\n\n',
+  quote:rich=>rich
+    ?'\n\n<blockquote><p>متن نقل‌قول را اینجا بنویسید.</p><div class="quote-author">— نام گوینده</div></blockquote>\n\n'
+    :'\n\n> متن نقل‌قول را اینجا بنویسید.\n> — نام گوینده\n\n',
+  checklist:rich=>rich
+    ?'\n\n<ul>\n<li>☐ کار اول</li>\n<li>☐ کار دوم</li>\n<li>☐ کار سوم</li>\n</ul>\n\n'
+    :'\n\n- ☐ کار اول\n- ☐ کار دوم\n- ☐ کار سوم\n\n'
+};
+$("toolbar").addEventListener("click",e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  const rich=editing&&editing.rich;
+  if(btn.dataset.box){insertAtCursor(BOX_TEMPLATES[btn.dataset.box](rich));return}
+  switch(btn.dataset.act){
+    case "h2":rich?insertAtCursor('\n\n<h2 id="sec-new">تیتر بخش تازه</h2>\n\n'):linePrefix("## ");break;
+    case "h3":rich?insertAtCursor("\n\n<h3>تیتر کوچک تازه</h3>\n\n"):linePrefix("### ");break;
+    case "bold":wrapSelection("**","**","متن پررنگ");break;
+    case "italic":wrapSelection("*","*","متن مورب");break;
+    case "ul":linePrefix("- ");break;
+    case "ol":linePrefix("1. ");break;
+    case "hr":insertAtCursor("\n\n---\n\n");break;
+    case "link":{
+      const url=prompt("آدرس لینک را وارد کنید:","https://");
+      if(url)wrapSelection("[",`](${url})`,"متن لینک");
+      break}
+  }
+});
+
+/* ---------- بخش‌ها، باکس‌ها و تصاویر داخل متن ---------- */
+function stripTags(s){return s.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
+function findTagBlock(body,start,tag){
+  const re=new RegExp(`<${tag}(\\s|>)|</${tag}>`,"gi");
+  re.lastIndex=start;let depth=0,m;
+  while((m=re.exec(body))){
+    if(m[0].startsWith("</")){depth--;if(depth===0)return m.index+m[0].length}
+    else depth++;
+  }
+  return -1;
+}
+function parseBlocks(body){
+  const blocks=[];
+  const push=(type,label,start,end)=>{if(end>start)blocks.push({type,label,start,end})};
+  let m;
+  const headingRe=/^(#{2,3})\s+(.+)$/gm;
+  while((m=headingRe.exec(body)))push("تیتر",m[2].trim(),m.index,m.index+m[0].length);
+  const hRe=/<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi;
+  while((m=hRe.exec(body)))push("تیتر",stripTags(m[3]),m.index,m.index+m[0].length);
+  const boxRe=/<div class="(callout|protocol-box|game-card|newsletter-strip|translator-credit|author-footer)"[^>]*>/gi;
+  const boxNames={callout:"کادر رنگی","protocol-box":"باکس پروتکل","game-card":"کارت بازی","newsletter-strip":"نوار خبرنامه","translator-credit":"اعتبار مترجم","author-footer":"باکس نویسنده"};
+  while((m=boxRe.exec(body))){
+    const end=findTagBlock(body,m.index,"div");
+    if(end>0)push(boxNames[m[1]]||"باکس",stripTags(body.slice(m.index,end)).slice(0,90),m.index,end);
+  }
+  const bqRe=/<blockquote[^>]*>/gi;
+  while((m=bqRe.exec(body))){
+    const end=findTagBlock(body,m.index,"blockquote");
+    if(end>0){
+      const txt=stripTags(body.slice(m.index,end));
+      push(txt.startsWith("قاعده")?"باکس قاعده":"نقل‌قول",txt.slice(0,90),m.index,end);
+    }
+  }
+  const figRe=/<figure[^>]*>/gi;
+  while((m=figRe.exec(body))){
+    const end=findTagBlock(body,m.index,"figure");
+    if(end>0){
+      const seg=body.slice(m.index,end);
+      const src=(seg.match(/src="([^"]+)"/)||[])[1]||"";
+      push("تصویر",stripTags(seg).slice(0,70)||src,m.index,end);
+    }
+  }
+  const mdImgRe=/^!\[([^\]]*)\]\(([^)]+)\)\s*$/gm;
+  while((m=mdImgRe.exec(body)))push("تصویر",m[1]||m[2],m.index,m.index+m[0].length);
+  const mdQuoteRe=/(^|\n)((?:>[^\n]*\n?)+)/g;
+  while((m=mdQuoteRe.exec(body))){
+    const start=m.index+m[1].length,txt=m[2].replace(/^>\s?/gm,"").trim();
+    push(txt.replace(/\*/g,"").startsWith("قاعده")?"باکس قاعده":"نقل‌قول",txt.replace(/\*/g,"").slice(0,90),start,start+m[2].length);
+  }
+  // حذف موارد تو در تو (مثلاً تیتر داخل باکس پروتکل) تا حذف دقیق بماند
+  blocks.sort((a,b)=>a.start-b.start||b.end-a.end);
+  const out=[];let coveredUntil=-1;
+  for(const b of blocks){if(b.start>=coveredUntil){out.push(b);coveredUntil=b.end}}
+  return out;
+}
+function renderBlocks(){
+  if(!editing)return;
+  const blocks=parseBlocks($("body-editor").value);
+  $("block-list").innerHTML=blocks.length?blocks.map((b,i)=>`
+    <div class="block-row">
+      <span class="chip">${esc(b.type)}</span>
+      <span class="grow label" title="${esc(b.label)}">${esc(b.label)||"بدون عنوان"}</span>
+      <button class="btn ghost small" data-block-del="${i}" type="button" style="color:var(--danger)">🗑️ حذف</button>
+    </div>`).join("")
+    :'<p class="muted">بخش یا باکسی در متن پیدا نشد.</p>';
+  $("block-list").querySelectorAll("[data-block-del]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const fresh=parseBlocks($("body-editor").value);
+      const b=fresh[+btn.dataset.blockDel];if(!b)return;
+      const ok=await confirmBox("حذف این مورد از متن؟",
+        `«${esc(b.type)}: ${esc(b.label.slice(0,80))}» از متن مقاله برداشته می‌شود. تا وقتی «انتشار تغییرات» را نزنید، روی سایت اعمال نمی‌شود.`,
+        "بله، حذف شود");
+      if(!ok)return;
+      const ta=$("body-editor");
+      let s=b.start,e=b.end;
+      while(s>0&&ta.value[s-1]==="\n")s--;
+      while(e<ta.value.length&&ta.value[e]==="\n")e++;
+      ta.value=ta.value.slice(0,s)+"\n\n"+ta.value.slice(e);
+      markDirty();renderBlocks();toast("حذف شد؛ برای نهایی‌شدن «انتشار تغییرات» را بزنید.");
+    };
+  });
+}
+
+/* ---------- تصاویر ---------- */
+const IMG_EXT=/\.(png|jpe?g|gif|webp|svg|avif)$/i;
+function articleImages(){
+  if(!editing||editing.isNew&&!$("f-slug").value.trim())return[];
+  const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+  const prefix=`articles/${slug}/`;
+  const existing=treePaths.filter(p=>p.startsWith(prefix)&&IMG_EXT.test(p))
+    .map(p=>({path:p,rel:p.slice(prefix.length),pending:false}));
+  const pending=[...editing.pendingImages.entries()]
+    .filter(([p])=>p.startsWith(prefix))
+    .map(([p,v])=>({path:p,rel:p.slice(prefix.length),pending:true,dataUrl:v.dataUrl}));
+  const map=new Map(existing.map(x=>[x.path,x]));
+  for(const p of pending)map.set(p.path,p);
+  return [...map.values()].sort((a,b)=>a.rel.localeCompare(b.rel));
+}
+function renderImages(){
+  if(!editing)return;
+  const imgs=articleImages();
+  const cover=getField(collectFields(),"cover")||"cover.svg";
+  $("image-list").innerHTML=imgs.length?imgs.map(im=>`
+    <div class="image-row">
+      <img src="${esc(im.pending?im.dataUrl:`${SITE}/${im.path}`)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <span class="grow"><span class="ltr small">${esc(im.rel)}</span>
+        ${im.rel===cover?' <span class="chip featured">کاور فعلی</span>':""}
+        ${im.pending?' <span class="chip">تازه — منتشر نشده</span>':""}</span>
+      <span class="row-actions">
+        <button class="btn ghost small" data-img-insert="${esc(im.path)}" type="button">درج در متن</button>
+        <button class="btn ghost small" data-img-cover="${esc(im.path)}" type="button">کاور شود</button>
+        <label class="btn ghost small" style="cursor:pointer">جایگزینی فایل
+          <input type="file" accept="image/*" class="hidden" data-img-replace="${esc(im.path)}"></label>
+      </span>
+    </div>`).join("")
+    :'<p class="muted">هنوز تصویری برای این مقاله نیست؛ با دکمه‌ی آپلود اضافه کنید. کاور پیش‌فرض هم خودکار ساخته می‌شود.</p>';
+  $("image-list").querySelectorAll("[data-img-insert]").forEach(b=>b.onclick=()=>insertImageRef(b.dataset.imgInsert));
+  $("image-list").querySelectorAll("[data-img-cover]").forEach(b=>b.onclick=()=>{
+    const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+    const rel=b.dataset.imgCover.slice(`articles/${slug}/`.length);
+    setField(editing.fields,"cover",rel);markDirty();renderImages();
+    toast("کاور مقاله عوض شد؛ با انتشار تغییرات روی سایت می‌آید.");
+  });
+  $("image-list").querySelectorAll("[data-img-replace]").forEach(inp=>{
+    inp.onchange=()=>{if(inp.files[0])stageImage(inp.files[0],inp.dataset.imgReplace)};
+  });
+}
+function insertImageRef(path){
+  const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+  const rel=path.slice(`articles/${slug}/`.length);
+  if(editing.rich)
+    insertAtCursor(`\n\n<figure><img src="${rel}" alt="توضیح تصویر" loading="lazy"/><figcaption>توضیح تصویر</figcaption></figure>\n\n`);
+  else
+    insertAtCursor(`\n\n![توضیح تصویر](${rel})\n\n`);
+  switchTab("write");toast("تصویر در جای نشانگر متن درج شد.");
+}
+function safeImageName(name){
+  const ext=(name.match(/\.[a-z0-9]+$/i)||[".jpg"])[0].toLowerCase();
+  const base=name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"image";
+  return base+ext;
+}
+function readFileB64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve({b64:String(r.result).split(",")[1],dataUrl:String(r.result)});
+    r.onerror=reject;r.readAsDataURL(file);
+  });
+}
+async function stageImage(file,targetPath){
+  if(file.size>2*1024*1024){
+    const ok=await confirmBox("تصویر بزرگ است",
+      `حجم این تصویر ${(file.size/1048576).toFixed(1)} مگابایت است و سایت را کند می‌کند. باز هم آپلود شود؟`,
+      "بله، آپلود شود");
+    if(!ok)return;
+  }
+  const {b64,dataUrl}=await readFileB64(file);
+  editing.pendingImages.set(targetPath,{b64,dataUrl,name:file.name});
+  markDirty();renderImages();
+  toast("تصویر آماده شد؛ با «انتشار تغییرات» روی سایت می‌رود.");
+}
+async function handleUpload(file,asCover){
+  const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+  if(!slug||!SLUG_RE.test(slug)){toast("اول عنوان و آدرس انگلیسی مقاله را کامل کنید، بعد تصویر آپلود کنید.",6000);return}
+  if(asCover){
+    const ext=(file.name.match(/\.[a-z0-9]+$/i)||[".jpg"])[0].toLowerCase();
+    const path=`articles/${slug}/cover${ext}`;
+    await stageImage(file,path);
+    const oldCover=getField(editing.fields,"cover");
+    setField(editing.fields,"cover",`cover${ext}`);
+    if(getField(editing.fields,"og_image")===oldCover)setField(editing.fields,"og_image",`cover${ext}`);
+    renderImages();return;
+  }
+  let name=safeImageName(file.name);
+  let path=`articles/${slug}/images/${name}`;
+  if(treePaths.includes(path)||editing.pendingImages.has(path)){
+    name=name.replace(/(\.[^.]+)$/,"-"+Date.now().toString(36)+"$1");
+    path=`articles/${slug}/images/${name}`;
+  }
+  await stageImage(file,path);
+  insertImageRef(path);
+}
+
+/* ---------- پیش‌نمایش ---------- */
+function renderPreview(){
+  const body=$("body-editor").value;
+  const slug=editing.isNew?$("f-slug").value.trim():editing.slug;
+  let html;
+  if(window.marked){
+    html=marked.parse(body,{breaks:false});
+    if(window.DOMPurify)html=DOMPurify.sanitize(html);
+  }else{
+    html="<p class='muted'>پیش‌نمایش در این مرورگر بارگذاری نشد؛ متن خام:</p><pre style='white-space:pre-wrap'>"+esc(body)+"</pre>";
+  }
+  const pv=$("preview");
+  pv.innerHTML=`<h1 style="line-height:1.6">${esc($("f-title").value||"بدون عنوان")}</h1>`+html;
+  pv.querySelectorAll("img").forEach(img=>{
+    const src=img.getAttribute("src")||"";
+    if(/^(https?:|data:)/.test(src))return;
+    const path=`articles/${slug}/${src.replace(/^\.\//,"")}`;
+    const pending=editing.pendingImages.get(path);
+    img.src=pending?pending.dataUrl:`${SITE}/${path}`;
+  });
+  pv.querySelectorAll("a").forEach(a=>{a.target="_blank";a.rel="noopener"});
+}
+/* ---------- سازنده‌ی صفحه‌های سایت (معادل build.py) ----------
+   تا انتشار از پنل بدون نیاز به GitHub Actions روی سایت بیاید. */
+const SITE_TITLE="مقالات محمدرضا جلالی";
+const TAGLINE="آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی";
+const AUTHOR="سید محمدرضا جلالی خیرآبادی";
+const BASE_URL="https://mohrezaa.github.io/articles-fa";
+function pyEsc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#x27;")}
+function inlineMd(s){
+  s=pyEsc(s);
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g,"<em>$1</em>");
+  s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  return s;
+}
+function mdToHtml(body){
+  const lines=body.split("\n");const out=[],toc=[];let i=0,headingNo=0;
+  while(i<lines.length){
+    const line=lines[i].replace(/\s+$/,"");
+    if(!line.trim()){i++;continue}
+    if(line.trim().startsWith("<")){out.push(line.trim());i++;continue}
+    const img=line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
+    if(img){
+      const alt=img[1].trim(),src=img[2].trim();
+      out.push(`<figure><img src="${pyEsc(src)}" alt="${pyEsc(alt)}" loading="lazy">`+(alt?`<figcaption>${inlineMd(alt)}</figcaption>`:"")+"</figure>");
+      i++;continue;
+    }
+    if(line.trim().startsWith("|")&&i+1<lines.length&&/^\|[\s:|-]+\|$/.test(lines[i+1].trim())){
+      const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const headCells=cells(line);i+=2;const rows=[];
+      while(i<lines.length&&lines[i].trim().startsWith("|")){rows.push(cells(lines[i]));i++}
+      out.push("<div class='table-wrap'><table><thead><tr>"+headCells.map(c=>`<th>${inlineMd(c)}</th>`).join("")+
+        "</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${inlineMd(c)}</td>`).join("")+"</tr>").join("")+"</tbody></table></div>");
+      continue;
+    }
+    const m=line.match(/^(#{2,3})\s+(.*)$/);
+    if(m){
+      const level=m[1].length,text=m[2].trim();headingNo++;
+      toc.push([level,"h"+headingNo,text]);
+      out.push(`<h${level} id="h${headingNo}">${inlineMd(text)}</h${level}>`);i++;continue;
+    }
+    if(["---","***"].includes(line.trim())){out.push("<hr>");i++;continue}
+    if(line.trimStart().startsWith(">")){
+      const quote=[];
+      while(i<lines.length&&lines[i].trimStart().startsWith(">")){quote.push(lines[i].trimStart().slice(1).trim());i++}
+      out.push("<blockquote>"+quote.filter(Boolean).map(inlineMd).join("<br>")+"</blockquote>");continue;
+    }
+    if(/^\s*[-*]\s+/.test(line)){
+      const items=[];
+      while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i])){items.push(lines[i].replace(/^\s*[-*]\s+/,""));i++}
+      out.push("<ul>"+items.map(x=>`<li>${inlineMd(x)}</li>`).join("")+"</ul>");continue;
+    }
+    if(/^\s*\d+[.)]\s+/.test(line)){
+      const items=[];
+      while(i<lines.length&&/^\s*\d+[.)]\s+/.test(lines[i])){items.push(lines[i].replace(/^\s*\d+[.)]\s+/,""));i++}
+      out.push("<ol>"+items.map(x=>`<li>${inlineMd(x)}</li>`).join("")+"</ol>");continue;
+    }
+    const para=[line];i++;
+    while(i<lines.length&&lines[i].trim()&&!/^(#{2,3}\s|>|[-*]\s|\d+[.)]\s|!\[|\|)/.test(lines[i].trim())){
+      para.push(lines[i].replace(/\s+$/,""));i++;
+    }
+    out.push(`<p>${inlineMd(para.join(" "))}</p>`);
+  }
+  return [out.join("\n"),toc];
+}
+const COVER_PALETTES=[["#0f766e","#134e4a","#f59e0b"],["#6d28d9","#312e81","#38bdf8"],["#b45309","#7c2d12","#fde68a"],["#1d4ed8","#172554","#34d399"],["#be123c","#4c0519","#fda4af"]];
+async function md5int(text){
+  const buf=await crypto.subtle.digest("MD5",new TextEncoder().encode(text)).catch(()=>null);
+  if(buf)return BigInt("0x"+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join(""));
+  // جایگزین ساده اگر MD5 در مرورگر نبود (کاور پیش‌فرض کمی فرق می‌کند)
+  let h=0n;for(const c of text)h=(h*131n+BigInt(c.codePointAt(0)))%(1n<<128n);return h;
+}
+async function coverSvg(slug){
+  const h=await md5int(slug);
+  const [c1,c2,accent]=COVER_PALETTES[Number(h%5n)];
+  let circles="";
+  for(let k=0;k<7;k++){
+    const cx=Number((h>>BigInt(k*5))%1100n)+50,cy=Number((h>>BigInt(k*3+2))%480n)+60;
+    const r=30+Number((h>>BigInt(k))%110n),op=(0.08+(k%4)*0.05).toFixed(2);
+    circles+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${accent}" opacity="${op}"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+${circles}
+<path d="M0 520 Q 300 430 600 500 T 1200 470 V630 H0 Z" fill="#000" opacity="0.18"/>
+<path d="M0 565 Q 350 490 700 545 T 1200 525 V630 H0 Z" fill="#fff" opacity="0.10"/>
+</svg>
+`;
+}
+function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null){
+  const font=rich
+    ?'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
+    :'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">';
+  const css=rich?"rich-article.css":"style.css";
+  const header=rich?"":`<header class="site-header">
+  <a class="brand" href="${prefix}index.html"><span class="brand-mark">م</span><span>${SITE_TITLE}</span></a>
+  <nav>
+    <a href="${prefix}index.html#articles">مقالات</a>
+    <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
+  </nav>
+</header>
+`;
+  return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${pyEsc(title)}</title>
+<meta name="description" content="${pyEsc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${pyEsc(title)}">
+<meta property="og:description" content="${pyEsc(ogDesc||desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${pyEsc(title)}">
+<meta name="twitter:description" content="${pyEsc(ogDesc||desc)}">
+<meta name="twitter:image" content="${ogImage}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
+${font}
+<link rel="stylesheet" href="${prefix}assets/${css}">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&${rich}&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}<\/script>
+</head>
+<body>
+${header}`;
+}
+function footerHtml(prefix){
+  return `<footer class="site-footer">
+  <p>${SITE_TITLE} — ${TAGLINE}</p>
+  <p class="muted">نوشته‌ها از ${AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
+</footer>
+<script src="${prefix}assets/app.js"><\/script>
+</body>
+</html>
+`;
+}
+function cardHtml(a,prefix=""){
+  const external=a.external_url?`<a class="external-link" target="_blank" rel="noopener" href="${a.external_url}">متن کامل در منبع اصلی ↗</a>`:"";
+  return `<article class="card" data-category="${pyEsc(a.category)}"
+  data-search="${pyEsc(a.title+" "+a.excerpt+" "+a.tags.join(" "))}">
+  <a class="card-cover" href="${prefix}articles/${a.slug}/index.html">
+    <img src="${prefix}articles/${a.slug}/${a.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(a.title)}" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">${pyEsc(a.category)}</span>
+    <span>${faNum(a.reading)} دقیقه مطالعه</span></div>
+    <h3><a href="${prefix}articles/${a.slug}/index.html">${pyEsc(a.title)}</a></h3>
+    <p>${pyEsc(a.excerpt)}</p>
+    <div class="card-foot"><span>نویسنده: ${pyEsc(a.author)}</span><span>${pyEsc(a.date)}</span></div>
+    <span class="card-actions"><a class="read-more" href="${prefix}articles/${a.slug}/index.html">مطالعه‌ی مقاله ←</a>${external}</span>
+  </div>
+</article>`;
+}
+async function buildSite(list,existingPaths=new Set(treePaths)){
+  // list: [{slug,fields,body}] → Map مسیر → متن فایل ساخته‌شده
+  const arts=list.map(src=>{
+    const meta={};for(const f of src.fields)meta[f.k]=f.v;
+    const a={...meta,slug:meta.slug||src.slug,body:src.body};
+    a.category=a.category||"عمومی";a.date=a.date||"";a.excerpt=a.excerpt||"";
+    a.title=a.title||a.slug;a.author=a.author||AUTHOR;
+    a.tags=(a.tags||"").split(",").map(t=>t.trim()).filter(Boolean);
+    a.featured=["true","yes","1"].includes((a.featured||"").toLowerCase());
+    let plain=a.body.replace(/<[^>]+>/g," ").replace(/!\[[^\]]*\]\([^)]*\)/g," ")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g,"$1");
+    a.words=(plain.replace(/[#>*`\-]/g," ").match(/\S+/g)||[]).length;
+    a.reading=/^\d+$/.test(a.reading||"")?parseInt(a.reading):Math.max(1,Math.round(a.words/170));
+    if(a.format==="html"){
+      a.html=a.body;
+      a.toc=[...a.body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
+        .map(m=>[2,m[1],m[2].replace(/<[^>]+>/g,"")]);
+    }else[a.html,a.toc]=mdToHtml(a.body);
+    return a;
+  });
+  arts.sort((x,y)=>String(x.order||"99")<String(y.order||"99")?-1:1);
+  const featured=arts.find(a=>a.featured)||arts[0];
+  const categories=[];for(const a of arts)if(!categories.includes(a.category))categories.push(a.category);
+  const out=new Map();
+  const chips='<button class="filter-chip active" data-filter="all" type="button">همه</button>'+
+    categories.map(c=>`<button class="filter-chip" data-filter="${pyEsc(c)}" type="button">${pyEsc(c)}</button>`).join("");
+  let index=headHtml(`${SITE_TITLE} | ${TAGLINE}`,`${TAGLINE} — مقاله‌های خواندنی و کاربردی از ${AUTHOR}`,
+    BASE_URL+"/",`${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"");
+  index+=`<main>
+<section class="hero">
+  <p class="eyebrow">${SITE_TITLE}</p>
+  <h1>مقاله‌های خواندنی، کاربردی و ماندگار</h1>
+  <p class="hero-sub">اینجا مقاله‌هایی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی
+  جمع می‌کنم؛ با ساختار خوانا و متن کامل برای مطالعه‌ی راحت.</p>
+  <p><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود در گیت‌هاب Star بدهید</a></p>
+</section>
+<section class="featured">
+  <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
+  <div class="featured-card">
+    <a href="articles/${featured.slug}/index.html">
+      <img src="articles/${featured.slug}/${featured.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(featured.title)}"></a>
+    <div>
+      <div class="card-meta"><span class="chip">${pyEsc(featured.category)}</span>
+      <span>${faNum(featured.reading)} دقیقه مطالعه</span><span>${pyEsc(featured.date)}</span></div>
+      <h3><a href="articles/${featured.slug}/index.html">${pyEsc(featured.title)}</a></h3>
+      <p>${pyEsc(featured.excerpt)}</p>
+      <p class="muted">نویسنده: ${pyEsc(featured.author)}</p>
+      <a class="btn" href="${featured.external_url||"articles/"+featured.slug+"/index.html"}"${featured.external_url?' target="_blank" rel="noopener"':""}>مطالعه‌ی مقاله ←</a>
+      ${featured.external_url?`<a class="btn ghost" href="articles/${featured.slug}/index.html">خلاصه و برداشت من</a>`:""}
+    </div>
+  </div>
+</section>
+<section id="articles">
+  <h2 class="section-title">فهرست مقالات منتشرشده</h2>
+  <p class="count muted">${faNum(arts.length)} مقاله</p>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات">
+    <div class="filters">${chips}</div>
+  </div>
+  <div class="grid" id="cards">
+${arts.map(a=>cardHtml(a)).join("")}
+  </div>
+  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد.</p>
+</section>
+</main>
+`;
+  index+=footerHtml("");
+  out.set("index.html",index);
+  for(let idx=0;idx<arts.length;idx++){
+    const a=arts[idx];
+    if(!a.cover&&!existingPaths.has(`articles/${a.slug}/cover.svg`))out.set(`articles/${a.slug}/cover.svg`,await coverSvg(a.slug));
+    const url=`${BASE_URL}/articles/${a.slug}/`;
+    if(a.layout==="rich"){
+      let page=headHtml(a.seo_title||`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
+        `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description);
+      page+=a.html;
+      page+='<script src="../../assets/app.js"><\/script>\n</body>\n</html>\n';
+      out.set(`articles/${a.slug}/index.html`,page);continue;
+    }
+    const tocItems=a.toc.filter(t=>t[0]===2)
+      .map(t=>`<li class="toc-l${t[0]}"><a href="#${t[1]}">${pyEsc(t[2])}</a></li>`).join("");
+    const tags=a.tags.map(t=>`<span class="chip soft">#${pyEsc(t)}</span>`).join("");
+    const related=arts.filter(x=>x.slug!==a.slug).slice(0,2).map(x=>cardHtml(x,"../../")).join("");
+    const prev=idx>0?arts[idx-1]:null,next=idx+1<arts.length?arts[idx+1]:null;
+    let nav="";
+    if(prev)nav+=`<a class="pn" href="../${prev.slug}/index.html">→ مقاله‌ی قبلی<br><strong>${pyEsc(prev.title)}</strong></a>`;
+    if(next)nav+=`<a class="pn" href="../${next.slug}/index.html">مقاله‌ی بعدی ←<br><strong>${pyEsc(next.title)}</strong></a>`;
+    let page=headHtml(`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
+      `${BASE_URL}/articles/${a.slug}/${a.cover||"cover.svg"}`,"../../");
+    page+=`<div id="progress"></div>
+<main class="article-wrap">
+<article class="article">
+  <div class="card-meta center"><span class="chip">${pyEsc(a.category)}</span></div>
+  <h1>${pyEsc(a.title)}</h1>
+  <p class="lede">${pyEsc(a.excerpt)}</p>
+  <img class="cover" src="${a.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(a.title)}">
+  <div class="byline">
+    <span>✍️ نویسنده: <strong>${pyEsc(a.author)}</strong></span>
+    <span>🗓️ ${pyEsc(a.date)}</span>
+    <span>⏱️ حدود ${faNum(a.reading)} دقیقه مطالعه</span>
+  </div>
+  <details class="toc" open>
+    <summary>فهرست مطالب</summary>
+    <ul>${tocItems}</ul>
+  </details>
+  <div class="content">
+${a.html}
+  </div>
+  <div class="tags">${tags}</div>
+  <div class="share">
+    <span>به اشتراک بگذارید:</span>
+    <button type="button" id="copy-link">🔗 کپی لینک</button>
+    <a target="_blank" rel="noopener" href="https://t.me/share/url?url=${url}&text=${pyEsc(a.title)}">تلگرام</a>
+    <a target="_blank" rel="noopener" href="https://wa.me/?text=${pyEsc(a.title)}%20${url}">واتس‌اپ</a>
+  </div>
+  <nav class="prev-next">${nav}</nav>
+</article>
+<section class="related">
+  <h2 class="section-title">مقاله‌های دیگر</h2>
+  <div class="grid">${related}</div>
+</section>
+</main>
+`;
+    page+=footerHtml("../../");
+    out.set(`articles/${a.slug}/index.html`,page);
+  }
+  const urls=[BASE_URL+"/",...arts.map(a=>`${BASE_URL}/articles/${a.slug}/`)];
+  out.set("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    urls.map(u=>`  <url><loc>${u}</loc></url>\n`).join("")+"</urlset>\n");
+  out.set("robots.txt",`User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: ${BASE_URL}/sitemap.xml\n`);
+  let nf=headHtml(`صفحه پیدا نشد | ${SITE_TITLE}`,"این صفحه وجود ندارد.",BASE_URL+"/404.html",
+    `${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"/articles-fa/");
+  nf+=`<main class="center not-found">
+<h1>۴۰۴</h1><p>این صفحه پیدا نشد؛ شاید آدرسش عوض شده باشد.</p>
+<p><a class="btn" href="/articles-fa/index.html">بازگشت به صفحه‌ی اصلی ←</a></p></main>
+`;
+  nf+=footerHtml("/articles-fa/");
+  out.set("404.html",nf);
+  return out;
+}
+
+/* ---------- انتشار ---------- */
+async function saveArticle(){
+  const fields=collectFields();
+  const title=getField(fields,"title"),slug=getField(fields,"slug");
+  const problems=[];
+  if(!title)problems.push("عنوان مقاله خالی است.");
+  if(!SLUG_RE.test(slug))problems.push("آدرس مقاله باید فقط حروف انگلیسی کوچک، عدد و خط تیره باشد.");
+  if(editing.isNew&&articles.some(a=>a.slug===slug))problems.push("مقاله‌ای با این آدرس از قبل وجود دارد؛ آدرس دیگری انتخاب کنید.");
+  if(!getField(fields,"excerpt"))problems.push("خلاصه‌ی مقاله خالی است؛ یک یا دو جمله بنویسید.");
+  if(!$("body-editor").value.trim())problems.push("متن مقاله خالی است.");
+  if(problems.length){notice($("editor-notices"),`<div class="notice error">${problems.map(esc).join("<br>")}</div>`);window.scrollTo(0,0);return}
+  const btn=$("save-btn");btn.disabled=true;
+  const status=m=>{$("save-status").innerHTML=m};
+  try{
+    if(!editing.isNew){
+      status('<span class="spinner"></span> بررسی آخرین نسخه‌ی سایت…');
+      const cur=await gh(`/repos/${OWNER}/${REPO}/contents/${editing.path}?ref=${BRANCH}`);
+      if(cur.sha!==editing.sha){
+        const ok=await confirmBox("مقاله جای دیگری تغییر کرده",
+          "از وقتی این مقاله را باز کردید، نسخه‌ی روی سایت عوض شده است. اگر ادامه بدهید، تغییرات شما روی آن نوشته می‌شود.",
+          "ادامه و بازنویسی");
+        if(!ok){status("");btn.disabled=false;return}
+      }
+    }
+    const changes=[];
+    const mdPath=`articles/${slug}.md`;
+    changes.push({path:mdPath,contentB64:b64encodeText(serializeArticle(fields,$("body-editor").value))});
+    for(const [path,v] of editing.pendingImages)changes.push({path,contentB64:v.b64});
+    // فقط یک مقاله‌ی برگزیده
+    if(getField(fields,"featured")==="true"){
+      for(const other of articles){
+        if(other.slug!==slug&&other.meta.featured==="true"){
+          const of=other.fields.map(x=>({...x}));setField(of,"featured","false");
+          changes.push({path:other.path,contentB64:b64encodeText(serializeArticle(of,other.body))});
+        }
+      }
+    }
+    status('<span class="spinner"></span> در حال ساخت صفحه‌های سایت و انتشار…');
+    const virtual=articles.filter(x=>x.slug!==slug)
+      .map(x=>{
+        if(getField(fields,"featured")==="true"&&x.meta.featured==="true"){
+          const of=x.fields.map(y=>({...y}));setField(of,"featured","false");
+          return {slug:x.slug,fields:of,body:x.body};
+        }
+        return {slug:x.slug,fields:x.fields,body:x.body};
+      });
+    virtual.push({slug,fields,body:$("body-editor").value});
+    const generated=await buildSite(virtual);
+    for(const [p,text] of generated)
+      if(!changes.some(c=>c.path===p))changes.push({path:p,contentB64:b64encodeText(text)});
+    const commit=await commitFiles(changes,(editing.isNew?"مقاله‌ی جدید: ":"ویرایش مقاله: ")+title);
+    localStorage.removeItem(draftKey());
+    dirty=false;editing.pendingImages.clear();
+    status(`✅ منتشر شد! حدود ۱ تا ۲ دقیقه بعد روی سایت دیده می‌شود.
+      <a href="${SITE}/articles/${slug}/" target="_blank" rel="noopener">مشاهده‌ی مقاله ↗</a> ·
+      <a href="${esc(commit.html_url)}" target="_blank" rel="noopener">مشاهده‌ی تغییر در گیت‌هاب ↗</a>`);
+    toast("✅ تغییرات منتشر شد.");
+    await loadArticles();
+    const fresh=articles.find(a=>a.slug===slug);
+    if(fresh){editing.isNew=false;editing.slug=slug;editing.path=fresh.path;editing.sha=fresh.sha;
+      editing.fields=fresh.fields.map(f=>({...f}));editing.body=fresh.body;
+      $("f-slug").readOnly=true;$("view-live").classList.remove("hidden");
+      $("view-live").href=`${SITE}/articles/${slug}/`;}
+  }catch(err){
+    status("");notice($("editor-notices"),`<div class="notice error">${ghErrorFa(err)}</div>`);
+    window.scrollTo(0,0);
+  }finally{btn.disabled=false}
+}
+
+/* ---------- رویدادها و شروع ---------- */
+$("toggle-token").onclick=()=>{
+  const inp=$("token-input");
+  inp.type=inp.type==="password"?"text":"password";
+  $("toggle-token").textContent=inp.type==="password"?"نمایش":"پنهان";
+};
+$("login-btn").onclick=async()=>{
+  const t=$("token-input").value.trim();
+  if(!t){notice($("login-error"),'<div class="notice error">کلید دسترسی را وارد کنید.</div>');return}
+  $("login-btn").disabled=true;
+  notice($("login-error"),'<div class="notice"><span class="spinner"></span> در حال بررسی کلید…</div>');
+  try{
+    await validateToken(t);
+    localStorage.setItem("articles-admin-token",t);
+    notice($("login-error"),"");show("list-view");await loadArticles();
+  }catch(err){
+    token="";notice($("login-error"),`<div class="notice error">${ghErrorFa(err)}</div>`);
+  }finally{$("login-btn").disabled=false}
+};
+$("token-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("login-btn").click()});
+$("logout-btn").onclick=async()=>{
+  if(dirty&&!(await confirmBox("تغییرات منتشرنشده دارید","اگر خارج شوید، پیش‌نویس در همین مرورگر می‌ماند ولی منتشر نمی‌شود. خارج شوید؟","بله، خروج")))return;
+  token="";localStorage.removeItem("articles-admin-token");$("token-input").value="";
+  editing=null;dirty=false;show("login-view");toast("از پنل خارج شدید؛ کلید از این مرورگر پاک شد.");
+};
+$("search").addEventListener("input",renderList);
+$("refresh-btn").onclick=()=>loadArticles().catch(err=>notice($("list-status"),`<div class="notice error">${ghErrorFa(err)}</div>`));
+$("new-btn").onclick=newArticle;
+$("back-btn").onclick=async()=>{
+  if(dirty&&!(await confirmBox("تغییرات منتشرنشده دارید","پیش‌نویس در همین مرورگر ذخیره شده و بعداً می‌توانید برگردید. به فهرست برگردیم؟","بله، بازگشت")))return;
+  editing=null;dirty=false;show("list-view");renderList();
+};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("body-editor").addEventListener("input",()=>{markDirty()});
+for(const id of ["f-title","f-category","f-date","f-author","f-order","f-excerpt","f-tags"])
+  $(id).addEventListener("input",markDirty);
+$("f-featured").addEventListener("change",markDirty);
+$("f-title").addEventListener("input",()=>{
+  if(editing&&editing.isNew&&!$("f-slug").dataset.touched)
+    $("f-slug").value=slugify($("f-title").value);
+});
+$("f-slug").addEventListener("input",e=>{e.target.dataset.touched="1";markDirty();renderImages()});
+$("upload-input").addEventListener("change",e=>{if(e.target.files[0])handleUpload(e.target.files[0],false);e.target.value=""});
+$("cover-input").addEventListener("change",e=>{if(e.target.files[0])handleUpload(e.target.files[0],true);e.target.value=""});
+$("discard-draft-btn").onclick=async()=>{
+  if(await confirmBox("پیش‌نویس دور انداخته شود؟","تغییرات منتشرنشده‌ی این مقاله پاک می‌شود و متن به نسخه‌ی روی سایت برمی‌گردد.","بله، دور بینداز")){
+    localStorage.removeItem(draftKey());
+    if(editing.isNew)newArticle();else openEditor(editing.slug);
+    toast("پیش‌نویس دور انداخته شد.");
+  }
+};
+$("save-btn").onclick=saveArticle;
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+(async function init(){
+  if(token){
+    show("list-view");
+    try{await validateToken(token);await loadArticles();return}
+    catch(err){
+      token="";localStorage.removeItem("articles-admin-token");
+      show("login-view");
+      notice($("login-error"),`<div class="notice error">${ghErrorFa(err)}</div>`);
+      return;
+    }
+  }
+  show("login-view");
+})();
+</script>
+</body>
+</html>
