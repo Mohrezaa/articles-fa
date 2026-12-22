@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif">
+<rect width="800" height="380" rx="24" fill="#f4f8fb"/>
+<text x="400" y="48" text-anchor="middle" font-size="35" font-weight="800" fill="#123c55">۱۰ روز، روزی فقط یک اقدام</text>
+<line x1="720" y1="150" x2="80" y2="150" stroke="#2476a6" stroke-width="5"/>
+<g font-size="25" font-weight="800" text-anchor="middle">
+<circle cx="700" cy="150" r="26" fill="#2476a6"/><text x="700" y="158" fill="#fff">۲۲</text>
+<circle cx="628" cy="150" r="26" fill="#2476a6"/><text x="628" y="158" fill="#fff">۲۳</text>
+<circle cx="556" cy="150" r="26" fill="#2476a6"/><text x="556" y="158" fill="#fff">۲۴</text>
+<circle cx="484" cy="150" r="26" fill="#7fc3e8"/><text x="484" y="158" fill="#123c55">۲۵</text>
+<circle cx="412" cy="150" r="26" fill="#2476a6"/><text x="412" y="158" fill="#fff">۲۶</text>
+<circle cx="340" cy="150" r="26" fill="#1e8449"/><text x="340" y="158" fill="#fff">۲۷</text>
+<circle cx="268" cy="150" r="26" fill="#2476a6"/><text x="268" y="158" fill="#fff">۲۸</text>
+<circle cx="196" cy="150" r="26" fill="#2476a6"/><text x="196" y="158" fill="#fff">۲۹</text>
+<circle cx="124" cy="150" r="26" fill="#2476a6"/><text x="124" y="158" fill="#fff">۳۰</text>
+</g>
+<circle cx="62" cy="150" r="30" fill="#e67e22"/><text x="62" y="158" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">۳۱</text>
+<g font-size="24" fill="#123c55" text-anchor="middle">
+<text x="700" y="215">حذف تحمل</text><text x="628" y="215">نشتی بزرگ</text><text x="556" y="215">ساعت بیداری</text>
+<text x="484" y="215">روز سبک</text><text x="412" y="215">یک هدف</text><text x="340" y="215" font-weight="800" fill="#145a32">۲۰ دقیقه</text>
+<text x="268" y="215">اصطکاک</text><text x="196" y="215">پاسخ‌گویی</text><text x="124" y="215">برنامه هفته</text>
+<text x="62" y="215" font-weight="800" fill="#9a4a0a">جمع‌بندی</text>
+</g>
+<text x="400" y="285" text-anchor="middle" font-size="27" fill="#33566b">از راست به چپ: ۲۲ دسامبر تا ۳۱ دسامبر؛ هر روز فقط همان یک کار</text>
+<rect x="190" y="310" width="420" height="44" rx="22" fill="#fff3e0" stroke="#e67e22" stroke-width="2"/>
+<text x="400" y="339" text-anchor="middle" font-size="26" font-weight="700" fill="#9a4a0a">هدف: ورود به ۲۰۲۷ با یک زنجیره‌ی در حال اجرا</text>
+</svg>
