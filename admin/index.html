@@ -1877,7 +1877,7 @@ function renderPreview(){
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../../assets/rich-article.css?v=20261224i"></head><body>${body}</body></html>`;
+      <link rel="stylesheet" href="../../assets/rich-article.css?v=20261224j"></head><body>${body}</body></html>`;
   }else{
     const [inner]=mdToHtml(body);
     const bar=editing.blocks.find(b=>b.type==="authorbar")||{};
@@ -1894,7 +1894,7 @@ function renderPreview(){
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../../assets/style.css?v=20261224i"></head><body>
+      <link rel="stylesheet" href="../../assets/style.css?v=20261224j"></head><body>
       <main class="article-wrap" id="main"><article class="article">
       <h1>${esc($("f-title").value||"بدون عنوان")}</h1>
       <p class="lede">${esc($("f-excerpt").value||"")}</p>
@@ -2001,7 +2001,7 @@ ${circles}
 </svg>
 `;
 }
-const ASSET_V="20261224i";
+const ASSET_V="20261224j";
 function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null,jsonld=null){
   const font='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
   const css=rich?`rich-article.css?v=${ASSET_V}`:`style.css?v=${ASSET_V}`;
@@ -2029,7 +2029,6 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorNam
 <meta name="author" content="${pyEsc(authorName||AUTHOR)}">
 <meta name="theme-color" content="#0e6b62">
 <link rel="canonical" href="${url}">
-<link rel="alternate" type="application/rss+xml" title="${SITE_TITLE}" href="${BASE_URL}/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${pyEsc(title)}">
 <meta property="og:description" content="${pyEsc(ogDesc||desc)}">
@@ -2049,16 +2048,18 @@ ${header}`;
 }
 function footerHtml(prefix){
   return `<footer class="site-footer">
-  <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
-    <a href="${prefix}index.html">خانه</a>
-    <a href="${prefix}index.html#articles">مقالات</a>
-    <a href="${prefix}index.html#topics">دسته‌بندی‌ها</a>
-    <a href="${prefix}index.html#about">درباره‌ی نویسنده</a>
-    <a href="${BASE_URL}/feed.xml">خوراک RSS</a>
-    <a target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ Star در گیت‌هاب</a>
-  </nav>
-  <p class="footer-brand">${SITE_TITLE} — ${TAGLINE}</p>
-  <p class="muted">نوشته‌ها از ${AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
+  <div class="footer-inner">
+    <a class="footer-logo" href="${prefix}index.html"><span class="brand-mark">م</span><span>${SITE_TITLE}</span></a>
+    <p class="footer-tagline">${TAGLINE}</p>
+    <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
+      <a href="${prefix}index.html">خانه</a>
+      <a href="${prefix}index.html#articles">مقالات</a>
+      <a href="${prefix}index.html#topics">دسته‌بندی‌ها</a>
+      <a href="${prefix}index.html#about">درباره‌ی نویسنده</a>
+    </nav>
+    <a class="footer-star" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود، در گیت‌هاب Star بدهید</a>
+    <p class="footer-credit muted">نوشته‌ها از ${AUTHOR} · منتشرشده روی GitHub Pages</p>
+  </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${ASSET_V}"><\/script>
 </body>
@@ -2259,11 +2260,6 @@ ${a.html}
   const urls=[BASE_URL+"/",...arts.map(a=>`${BASE_URL}/articles/${a.slug}/`)];
   out.set("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     urls.map(u=>`  <url><loc>${u}</loc></url>\n`).join("")+"</urlset>\n");
-  out.set("feed.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'+
-    `<title>${SITE_TITLE}</title><link>${BASE_URL}/</link>`+
-    `<description>${TAGLINE} — ${AUTHOR}</description><language>fa</language>\n`+
-    arts.map(a=>`  <item><title>${pyEsc(a.title)}</title><link>${BASE_URL}/articles/${a.slug}/</link><guid>${BASE_URL}/articles/${a.slug}/</guid><description>${pyEsc(a.excerpt)}</description><category>${pyEsc(a.category)}</category></item>\n`).join("")+
-    "</channel></rss>\n");
   out.set("robots.txt",`User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: ${BASE_URL}/sitemap.xml\n`);
   let nf=headHtml(`صفحه پیدا نشد | ${SITE_TITLE}`,"این صفحه وجود ندارد.",BASE_URL+"/404.html",
     `${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"/articles-fa/");

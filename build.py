@@ -164,7 +164,7 @@ def cover_svg(slug):
 '''
 
 
-ASSET_V = "20261224i"
+ASSET_V = "20261224j"
 
 
 def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None, jsonld=None):
@@ -199,7 +199,6 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
 <meta name="author" content="{html.escape(author or AUTHOR)}">
 <meta name="theme-color" content="#0e6b62">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="{SITE_TITLE}" href="{BASE_URL}/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(og_desc or desc)}">
@@ -220,22 +219,23 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
 
 def footer(prefix):
     return f'''<footer class="site-footer">
-  <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
-    <a href="{prefix}index.html">خانه</a>
-    <a href="{prefix}index.html#articles">مقالات</a>
-    <a href="{prefix}index.html#topics">دسته‌بندی‌ها</a>
-    <a href="{prefix}index.html#about">درباره‌ی نویسنده</a>
-    <a href="{BASE_URL}/feed.xml">خوراک RSS</a>
-    <a target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ Star در گیت‌هاب</a>
-  </nav>
-  <p class="footer-brand">{SITE_TITLE} — {TAGLINE}</p>
-  <p class="muted">نوشته‌ها از {AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
+  <div class="footer-inner">
+    <a class="footer-logo" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
+    <p class="footer-tagline">{TAGLINE}</p>
+    <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
+      <a href="{prefix}index.html">خانه</a>
+      <a href="{prefix}index.html#articles">مقالات</a>
+      <a href="{prefix}index.html#topics">دسته‌بندی‌ها</a>
+      <a href="{prefix}index.html#about">درباره‌ی نویسنده</a>
+    </nav>
+    <a class="footer-star" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود، در گیت‌هاب Star بدهید</a>
+    <p class="footer-credit muted">نوشته‌ها از {AUTHOR} · منتشرشده روی GitHub Pages</p>
+  </div>
 </footer>
 <script src="{prefix}assets/app.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''
-
 
 def counters_html(slug):
     return (f'<span class="article-counters" data-counter-slug="{html.escape(slug)}">'
@@ -496,19 +496,6 @@ def build():
     sitemap += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap)
-    items = "".join(
-        f"  <item><title>{html.escape(a['title'])}</title>"
-        f"<link>{BASE_URL}/articles/{a['slug']}/</link>"
-        f"<guid>{BASE_URL}/articles/{a['slug']}/</guid>"
-        f"<description>{html.escape(a['excerpt'])}</description>"
-        f"<category>{html.escape(a['category'])}</category></item>\n"
-        for a in articles)
-    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-            f"<title>{SITE_TITLE}</title><link>{BASE_URL}/</link>"
-            f"<description>{TAGLINE} — {AUTHOR}</description><language>fa</language>\n"
-            + items + "</channel></rss>\n")
-    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
-        f.write(feed)
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: {BASE_URL}/sitemap.xml\n")
     # پاک‌سازی خروجی مقاله‌هایی که فایلشان حذف شده است
