@@ -1877,7 +1877,7 @@ function renderPreview(){
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../../assets/rich-article.css"></head><body>${body}</body></html>`;
+      <link rel="stylesheet" href="../../assets/rich-article.css?v=20261224d"></head><body>${body}</body></html>`;
   }else{
     const [inner]=mdToHtml(body);
     const bar=editing.blocks.find(b=>b.type==="authorbar")||{};
@@ -1893,9 +1893,9 @@ function renderPreview(){
     ].filter(Boolean).join("\n    ");
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">
-      <link rel="stylesheet" href="../../assets/style.css"></head><body>
-      <main class="article-wrap"><article class="article">
+      <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="../../assets/style.css?v=20261224d"></head><body>
+      <main class="article-wrap" id="main"><article class="article">
       <h1>${esc($("f-title").value||"بدون عنوان")}</h1>
       <p class="lede">${esc($("f-excerpt").value||"")}</p>
       <div class="byline">
@@ -2001,19 +2001,24 @@ ${circles}
 </svg>
 `;
 }
-function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null){
-  const font=rich
-    ?'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
-    :'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">';
-  const css=rich?"rich-article.css?v=20261224c":"style.css?v=20261224c";
-  const header=rich?"":`<header class="site-header">
-  <a class="brand" href="${prefix}index.html"><span class="brand-mark">م</span><span>${SITE_TITLE}</span></a>
-  <nav>
+const ASSET_V="20261224d";
+function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null,jsonld=null){
+  const font='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
+  const css=rich?`rich-article.css?v=${ASSET_V}`:`style.css?v=${ASSET_V}`;
+  const header=rich?"":`<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<header class="site-header">
+  <a class="brand" href="${prefix}index.html"><span class="brand-mark" aria-hidden="true">م</span><span>${SITE_TITLE}</span></a>
+  <button id="menu-toggle" type="button" aria-label="باز و بسته کردن منوی ناوبری" aria-expanded="false" aria-controls="site-nav">☰</button>
+  <nav id="site-nav" aria-label="ناوبری اصلی">
     <a href="${prefix}index.html#articles">مقالات</a>
+    <a href="${prefix}index.html#topics">دسته‌بندی‌ها</a>
+    <a href="${prefix}index.html#about">درباره‌ی نویسنده</a>
+    <a class="nav-search" href="${prefix}index.html#search" aria-label="جستجو در مقالات">🔍 جستجو</a>
     <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
   </nav>
 </header>
 `;
+  const ld=jsonld?'<script type="application/ld+json">'+JSON.stringify(jsonld)+"<\/script>\n":"";
   return `<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -2022,7 +2027,9 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorNam
 <title>${pyEsc(title)}</title>
 <meta name="description" content="${pyEsc(desc)}">
 <meta name="author" content="${pyEsc(authorName||AUTHOR)}">
+<meta name="theme-color" content="#0e6b62">
 <link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="${SITE_TITLE}" href="${BASE_URL}/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${pyEsc(title)}">
 <meta property="og:description" content="${pyEsc(ogDesc||desc)}">
@@ -2032,28 +2039,58 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorNam
 <meta name="twitter:title" content="${pyEsc(title)}">
 <meta name="twitter:description" content="${pyEsc(ogDesc||desc)}">
 <meta name="twitter:image" content="${ogImage}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e6b62'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
 ${font}
 <link rel="stylesheet" href="${prefix}assets/${css}">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&${rich}&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}<\/script>
+${ld}<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}<\/script>
 </head>
 <body>
 ${header}`;
 }
 function footerHtml(prefix){
   return `<footer class="site-footer">
-  <p>${SITE_TITLE} — ${TAGLINE}</p>
+  <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
+    <a href="${prefix}index.html">خانه</a>
+    <a href="${prefix}index.html#articles">مقالات</a>
+    <a href="${prefix}index.html#topics">دسته‌بندی‌ها</a>
+    <a href="${prefix}index.html#about">درباره‌ی نویسنده</a>
+    <a href="${BASE_URL}/feed.xml">خوراک RSS</a>
+    <a target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ Star در گیت‌هاب</a>
+  </nav>
+  <p class="footer-brand">${SITE_TITLE} — ${TAGLINE}</p>
   <p class="muted">نوشته‌ها از ${AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
 </footer>
-<script src="${prefix}assets/app.js?v=20261224c"><\/script>
+<script src="${prefix}assets/app.js?v=${ASSET_V}"><\/script>
 </body>
 </html>
+`;
+}
+function articleJsonld(a,url){
+  const o={"@context":"https://schema.org","@type":"Article","headline":a.title,
+    "description":a.excerpt,"inLanguage":"fa","url":url,
+    "image":`${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,
+    "author":{"@type":"Person","name":a.author}};
+  if(a.translator)o.translator={"@type":"Person","name":a.translator};
+  return o;
+}
+function endMatterHtml(arts,idx){
+  const a=arts[idx];
+  const related=arts.filter(x=>x.slug!==a.slug).slice(0,2).map(x=>cardHtml(x,"../../")).join("");
+  const prev=idx>0?arts[idx-1]:null,next=idx+1<arts.length?arts[idx+1]:null;
+  let nav="";
+  if(prev)nav+=`<a class="pn" href="../${prev.slug}/index.html">→ مقاله‌ی قبلی<br><strong>${pyEsc(prev.title)}</strong></a>`;
+  if(next)nav+=`<a class="pn" href="../${next.slug}/index.html">مقاله‌ی بعدی ←<br><strong>${pyEsc(next.title)}</strong></a>`;
+  return `<section class="end-matter" aria-label="ادامه‌ی خواندن">
+  <nav class="prev-next">${nav}</nav>
+  <h2 class="section-title">مقاله‌های دیگر</h2>
+  <div class="grid">${related}</div>
+</section>
 `;
 }
 function countersHtml(slug){
   return `<span class="article-counters" data-counter-slug="${pyEsc(slug)}"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span>`;
 }
-function cardHtml(a,prefix=""){
+function cardHtml(a,prefix="",isFeatured=false){
   const external=a.external_url?`<a class="external-link" target="_blank" rel="noopener" href="${a.external_url}">متن کامل در منبع اصلی ↗</a>`:"";
   return `<article class="card" data-category="${pyEsc(a.category)}"
   data-search="${pyEsc(a.title+" "+a.excerpt+" "+a.tags.join(" "))}">
@@ -2061,7 +2098,7 @@ function cardHtml(a,prefix=""){
     <img src="${prefix}articles/${a.slug}/${a.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(a.title)}" loading="lazy">
   </a>
   <div class="card-body">
-    <div class="card-meta"><span class="chip">${pyEsc(a.category)}</span>
+    <div class="card-meta"><span class="chip">${pyEsc(a.category)}</span>${isFeatured?'<span class="chip featured-chip">⭐ برگزیده</span>':""}
     <span>${faNum(a.reading)} دقیقه مطالعه</span>${countersHtml(a.slug)}</div>
     <h3><a href="${prefix}articles/${a.slug}/index.html">${pyEsc(a.title)}</a></h3>
     <p>${pyEsc(a.excerpt)}</p>
@@ -2094,17 +2131,18 @@ async function buildSite(list,existingPaths=new Set(treePaths)){
   const featured=arts.find(a=>a.featured)||arts[0];
   const categories=[];for(const a of arts)if(!categories.includes(a.category))categories.push(a.category);
   const out=new Map();
-  const chips='<button class="filter-chip active" data-filter="all" type="button">همه</button>'+
-    categories.map(c=>`<button class="filter-chip" data-filter="${pyEsc(c)}" type="button">${pyEsc(c)}</button>`).join("");
+  const chips=`<button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه <span class="chip-count">${faNum(arts.length)}</span></button>`+
+    categories.map(c=>`<button class="filter-chip" data-filter="${pyEsc(c)}" type="button" aria-pressed="false">${pyEsc(c)} <span class="chip-count">${faNum(arts.filter(a=>a.category===c).length)}</span></button>`).join("");
   let index=headHtml(`${SITE_TITLE} | ${TAGLINE}`,`${TAGLINE} — مقاله‌های خواندنی و کاربردی از ${AUTHOR}`,
-    BASE_URL+"/",`${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"");
-  index+=`<main>
+    BASE_URL+"/",`${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"",false,null,null,
+    {"@context":"https://schema.org","@type":"WebSite","name":SITE_TITLE,"url":BASE_URL+"/","inLanguage":"fa","author":{"@type":"Person","name":AUTHOR}});
+  index+=`<main id="main">
 <section class="hero">
   <h1>مقاله‌های خواندنی، کاربردی و <span class="hero-accent">ماندگار</span></h1>
   <p class="hero-sub">آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی، روان‌شناسی و عادت‌ها</p>
   <p class="hero-star"><a class="hero-star-link" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود، در گیت‌هاب Star بدهید</a></p>
 </section>
-<section class="featured">
+<section class="featured" aria-label="مقاله‌ی برگزیده">
   <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
   <div class="featured-card">
     <a href="articles/${featured.slug}/index.html">
@@ -2120,17 +2158,24 @@ async function buildSite(list,existingPaths=new Set(treePaths)){
     </div>
   </div>
 </section>
-<section id="articles">
+<section id="articles" aria-label="فهرست مقالات">
   <h2 class="section-title">فهرست مقالات منتشرشده</h2>
-  <p class="count muted">${faNum(arts.length)} مقاله</p>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات">
-    <div class="filters">${chips}</div>
+  <div class="toolbar" id="topics">
+    <label class="search-box"><span class="visually-hidden">جستجو در مقالات</span>
+    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات"></label>
+    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو و فیلتر</button>
+    <div class="filters" role="group" aria-label="فیلتر دسته‌بندی">${chips}</div>
   </div>
+  <p class="count muted" id="results-count" role="status" aria-live="polite">${faNum(arts.length)} مقاله</p>
   <div class="grid" id="cards">
-${arts.map(a=>cardHtml(a)).join("")}
+${arts.map(a=>cardHtml(a,"",a.slug===featured.slug)).join("")}
   </div>
-  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد.</p>
+  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد. <button id="no-results-reset" type="button">نمایش همه‌ی مقالات</button></p>
+</section>
+<section id="about" class="about-band" aria-label="درباره‌ی نویسنده">
+  <h2 class="section-title">درباره‌ی نویسنده</h2>
+  <p>این مجله‌ی شخصی ${AUTHOR} است؛ جایی برای مقاله‌های خواندنی و کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی، روان‌شناسی و عادت‌ها — برای همه‌ی خوانندگان، از دانشجو و کارمند تا فریلنسر و صاحب کسب‌وکار.</p>
+  <p><a class="read-more" href="articles/khosh-amadid/index.html">از «خوش آمدید» شروع کنید ←</a></p>
 </section>
 </main>
 `;
@@ -2142,9 +2187,10 @@ ${arts.map(a=>cardHtml(a)).join("")}
     const url=`${BASE_URL}/articles/${a.slug}/`;
     if(a.layout==="rich"){
       let page=headHtml(a.seo_title||`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
-        `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description,a.author);
+        `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description,a.author,articleJsonld(a,url));
       page+=a.html;
-      page+='<script src="../../assets/app.js?v=20261224c"><\/script>\n</body>\n</html>\n';
+      page+=endMatterHtml(arts,idx);
+      page+=footerHtml("../../");
       out.set(`articles/${a.slug}/index.html`,page);continue;
     }
     const tocItems=a.toc.filter(t=>t[0]===2)
@@ -2156,7 +2202,7 @@ ${arts.map(a=>cardHtml(a)).join("")}
     if(prev)nav+=`<a class="pn" href="../${prev.slug}/index.html">→ مقاله‌ی قبلی<br><strong>${pyEsc(prev.title)}</strong></a>`;
     if(next)nav+=`<a class="pn" href="../${next.slug}/index.html">مقاله‌ی بعدی ←<br><strong>${pyEsc(next.title)}</strong></a>`;
     let page=headHtml(`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
-      `${BASE_URL}/articles/${a.slug}/${a.cover||"cover.svg"}`,"../../",false,null,a.author);
+      `${BASE_URL}/articles/${a.slug}/${a.cover||"cover.svg"}`,"../../",false,null,a.author,articleJsonld(a,url));
     const aHandle=(a.author_handle||"").replace(/^@/,"");
     const byline=[
       `<span>${a.author_avatar?`<img class="author-avatar" src="${pyEsc(a.author_avatar)}" alt="">`:""}✍️ نویسنده: <strong>${pyEsc(a.author)}</strong>`+
@@ -2167,7 +2213,7 @@ ${arts.map(a=>cardHtml(a)).join("")}
       countersHtml(a.slug)
     ].filter(Boolean).join("\n    ");
     page+=`<div id="progress"></div>
-<main class="article-wrap">
+<main class="article-wrap" id="main">
 <article class="article">
   <div class="card-meta center"><span class="chip">${pyEsc(a.category)}</span></div>
   <h1>${pyEsc(a.title)}</h1>
@@ -2176,7 +2222,14 @@ ${arts.map(a=>cardHtml(a)).join("")}
   <div class="byline">
     ${byline}
   </div>
-  <details class="toc" open>
+  <div class="reading-controls" role="group" aria-label="ابزارهای خواندن">
+    <button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>
+    <button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>
+    <button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>
+    <button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>
+    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
+  </div>
+  <details class="toc" id="article-toc" open>
     <summary>فهرست مطالب</summary>
     <ul>${tocItems}</ul>
   </details>
@@ -2189,6 +2242,8 @@ ${a.html}
     <button type="button" id="copy-link">🔗 کپی لینک</button>
     <a target="_blank" rel="noopener" href="https://t.me/share/url?url=${url}&text=${pyEsc(a.title)}">تلگرام</a>
     <a target="_blank" rel="noopener" href="https://wa.me/?text=${pyEsc(a.title)}%20${url}">واتس‌اپ</a>
+    <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${pyEsc(a.title)}&url=${url}">X</a>
+    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
   </div>
   <nav class="prev-next">${nav}</nav>
 </article>
@@ -2204,6 +2259,11 @@ ${a.html}
   const urls=[BASE_URL+"/",...arts.map(a=>`${BASE_URL}/articles/${a.slug}/`)];
   out.set("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     urls.map(u=>`  <url><loc>${u}</loc></url>\n`).join("")+"</urlset>\n");
+  out.set("feed.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'+
+    `<title>${SITE_TITLE}</title><link>${BASE_URL}/</link>`+
+    `<description>${TAGLINE} — ${AUTHOR}</description><language>fa</language>\n`+
+    arts.map(a=>`  <item><title>${pyEsc(a.title)}</title><link>${BASE_URL}/articles/${a.slug}/</link><guid>${BASE_URL}/articles/${a.slug}/</guid><description>${pyEsc(a.excerpt)}</description><category>${pyEsc(a.category)}</category></item>\n`).join("")+
+    "</channel></rss>\n");
   out.set("robots.txt",`User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: ${BASE_URL}/sitemap.xml\n`);
   let nf=headHtml(`صفحه پیدا نشد | ${SITE_TITLE}`,"این صفحه وجود ندارد.",BASE_URL+"/404.html",
     `${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"/articles-fa/");

@@ -164,22 +164,31 @@ def cover_svg(slug):
 '''
 
 
-def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None):
+ASSET_V = "20261224d"
+
+
+def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None, jsonld=None):
     font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
-            if rich else
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">')
-    css = "rich-article.css?v=20261224c" if rich else "style.css?v=20261224c"
-    rich_js = "true" if rich else "false"
-    header = "" if rich else f'''<header class="site-header">
-  <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
-  <nav>
+            '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
+    css = f"rich-article.css?v={ASSET_V}" if rich else f"style.css?v={ASSET_V}"
+    header = "" if rich else f'''<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<header class="site-header">
+  <a class="brand" href="{prefix}index.html"><span class="brand-mark" aria-hidden="true">م</span><span>{SITE_TITLE}</span></a>
+  <button id="menu-toggle" type="button" aria-label="باز و بسته کردن منوی ناوبری" aria-expanded="false" aria-controls="site-nav">☰</button>
+  <nav id="site-nav" aria-label="ناوبری اصلی">
     <a href="{prefix}index.html#articles">مقالات</a>
+    <a href="{prefix}index.html#topics">دسته‌بندی‌ها</a>
+    <a href="{prefix}index.html#about">درباره‌ی نویسنده</a>
+    <a class="nav-search" href="{prefix}index.html#search" aria-label="جستجو در مقالات">🔍 جستجو</a>
     <button id="theme-toggle" type="button" aria-label="تغییر حالت تاریک و روشن">🌙</button>
   </nav>
 </header>
 '''
+    ld = ""
+    if jsonld:
+        import json as _json
+        ld = '<script type="application/ld+json">' + _json.dumps(jsonld, ensure_ascii=False, separators=(',', ':')) + "</script>\n"
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -188,7 +197,9 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="author" content="{html.escape(author or AUTHOR)}">
+<meta name="theme-color" content="#0e6b62">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="{SITE_TITLE}" href="{BASE_URL}/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(og_desc or desc)}">
@@ -198,20 +209,29 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(og_desc or desc)}">
 <meta name="twitter:image" content="{og_image}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e6b62'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>م</text></svg>">
 {font}
 <link rel="stylesheet" href="{prefix}assets/{css}">
-<script>try{{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&{rich_js}&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+{ld}<script>try{{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body>
 {header}'''
 
 
-FOOTER = f'''<footer class="site-footer">
-  <p>{SITE_TITLE} — {TAGLINE}</p>
+def footer(prefix):
+    return f'''<footer class="site-footer">
+  <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
+    <a href="{prefix}index.html">خانه</a>
+    <a href="{prefix}index.html#articles">مقالات</a>
+    <a href="{prefix}index.html#topics">دسته‌بندی‌ها</a>
+    <a href="{prefix}index.html#about">درباره‌ی نویسنده</a>
+    <a href="{BASE_URL}/feed.xml">خوراک RSS</a>
+    <a target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ Star در گیت‌هاب</a>
+  </nav>
+  <p class="footer-brand">{SITE_TITLE} — {TAGLINE}</p>
   <p class="muted">نوشته‌ها از {AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
 </footer>
-<script src="{{prefix}}assets/app.js?v=20261224c"></script>
+<script src="{prefix}assets/app.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''
@@ -225,7 +245,7 @@ def counters_html(slug):
 
 
 
-def card(a, prefix=""):
+def card(a, prefix="", is_featured=False):
     external = (f'<a class="external-link" target="_blank" rel="noopener" href="{a["external_url"]}">متن کامل در منبع اصلی ↗</a>'
                 if a.get("external_url") else "")
     return f'''<article class="card" data-category="{html.escape(a['category'])}"
@@ -234,7 +254,7 @@ def card(a, prefix=""):
     <img src="{prefix}articles/{a['slug']}/{a.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}" loading="lazy">
   </a>
   <div class="card-body">
-    <div class="card-meta"><span class="chip">{html.escape(a['category'])}</span>
+    <div class="card-meta"><span class="chip">{html.escape(a['category'])}</span>{'<span class="chip featured-chip">⭐ برگزیده</span>' if is_featured else ''}
     <span>{fa_num(a['reading'])} دقیقه مطالعه</span>{counters_html(a['slug'])}</div>
     <h3><a href="{prefix}articles/{a['slug']}/index.html">{html.escape(a['title'])}</a></h3>
     <p>{html.escape(a['excerpt'])}</p>
@@ -242,6 +262,35 @@ def card(a, prefix=""):
     <span class="card-actions"><a class="read-more" href="{prefix}articles/{a['slug']}/index.html">مطالعه‌ی مقاله ←</a>{external}</span>
   </div>
 </article>'''
+
+
+def article_jsonld(a, url):
+    return {"@context": "https://schema.org", "@type": "Article",
+            "headline": a["title"], "description": a["excerpt"],
+            "inLanguage": "fa", "url": url,
+            "image": f"{BASE_URL}/articles/{a['slug']}/{a.get('og_image') or a.get('cover', 'cover.svg')}",
+            "author": {"@type": "Person", "name": a["author"]},
+            **({"translator": {"@type": "Person", "name": a["translator"]}} if a.get("translator") else {})}
+
+
+def end_matter(articles, idx):
+    """پایان‌بندی مقاله‌های غنی: قبلی/بعدی + مقاله‌های دیگر (بدنه‌ی مقاله دست نمی‌خورد)."""
+    a = articles[idx]
+    related = [x for x in articles if x["slug"] != a["slug"]][:2]
+    related_html = "".join(card(x, "../../") for x in related)
+    prev_a = articles[idx - 1] if idx > 0 else None
+    next_a = articles[idx + 1] if idx + 1 < len(articles) else None
+    nav = ""
+    if prev_a:
+        nav += f'<a class="pn" href="../{prev_a["slug"]}/index.html">→ مقاله‌ی قبلی<br><strong>{html.escape(prev_a["title"])}</strong></a>'
+    if next_a:
+        nav += f'<a class="pn" href="../{next_a["slug"]}/index.html">مقاله‌ی بعدی ←<br><strong>{html.escape(next_a["title"])}</strong></a>'
+    return f'''<section class="end-matter" aria-label="ادامه‌ی خواندن">
+  <nav class="prev-next">{nav}</nav>
+  <h2 class="section-title">مقاله‌های دیگر</h2>
+  <div class="grid">{related_html}</div>
+</section>
+'''
 
 
 def build():
@@ -282,19 +331,25 @@ def build():
             categories.append(a["category"])
 
     # ---------- صفحه‌ی اصلی ----------
-    chips = '<button class="filter-chip active" data-filter="all" type="button">همه</button>' + "".join(
-        f'<button class="filter-chip" data-filter="{html.escape(c)}" type="button">{html.escape(c)}</button>'
+    cat_counts = {c: sum(1 for a in articles if a["category"] == c) for c in categories}
+    chips = (f'<button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه '
+             f'<span class="chip-count">{fa_num(len(articles))}</span></button>') + "".join(
+        f'<button class="filter-chip" data-filter="{html.escape(c)}" type="button" aria-pressed="false">'
+        f'{html.escape(c)} <span class="chip-count">{fa_num(cat_counts[c])}</span></button>'
         for c in categories
     )
     index = head(f"{SITE_TITLE} | {TAGLINE}", f"{TAGLINE} — مقاله‌های خواندنی و کاربردی از {AUTHOR}",
-                 BASE_URL + "/", BASE_URL + f"/articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}", "")
-    index += f'''<main>
+                 BASE_URL + "/", BASE_URL + f"/articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}", "",
+                 jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": SITE_TITLE,
+                         "url": BASE_URL + "/", "inLanguage": "fa",
+                         "author": {"@type": "Person", "name": AUTHOR}})
+    index += f'''<main id="main">
 <section class="hero">
   <h1>مقاله‌های خواندنی، کاربردی و <span class="hero-accent">ماندگار</span></h1>
   <p class="hero-sub">آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی، روان‌شناسی و عادت‌ها</p>
   <p class="hero-star"><a class="hero-star-link" target="_blank" rel="noopener" href="https://github.com/Mohrezaa/articles-fa">⭐ اگر مفید بود، در گیت‌هاب Star بدهید</a></p>
 </section>
-<section class="featured">
+<section class="featured" aria-label="مقاله‌ی برگزیده">
   <h2 class="section-title">⭐ مقاله‌ی برگزیده</h2>
   <div class="featured-card">
     <a href="articles/{featured['slug']}/index.html">
@@ -310,21 +365,28 @@ def build():
     </div>
   </div>
 </section>
-<section id="articles">
+<section id="articles" aria-label="فهرست مقالات">
   <h2 class="section-title">فهرست مقالات منتشرشده</h2>
-  <p class="count muted">{fa_num(len(articles))} مقاله</p>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات">
-    <div class="filters">{chips}</div>
+  <div class="toolbar" id="topics">
+    <label class="search-box"><span class="visually-hidden">جستجو در مقالات</span>
+    <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات"></label>
+    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو و فیلتر</button>
+    <div class="filters" role="group" aria-label="فیلتر دسته‌بندی">{chips}</div>
   </div>
+  <p class="count muted" id="results-count" role="status" aria-live="polite">{fa_num(len(articles))} مقاله</p>
   <div class="grid" id="cards">
-{''.join(card(a) for a in articles)}
+{''.join(card(a, is_featured=(a['slug'] == featured['slug'])) for a in articles)}
   </div>
-  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد.</p>
+  <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد. <button id="no-results-reset" type="button">نمایش همه‌ی مقالات</button></p>
+</section>
+<section id="about" class="about-band" aria-label="درباره‌ی نویسنده">
+  <h2 class="section-title">درباره‌ی نویسنده</h2>
+  <p>این مجله‌ی شخصی {AUTHOR} است؛ جایی برای مقاله‌های خواندنی و کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی، روان‌شناسی و عادت‌ها — برای همه‌ی خوانندگان، از دانشجو و کارمند تا فریلنسر و صاحب کسب‌وکار.</p>
+  <p><a class="read-more" href="articles/khosh-amadid/index.html">از «خوش آمدید» شروع کنید ←</a></p>
 </section>
 </main>
 '''
-    index += FOOTER.replace("{prefix}", "")
+    index += footer("")
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
 
@@ -339,9 +401,11 @@ def build():
         if a.get("layout") == "rich":
             page = head(a.get("seo_title") or f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
                         f"{BASE_URL}/articles/{a['slug']}/{a.get('og_image') or a.get('cover', 'cover.svg')}",
-                        "../../", rich=True, og_desc=a.get("og_description"), author=a["author"])
+                        "../../", rich=True, og_desc=a.get("og_description"), author=a["author"],
+                        jsonld=article_jsonld(a, url))
             page += a["html"]
-            page += '<script src="../../assets/app.js?v=20261224c"></script>\n</body>\n</html>\n'
+            page += end_matter(articles, idx)
+            page += footer("../../")
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
                 f.write(page)
             continue
@@ -361,7 +425,7 @@ def build():
             nav += f'<a class="pn" href="../{next_a["slug"]}/index.html">مقاله‌ی بعدی ←<br><strong>{html.escape(next_a["title"])}</strong></a>'
         page = head(f"{a['title']} | {SITE_TITLE}", a["excerpt"], url,
                     f"{BASE_URL}/articles/{a['slug']}/{a.get('cover', 'cover.svg')}", "../../",
-                    author=a["author"])
+                    author=a["author"], jsonld=article_jsonld(a, url))
         handle = (a.get("author_handle") or "").lstrip("@")
         byline_parts = [
             "<span>"
@@ -382,7 +446,7 @@ def build():
         byline_parts.append(counters_html(a["slug"]))
         byline = "\n    ".join(byline_parts)
         page += f'''<div id="progress"></div>
-<main class="article-wrap">
+<main class="article-wrap" id="main">
 <article class="article">
   <div class="card-meta center"><span class="chip">{html.escape(a['category'])}</span></div>
   <h1>{html.escape(a['title'])}</h1>
@@ -391,7 +455,14 @@ def build():
   <div class="byline">
     {byline}
   </div>
-  <details class="toc" open>
+  <div class="reading-controls" role="group" aria-label="ابزارهای خواندن">
+    <button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>
+    <button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>
+    <button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>
+    <button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>
+    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
+  </div>
+  <details class="toc" id="article-toc" open>
     <summary>فهرست مطالب</summary>
     <ul>{toc_items}</ul>
   </details>
@@ -404,6 +475,8 @@ def build():
     <button type="button" id="copy-link">🔗 کپی لینک</button>
     <a target="_blank" rel="noopener" href="https://t.me/share/url?url={url}&text={html.escape(a['title'])}">تلگرام</a>
     <a target="_blank" rel="noopener" href="https://wa.me/?text={html.escape(a['title'])}%20{url}">واتس‌اپ</a>
+    <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={html.escape(a['title'])}&url={url}">X</a>
+    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
   </div>
   <nav class="prev-next">{nav}</nav>
 </article>
@@ -413,7 +486,7 @@ def build():
 </section>
 </main>
 '''
-        page += FOOTER.replace("{prefix}", "../../")
+        page += footer("../../")
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
 
@@ -423,6 +496,19 @@ def build():
     sitemap += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap)
+    items = "".join(
+        f"  <item><title>{html.escape(a['title'])}</title>"
+        f"<link>{BASE_URL}/articles/{a['slug']}/</link>"
+        f"<guid>{BASE_URL}/articles/{a['slug']}/</guid>"
+        f"<description>{html.escape(a['excerpt'])}</description>"
+        f"<category>{html.escape(a['category'])}</category></item>\n"
+        for a in articles)
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>{SITE_TITLE}</title><link>{BASE_URL}/</link>"
+            f"<description>{TAGLINE} — {AUTHOR}</description><language>fa</language>\n"
+            + items + "</channel></rss>\n")
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(feed)
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /articles-fa/admin/\nSitemap: {BASE_URL}/sitemap.xml\n")
     # پاک‌سازی خروجی مقاله‌هایی که فایلشان حذف شده است
@@ -441,7 +527,7 @@ def build():
 <h1>۴۰۴</h1><p>این صفحه پیدا نشد؛ شاید آدرسش عوض شده باشد.</p>
 <p><a class="btn" href="/articles-fa/index.html">بازگشت به صفحه‌ی اصلی ←</a></p></main>
 '''
-    nf += FOOTER.replace("{prefix}", "/articles-fa/")
+    nf += footer("/articles-fa/")
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(nf)
 

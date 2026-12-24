@@ -29,8 +29,17 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
   var noResults = document.getElementById('no-results');
   var activeFilter = 'all';
+  var resetBtn = document.getElementById('filter-reset');
+  var countEl = document.getElementById('results-count');
+  function faNum(n) {
+    try { return Number(n).toLocaleString('fa-IR'); }
+    catch (e) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  }
   function norm(s) {
-    return (s || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase();
+    return (s || '')
+      .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه')
+      .replace(/[ً-ٰٟ]/g, '').replace(/‌/g, ' ')
+      .toLowerCase();
   }
   function apply() {
     var q = norm(search ? search.value.trim() : '');
@@ -43,12 +52,33 @@
       if (show) visible++;
     });
     if (noResults) noResults.hidden = visible !== 0;
+    if (countEl) countEl.textContent = faNum(visible) + ' مقاله';
+    var dirty = (search && search.value.trim()) || activeFilter !== 'all';
+    if (resetBtn) resetBtn.hidden = !dirty;
   }
+  function resetAll() {
+    if (search) search.value = '';
+    activeFilter = 'all';
+    chips.forEach(function (c) {
+      var on = c.dataset.filter === 'all';
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    apply();
+  }
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+  var noResultsReset = document.getElementById('no-results-reset');
+  if (noResultsReset) noResultsReset.addEventListener('click', resetAll);
   if (search) search.addEventListener('input', apply);
+  apply();
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
+      chips.forEach(function (c) {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
       activeFilter = chip.dataset.filter;
       apply();
     });
@@ -59,11 +89,23 @@
 (function () {
   var bar = document.getElementById('progress') || document.getElementById('readProgress');
   if (bar) {
-    document.addEventListener('scroll', function () {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-    }, { passive: true });
+    var articleEl = document.querySelector('article');
+    var updateBar = function () {
+      var pct;
+      if (articleEl) {
+        var rect = articleEl.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        pct = total > 0 ? Math.min(100, Math.max(0, (-rect.top / total) * 100)) : 100;
+      } else {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      }
+      bar.style.width = pct + '%';
+    };
+    document.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
   }
   var copyBtn = document.getElementById('copy-link');
   if (copyBtn) copyBtn.addEventListener('click', function () {
@@ -200,4 +242,139 @@
       (pop || shareBox).appendChild(btn);
     }
   }
+})();
+
+
+// منوی موبایل سربرگ
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+// ابزارهای خواندن: اندازه‌ی متن، عرض، فهرست مطالب، چاپ (در مقاله‌های غنی تزریق می‌شود)
+(function () {
+  var article = document.querySelector('article');
+  if (!article) return;
+  var isRich = !!document.querySelector('.article-toolbar');
+  if (isRich && !document.querySelector('.reading-controls')) {
+    var bar = document.createElement('div');
+    bar.className = 'reading-controls';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'ابزارهای خواندن');
+    bar.innerHTML =
+      '<button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>' +
+      '<button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>' +
+      '<button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>' +
+      '<button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>' +
+      (document.querySelector('.article-toolbar') &&
+       /PDF|پرینت|چاپ/.test(document.querySelector('.article-toolbar').textContent)
+        ? '' : '<button type="button" data-reading="print">🖨️ چاپ / PDF</button>');
+    var toolbar = document.querySelector('.article-toolbar');
+    var group = toolbar.querySelector('.toolbar-group') || toolbar;
+    group.appendChild(bar);
+  }
+  var toc = document.querySelector('.toc');
+  // فهرست مطالب مقاله‌های غنی: دکمه‌ی جمع‌کردن
+  if (toc && toc.classList.contains('toc') && !toc.querySelector('.toc-toggle') && toc.tagName !== 'DETAILS') {
+    var title = toc.querySelector('.toc-title');
+    if (title) {
+      var tbtn = document.createElement('button');
+      tbtn.type = 'button';
+      tbtn.className = 'toc-toggle';
+      tbtn.textContent = 'جمع کردن';
+      tbtn.setAttribute('aria-expanded', 'true');
+      title.appendChild(tbtn);
+      tbtn.addEventListener('click', function () {
+        var collapsed = toc.classList.toggle('collapsed');
+        tbtn.textContent = collapsed ? 'باز کردن' : 'جمع کردن';
+        tbtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        syncTocButtons(!collapsed);
+      });
+    }
+  }
+  var steps = [0.95, 1.05, 1.13, 1.25, 1.38];
+  var step = 2;
+  try {
+    var saved = parseInt(localStorage.getItem('reader-font-step'), 10);
+    if (!isNaN(saved) && saved >= 0 && saved < steps.length) step = saved;
+    if (localStorage.getItem('reader-wide') === '1') document.body.classList.add('wide-reading');
+  } catch (e) {}
+  function applyFont() {
+    document.documentElement.style.setProperty('--reader-font-size', steps[step] + 'rem');
+    try { localStorage.setItem('reader-font-step', String(step)); } catch (e) {}
+  }
+  applyFont();
+  function syncTocButtons(visible) {
+    document.querySelectorAll('[data-reading="toc"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', visible ? 'true' : 'false');
+    });
+  }
+  function tocVisible() {
+    if (!toc) return false;
+    if (toc.tagName === 'DETAILS') return toc.open && toc.style.display !== 'none';
+    return !toc.classList.contains('collapsed') && toc.style.display !== 'none';
+  }
+  document.querySelectorAll('[data-reading="width"]').forEach(function (b) {
+    b.setAttribute('aria-pressed', document.body.classList.contains('wide-reading') ? 'true' : 'false');
+  });
+  syncTocButtons(tocVisible());
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-reading]');
+    if (!btn) return;
+    var action = btn.dataset.reading;
+    if (action === 'font-up' && step < steps.length - 1) { step++; applyFont(); }
+    if (action === 'font-down' && step > 0) { step--; applyFont(); }
+    if (action === 'width') {
+      var wide = document.body.classList.toggle('wide-reading');
+      btn.setAttribute('aria-pressed', wide ? 'true' : 'false');
+      try { localStorage.setItem('reader-wide', wide ? '1' : '0'); } catch (err) {}
+    }
+    if (action === 'toc' && toc) {
+      if (toc.tagName === 'DETAILS') {
+        toc.open = !toc.open;
+        if (toc.open) toc.scrollIntoView({ block: 'nearest' });
+      } else {
+        toc.classList.toggle('collapsed');
+        var t = toc.querySelector('.toc-toggle');
+        if (t) {
+          var c = toc.classList.contains('collapsed');
+          t.textContent = c ? 'باز کردن' : 'جمع کردن';
+          t.setAttribute('aria-expanded', c ? 'false' : 'true');
+        }
+      }
+      syncTocButtons(tocVisible());
+    }
+    if (action === 'print') window.print();
+  });
+})();
+
+// برجسته‌سازی بخش جاری در فهرست مطالب
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[decodeURIComponent(a.getAttribute('href').slice(1))] = a; });
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('active'); });
+      var link = byId[en.target.id];
+      if (link) link.classList.add('active');
+    });
+  }, { rootMargin: '-80px 0px -70% 0px' });
+  Object.keys(byId).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
 })();
