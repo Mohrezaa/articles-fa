@@ -35,11 +35,11 @@
   --font-body:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
   --font-display:Estedad,Vazirmatn,Tahoma,sans-serif;
   --font-ui:Estedad,Vazirmatn,Tahoma,sans-serif;
-  --fs-display:clamp(18px,4.1vw,25px); --fw-display:800; --lh-display:1.4;
-  --fs-h1:clamp(1.6rem,4vw,2.18rem); --fw-h1:800; --lh-h1:1.45;
-  --fs-h2:clamp(1.22rem,2.7vw,1.4rem); --fw-h2:800; --lh-h2:1.55;
-  --fs-h3:1.12rem; --fw-h3:750; --lh-h3:1.6;
-  --fs-card-title:1.12rem; --fw-card-title:800; --lh-card-title:1.6;
+  --fs-display:clamp(16.5px,3.7vw,22.5px); --fw-display:800; --lh-display:1.4;
+  --fs-h1:clamp(1.45rem,3.6vw,1.96rem); --fw-h1:800; --lh-h1:1.45;
+  --fs-h2:clamp(1.12rem,2.45vw,1.28rem); --fw-h2:800; --lh-h2:1.55;
+  --fs-h3:1.04rem; --fw-h3:750; --lh-h3:1.6;
+  --fs-card-title:1.04rem; --fw-card-title:800; --lh-card-title:1.6;
   --fs-nav:.98rem; --fw-nav:650;
   --fs-label:.88rem; --fw-label:650;
   --fs-meta:.86rem; --fw-meta:500;
@@ -124,7 +124,7 @@ main{max-width:var(--canvas);margin:0 auto;padding:6px 1.2rem 1.2rem}
 
 /* ===== هیروی فشرده (خواست صاحب سایت: یک خط عنوان + خط موضوع‌ها) ===== */
 .hero{padding:14px 8px 0;text-align:center}
-.hero h1{font-size:clamp(17px,4.1vw,24px);font-weight:800;line-height:1.4;margin:0;white-space:nowrap;letter-spacing:-.01em}
+.hero h1{font-size:clamp(15.5px,3.7vw,21.5px);font-weight:800;line-height:1.4;margin:0;white-space:nowrap;letter-spacing:-.01em}
 .hero-accent{color:var(--accent-dark)}
 .hero-sub{max-width:620px;margin:5px auto 0;font-size:14.5px;line-height:1.75;color:var(--ink-muted)}
 .hero-star{margin:7px 0 0;line-height:1.5}
@@ -133,15 +133,15 @@ main{max-width:var(--canvas);margin:0 auto;padding:6px 1.2rem 1.2rem}
 .hero-star-link:hover{background:var(--chip);text-decoration:none}
 @media (max-width:720px){
   .hero{padding:8px 2px 0}
-  .hero h1{font-size:clamp(15px,5vw,20px);line-height:1.35}
+  .hero h1{font-size:clamp(14px,4.6vw,18.5px);line-height:1.35}
   .hero-sub{font-size:clamp(12.5px,3.7vw,14px);line-height:1.65;margin-top:3px}
   .hero-star{margin-top:6px}
   .hero-star-link{font-size:12px;padding:1px 10px}
 }
 
-.section-title{font-size:1.28rem;font-weight:800;margin:2rem 0 1rem}
-.featured .section-title{margin:14px 0 10px;font-size:18px}
-@media (max-width:720px){.featured .section-title{margin:10px 0 8px;font-size:16.5px}}
+.section-title{font-size:1.18rem;font-weight:800;margin:2rem 0 1rem}
+.featured .section-title{margin:14px 0 10px;font-size:16.5px}
+@media (max-width:720px){.featured .section-title{margin:10px 0 8px;font-size:15.5px}}
 
 /* ===== مقاله‌ی برگزیده ===== */
 .featured-card{
@@ -150,7 +150,7 @@ main{max-width:var(--canvas);margin:0 auto;padding:6px 1.2rem 1.2rem}
   padding:1.2rem;box-shadow:var(--shadow);
 }
 .featured-card img{border-radius:var(--radius-m);aspect-ratio:16/10;object-fit:cover;width:100%}
-.featured-card h3{font-size:1.38rem;line-height:1.6;margin:.5rem 0}
+.featured-card h3{font-size:1.26rem;line-height:1.6;margin:.5rem 0}
 .featured-card h3 a{color:var(--ink)}
 .featured-card p{color:var(--ink-muted)}
 @media (max-width:720px){.featured-card{grid-template-columns:1fr}}
@@ -243,7 +243,7 @@ main{max-width:var(--canvas);margin:0 auto;padding:6px 1.2rem 1.2rem}
 }
 .article-wrap{max-width:calc(var(--reading) + 80px)}
 body.wide-reading .article-wrap{max-width:calc(var(--reading) + 260px)}
-.article h1{font-size:clamp(1.52rem,4vw,2.05rem);line-height:1.5;text-align:center;margin:.8rem 0 .6rem;font-weight:800}
+.article h1{font-size:clamp(1.38rem,3.6vw,1.85rem);line-height:1.5;text-align:center;margin:.8rem 0 .6rem;font-weight:800}
 .lede{text-align:center;color:var(--ink-muted);font-size:1.12rem;max-width:640px;margin:0 auto 1.2rem}
 .cover{border-radius:var(--radius-l);width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:var(--shadow)}
 .byline{
@@ -272,7 +272,7 @@ body.wide-reading .article-wrap{max-width:calc(var(--reading) + 260px)}
 .toc a{color:var(--ink-muted);font-weight:500}
 .toc a:hover,.toc a.active{color:var(--accent-dark);font-weight:800}
 .content{font-size:var(--reader-font-size);line-height:2.05}
-.content h2{font-size:1.36rem;margin:2.3rem 0 .7rem;line-height:1.6;scroll-margin-top:90px;font-weight:800}
+.content h2{font-size:1.25rem;margin:2.3rem 0 .7rem;line-height:1.6;scroll-margin-top:90px;font-weight:800}
 .content h3{font-size:1.22rem;margin:1.8rem 0 .5rem;scroll-margin-top:90px;color:var(--accent-dark)}
 .content p{margin:.9rem 0;text-align:justify}
 .content blockquote{
@@ -350,7 +350,7 @@ body.wide-reading .article-wrap{max-width:calc(var(--reading) + 260px)}
 }
 .hero h1{font-size:var(--fs-display);font-weight:var(--fw-display);line-height:var(--lh-display)}
 @media (max-width:560px){.hero h1{font-size:clamp(17px,5.6vw,22px)}}
-.section-title{font-size:clamp(1.2rem,2.7vw,1.38rem);font-weight:var(--fw-h2);line-height:var(--lh-h2)}
+.section-title{font-size:clamp(1.12rem,2.45vw,1.28rem);font-weight:var(--fw-h2);line-height:var(--lh-h2)}
 .featured .section-title{font-size:1.25rem}
 .featured-card h3{font-size:clamp(1.4rem,3.4vw,1.65rem);font-weight:var(--fw-h1);line-height:1.55}
 .card-body h3{
