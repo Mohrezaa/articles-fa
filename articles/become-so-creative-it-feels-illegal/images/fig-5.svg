@@ -3,15 +3,15 @@
 <text x="420" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#1f2937">اول تولید کنید، بعد قضاوت کنید</text>
 <rect x="560" y="80" width="220" height="130" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="670" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#1d4ed8">تولید</text>
-<text x="670" y="162" text-anchor="middle" font-size="20" fill="#374151">ایده‌های تازه</text>
-<text x="670" y="186" text-anchor="middle" font-size="20" fill="#374151">بسازید</text>
+<text x="670" y="162" text-anchor="middle" font-size="20" fill="#374151">خلق ایده‌های</text>
+<text x="670" y="186" text-anchor="middle" font-size="20" fill="#374151">تازه</text>
 <rect x="310" y="80" width="220" height="130" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="420" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309">کنار بگذارید</text>
-<text x="420" y="162" text-anchor="middle" font-size="20" fill="#374151">هنوز منتشر نکنید</text>
+<text x="420" y="162" text-anchor="middle" font-size="20" fill="#374151">فعلاً منتشر نکنید</text>
 <rect x="60" y="80" width="220" height="130" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="170" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">ارزیابی</text>
-<text x="170" y="162" text-anchor="middle" font-size="20" fill="#374151">بعد قضاوت و ویرایش</text>
-<text x="170" y="186" text-anchor="middle" font-size="20" fill="#374151">کنید</text>
+<text x="170" y="162" text-anchor="middle" font-size="20" fill="#374151">بعداً قضاوت و</text>
+<text x="170" y="186" text-anchor="middle" font-size="20" fill="#374151">ویرایش کنید</text>
 <text x="540" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
 <text x="290" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
 <text x="420" y="255" text-anchor="middle" font-size="18" fill="#6b7280">از راست به چپ: تولید  |  کنار بگذارید  |  ارزیابی</text>

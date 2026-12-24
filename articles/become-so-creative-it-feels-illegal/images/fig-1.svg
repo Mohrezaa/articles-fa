@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl">
 <rect width="840" height="300" fill="#f8f7f4"/>
-<text x="420" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#1f2937">از مغز سرخ‌شده تا سرزندگی</text>
+<text x="420" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#1f2937">از مغز قفل‌کرده تا سرزندگی</text>
 <rect x="560" y="80" width="220" height="130" rx="16" fill="#fde8e8" stroke="#b91c1c" stroke-width="2"/>
-<text x="670" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#b91c1c">مغز سرخ‌شده</text>
+<text x="670" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#b91c1c">مغز قفل‌کرده</text>
 <text x="670" y="162" text-anchor="middle" font-size="20" fill="#374151">ورودی بیش از حد</text>
 <rect x="310" y="80" width="220" height="130" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="420" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309">۷ روز</text>
-<text x="420" y="162" text-anchor="middle" font-size="20" fill="#374151">واقعاً آرام شوید</text>
+<text x="420" y="162" text-anchor="middle" font-size="20" fill="#374151">کاهش سرعت و سکوت</text>
 <rect x="60" y="80" width="220" height="130" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-<text x="170" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">سرزنده</text>
+<text x="170" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">سرزندگی</text>
 <text x="170" y="162" text-anchor="middle" font-size="20" fill="#374151">بعد یک پروژه</text>
 <text x="540" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
 <text x="290" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
-<text x="420" y="255" text-anchor="middle" font-size="18" fill="#6b7280">از راست به چپ: مغز سرخ‌شده  |  ۷ روز  |  سرزنده</text>
+<text x="420" y="255" text-anchor="middle" font-size="18" fill="#6b7280">از راست به چپ: مغز قفل‌کرده  |  ۷ روز  |  سرزندگی</text>
 </svg>
