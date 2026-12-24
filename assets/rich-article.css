@@ -23,7 +23,8 @@ body{
   font-size:17.5px;line-height:2.02;
   transition:background .25s ease,color .25s ease;
 }
-a{color:var(--accent);text-decoration:none;font-weight:600}
+a{color:var(--accent);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+article p,article li,article .callout,article blockquote,article figcaption,article td,article th{overflow-wrap:anywhere}
 a:hover{text-decoration:underline}
 strong{font-weight:700;color:var(--text)}
 em{font-style:italic}

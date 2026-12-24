@@ -15,7 +15,8 @@ body{
   font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
   line-height:1.9; font-size:17px;
 }
-a{color:var(--accent-dark); text-decoration:none}
+a{color:var(--accent-dark); text-decoration:none; overflow-wrap:anywhere}
+.content p,.content li,.content blockquote,.content figcaption,.content td,.content th{overflow-wrap:anywhere}
 a:hover{text-decoration:underline}
 img{max-width:100%; display:block}
 .muted{color:var(--muted)} .center{text-align:center}
