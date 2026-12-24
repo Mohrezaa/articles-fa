@@ -170,7 +170,7 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
             '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
             if rich else
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">')
-    css = "rich-article.css?v=20261224" if rich else "style.css"
+    css = "rich-article.css?v=20261224c" if rich else "style.css?v=20261224c"
     rich_js = "true" if rich else "false"
     header = "" if rich else f'''<header class="site-header">
   <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>
@@ -211,10 +211,18 @@ FOOTER = f'''<footer class="site-footer">
   <p>{SITE_TITLE} — {TAGLINE}</p>
   <p class="muted">نوشته‌ها از {AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
 </footer>
-<script src="{{prefix}}assets/app.js"></script>
+<script src="{{prefix}}assets/app.js?v=20261224c"></script>
 </body>
 </html>
 '''
+
+
+def counters_html(slug):
+    return (f'<span class="article-counters" data-counter-slug="{html.escape(slug)}">'
+            '<span data-counter="views">👁 — بازدید</span>'
+            '<span data-counter="shares">↗ — اشتراک‌گذاری</span></span>')
+
+
 
 
 def card(a, prefix=""):
@@ -227,7 +235,7 @@ def card(a, prefix=""):
   </a>
   <div class="card-body">
     <div class="card-meta"><span class="chip">{html.escape(a['category'])}</span>
-    <span>{fa_num(a['reading'])} دقیقه مطالعه</span></div>
+    <span>{fa_num(a['reading'])} دقیقه مطالعه</span>{counters_html(a['slug'])}</div>
     <h3><a href="{prefix}articles/{a['slug']}/index.html">{html.escape(a['title'])}</a></h3>
     <p>{html.escape(a['excerpt'])}</p>
     <div class="card-foot"><span>نویسنده: {html.escape(a['author'])}</span><span>{html.escape(a['date'])}</span></div>
@@ -293,7 +301,7 @@ def build():
       <img src="articles/{featured['slug']}/{featured.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(featured['title'])}"></a>
     <div>
       <div class="card-meta"><span class="chip">{html.escape(featured['category'])}</span>
-      <span>{fa_num(featured['reading'])} دقیقه مطالعه</span><span>{html.escape(featured['date'])}</span></div>
+      <span>{fa_num(featured['reading'])} دقیقه مطالعه</span><span>{html.escape(featured['date'])}</span>{counters_html(featured['slug'])}</div>
       <h3><a href="articles/{featured['slug']}/index.html">{html.escape(featured['title'])}</a></h3>
       <p>{html.escape(featured['excerpt'])}</p>
       <p class="muted">نویسنده: {html.escape(featured['author'])}</p>
@@ -333,7 +341,7 @@ def build():
                         f"{BASE_URL}/articles/{a['slug']}/{a.get('og_image') or a.get('cover', 'cover.svg')}",
                         "../../", rich=True, og_desc=a.get("og_description"), author=a["author"])
             page += a["html"]
-            page += '<script src="../../assets/app.js"></script>\n</body>\n</html>\n'
+            page += '<script src="../../assets/app.js?v=20261224c"></script>\n</body>\n</html>\n'
             with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
                 f.write(page)
             continue
@@ -371,6 +379,7 @@ def build():
             byline_parts.append(f"<span>🗓️ {html.escape(a['date'])}</span>")
         byline_parts.append(
             f"<span>⏱️ حدود {fa_num(a['reading'])} دقیقه مطالعه</span>")
+        byline_parts.append(counters_html(a["slug"]))
         byline = "\n    ".join(byline_parts)
         page += f'''<div id="progress"></div>
 <main class="article-wrap">

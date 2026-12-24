@@ -279,3 +279,5 @@ sup a{font-size:11px}
   table.data-table{min-width:0;font-size:13.5px}
   table.data-table th,table.data-table td{padding:8px 9px}
 }
+.article-counters{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--text-muted);font-size:13.5px;font-weight:600}
+.article-counters span{white-space:nowrap}

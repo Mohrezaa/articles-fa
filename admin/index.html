@@ -2005,7 +2005,7 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorNam
   const font=rich
     ?'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
     :'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">';
-  const css=rich?"rich-article.css?v=20261224":"style.css";
+  const css=rich?"rich-article.css?v=20261224c":"style.css?v=20261224c";
   const header=rich?"":`<header class="site-header">
   <a class="brand" href="${prefix}index.html"><span class="brand-mark">م</span><span>${SITE_TITLE}</span></a>
   <nav>
@@ -2045,10 +2045,13 @@ function footerHtml(prefix){
   <p>${SITE_TITLE} — ${TAGLINE}</p>
   <p class="muted">نوشته‌ها از ${AUTHOR} · ساخته‌شده با ❤️ و منتشرشده روی GitHub Pages</p>
 </footer>
-<script src="${prefix}assets/app.js"><\/script>
+<script src="${prefix}assets/app.js?v=20261224c"><\/script>
 </body>
 </html>
 `;
+}
+function countersHtml(slug){
+  return `<span class="article-counters" data-counter-slug="${pyEsc(slug)}"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span>`;
 }
 function cardHtml(a,prefix=""){
   const external=a.external_url?`<a class="external-link" target="_blank" rel="noopener" href="${a.external_url}">متن کامل در منبع اصلی ↗</a>`:"";
@@ -2059,7 +2062,7 @@ function cardHtml(a,prefix=""){
   </a>
   <div class="card-body">
     <div class="card-meta"><span class="chip">${pyEsc(a.category)}</span>
-    <span>${faNum(a.reading)} دقیقه مطالعه</span></div>
+    <span>${faNum(a.reading)} دقیقه مطالعه</span>${countersHtml(a.slug)}</div>
     <h3><a href="${prefix}articles/${a.slug}/index.html">${pyEsc(a.title)}</a></h3>
     <p>${pyEsc(a.excerpt)}</p>
     <div class="card-foot"><span>نویسنده: ${pyEsc(a.author)}</span><span>${pyEsc(a.date)}</span></div>
@@ -2108,7 +2111,7 @@ async function buildSite(list,existingPaths=new Set(treePaths)){
       <img src="articles/${featured.slug}/${featured.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(featured.title)}"></a>
     <div>
       <div class="card-meta"><span class="chip">${pyEsc(featured.category)}</span>
-      <span>${faNum(featured.reading)} دقیقه مطالعه</span><span>${pyEsc(featured.date)}</span></div>
+      <span>${faNum(featured.reading)} دقیقه مطالعه</span><span>${pyEsc(featured.date)}</span>${countersHtml(featured.slug)}</div>
       <h3><a href="articles/${featured.slug}/index.html">${pyEsc(featured.title)}</a></h3>
       <p>${pyEsc(featured.excerpt)}</p>
       <p class="muted">نویسنده: ${pyEsc(featured.author)}</p>
@@ -2141,7 +2144,7 @@ ${arts.map(a=>cardHtml(a)).join("")}
       let page=headHtml(a.seo_title||`${a.title} | ${SITE_TITLE}`,a.excerpt,url,
         `${BASE_URL}/articles/${a.slug}/${a.og_image||a.cover||"cover.svg"}`,"../../",true,a.og_description,a.author);
       page+=a.html;
-      page+='<script src="../../assets/app.js"><\/script>\n</body>\n</html>\n';
+      page+='<script src="../../assets/app.js?v=20261224c"><\/script>\n</body>\n</html>\n';
       out.set(`articles/${a.slug}/index.html`,page);continue;
     }
     const tocItems=a.toc.filter(t=>t[0]===2)
@@ -2160,7 +2163,8 @@ ${arts.map(a=>cardHtml(a)).join("")}
         (aHandle?` (<a class="ltr" href="https://x.com/${pyEsc(aHandle)}" target="_blank" rel="noopener">@${pyEsc(aHandle)}</a>)`:"")+"</span>",
       a.translator?`<span>🌐 مترجم: <strong>${pyEsc(a.translator)}</strong></span>`:"",
       a.date?`<span>🗓️ ${pyEsc(a.date)}</span>`:"",
-      `<span>⏱️ حدود ${faNum(a.reading)} دقیقه مطالعه</span>`
+      `<span>⏱️ حدود ${faNum(a.reading)} دقیقه مطالعه</span>`,
+      countersHtml(a.slug)
     ].filter(Boolean).join("\n    ");
     page+=`<div id="progress"></div>
 <main class="article-wrap">

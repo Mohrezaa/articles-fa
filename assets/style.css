@@ -209,3 +209,5 @@ main{padding-top:6px}
   .hero-star-link{font-size:12px;padding:1px 10px}
   .featured .section-title{margin:10px 0 8px;font-size:18px}
 }
+.article-counters{display:inline-flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;color:var(--muted);font-size:.88rem;font-weight:600}
+.article-counters span{white-space:nowrap}
