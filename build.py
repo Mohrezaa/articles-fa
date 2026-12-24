@@ -170,7 +170,7 @@ def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=No
             '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
             if rich else
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">')
-    css = "rich-article.css" if rich else "style.css"
+    css = "rich-article.css?v=20261224" if rich else "style.css"
     rich_js = "true" if rich else "false"
     header = "" if rich else f'''<header class="site-header">
   <a class="brand" href="{prefix}index.html"><span class="brand-mark">م</span><span>{SITE_TITLE}</span></a>

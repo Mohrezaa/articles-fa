@@ -25,6 +25,8 @@ body{
 }
 a{color:var(--accent);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 article p,article li,article .callout,article blockquote,article figcaption,article td,article th{overflow-wrap:anywhere}
+article strong{overflow-wrap:anywhere}
+.source-url{display:block;direction:ltr;unicode-bidi:isolate;max-width:100%;margin-top:4px;text-align:center;font-size:.82em;line-height:1.7;overflow-wrap:anywhere;word-break:break-all}
 a:hover{text-decoration:underline}
 strong{font-weight:700;color:var(--text)}
 em{font-style:italic}

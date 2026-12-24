@@ -2005,7 +2005,7 @@ function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorNam
   const font=rich
     ?'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
     :'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css">';
-  const css=rich?"rich-article.css":"style.css";
+  const css=rich?"rich-article.css?v=20261224":"style.css";
   const header=rich?"":`<header class="site-header">
   <a class="brand" href="${prefix}index.html"><span class="brand-mark">م</span><span>${SITE_TITLE}</span></a>
   <nav>
