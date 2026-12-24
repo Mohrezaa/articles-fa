@@ -1877,7 +1877,7 @@ function renderPreview(){
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../../assets/rich-article.css?v=20261224d"></head><body>${body}</body></html>`;
+      <link rel="stylesheet" href="../../assets/rich-article.css?v=20261224e"></head><body>${body}</body></html>`;
   }else{
     const [inner]=mdToHtml(body);
     const bar=editing.blocks.find(b=>b.type==="authorbar")||{};
@@ -1894,7 +1894,7 @@ function renderPreview(){
     html=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
       <base href="../../articles/${slug}/">
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="../../assets/style.css?v=20261224d"></head><body>
+      <link rel="stylesheet" href="../../assets/style.css?v=20261224e"></head><body>
       <main class="article-wrap" id="main"><article class="article">
       <h1>${esc($("f-title").value||"بدون عنوان")}</h1>
       <p class="lede">${esc($("f-excerpt").value||"")}</p>
@@ -2001,7 +2001,7 @@ ${circles}
 </svg>
 `;
 }
-const ASSET_V="20261224d";
+const ASSET_V="20261224e";
 function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null,jsonld=null){
   const font='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
   const css=rich?`rich-article.css?v=${ASSET_V}`:`style.css?v=${ASSET_V}`;

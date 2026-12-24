@@ -1,6 +1,20 @@
 /* ===== سیستم طراحی یکپارچه‌ی «مجله‌ی شخصی» (فاز ۲) =====
    توکن‌های یکسان در style.css و rich-article.css؛ کاغذ گرم، سبز-آبی عمیق
    به‌عنوان رنگ اصلی و کهربایی به‌عنوان لهجه‌ی دوم. */
+
+/* استعداد — فقط تیترها و رابط کاربری؛ متن بدنه همچنان وزیرمتن است.
+   فونت متغیر خودمیزبان (OFL-1.1)، دو زیرمجموعه‌ی عربی/لاتین، swap. */
+@font-face{
+  font-family:Estedad;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(fonts/estedad-arabic-var.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:Estedad;font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(fonts/estedad-latin-var.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root{
   --bg:#faf7f1; --surface:#ffffff; --surface-soft:#f3efe6;
   --ink:#1e1b16; --ink-muted:#5f584c;
@@ -16,6 +30,19 @@
   --space-5:24px; --space-6:32px; --space-7:48px;
   --canvas:1120px; --reading:740px;
   --reader-font-size:1.13rem;
+
+  /* ===== توکن‌های تایپوگرافی (تیتر و رابط کاربری؛ بدنه دست‌نخورده) ===== */
+  --font-body:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
+  --font-display:Estedad,Vazirmatn,Tahoma,sans-serif;
+  --font-ui:Estedad,Vazirmatn,Tahoma,sans-serif;
+  --fs-display:clamp(20px,4.6vw,28px); --fw-display:800; --lh-display:1.4;
+  --fs-h1:clamp(1.8rem,4.5vw,2.45rem); --fw-h1:800; --lh-h1:1.45;
+  --fs-h2:clamp(1.35rem,3vw,1.55rem); --fw-h2:800; --lh-h2:1.55;
+  --fs-h3:1.22rem; --fw-h3:750; --lh-h3:1.6;
+  --fs-card-title:1.22rem; --fw-card-title:800; --lh-card-title:1.6;
+  --fs-nav:.98rem; --fw-nav:650;
+  --fs-label:.88rem; --fw-label:650;
+  --fs-meta:.86rem; --fw-meta:500;
   /* نام‌های قدیمی برای سازگاری */
   --text:var(--ink); --muted:var(--ink-muted); --text-muted:var(--ink-muted);
   --quote-bg:#faf8f3;
@@ -311,3 +338,31 @@ body.wide-reading .article-wrap{max-width:calc(var(--reading) + 260px)}
   .content .table-wrap{overflow:visible}
   a{color:#0a524b!important;text-decoration:none}
 }
+
+/* ===== تایپوگرافی تیتر و رابط کاربری (استعداد) — بدنه‌ی مقالات وزیرمتن می‌ماند ===== */
+.brand,.hero h1,.section-title,.featured-card h3,.card-body h3,
+.article h1,.content h2,.content h3,.footer-brand,.not-found h1{
+  font-family:var(--font-display);
+}
+.site-header nav a,.btn,.filter-chip,.chip,.read-more,.external-link,
+.toc summary,.footer-nav a,.hero-star-link{
+  font-family:var(--font-ui);
+}
+.hero h1{font-size:var(--fs-display);font-weight:var(--fw-display);line-height:var(--lh-display)}
+@media (max-width:560px){.hero h1{font-size:clamp(17px,5.6vw,22px)}}
+.section-title{font-size:clamp(1.3rem,3vw,1.5rem);font-weight:var(--fw-h2);line-height:var(--lh-h2)}
+.featured .section-title{font-size:1.25rem}
+.featured-card h3{font-size:clamp(1.4rem,3.4vw,1.65rem);font-weight:var(--fw-h1);line-height:1.55}
+.card-body h3{
+  font-size:var(--fs-card-title);font-weight:var(--fw-card-title);line-height:var(--lh-card-title);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-meta,.card-foot,.article-counters{font-size:var(--fs-meta);font-weight:var(--fw-meta)}
+.chip{font-size:var(--fs-label);font-weight:var(--fw-label)}
+.filter-chip{font-weight:var(--fw-label)}
+.site-header nav a{font-size:var(--fs-nav);font-weight:var(--fw-nav)}
+.brand{font-weight:800}
+.article h1{font-size:var(--fs-h1);font-weight:var(--fw-h1);line-height:var(--lh-h1)}
+.content h2{font-size:var(--fs-h2);font-weight:var(--fw-h2);line-height:var(--lh-h2)}
+.content h3{font-size:var(--fs-h3);font-weight:var(--fw-h3);line-height:var(--lh-h3)}
+@media print{.hero h1,.article h1,.content h2,.content h3{font-family:var(--font-display)}}
