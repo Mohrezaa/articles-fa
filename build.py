@@ -164,7 +164,7 @@ def cover_svg(slug):
 '''
 
 
-ASSET_V = "20261224e"
+ASSET_V = "20261224f"
 
 
 def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None, jsonld=None):
