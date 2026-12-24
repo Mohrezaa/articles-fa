@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl">
+<rect width="840" height="300" fill="#f8f7f4"/>
+<text x="420" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#1f2937">دریای آرام به جهت نیاز دارد</text>
+<rect x="560" y="80" width="220" height="130" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="670" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#1d4ed8">دریای آرام</text>
+<text x="670" y="162" text-anchor="middle" font-size="20" fill="#374151">پس از هفت روز</text>
+<rect x="310" y="80" width="220" height="130" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="420" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309">بی‌جهتی</text>
+<text x="420" y="162" text-anchor="middle" font-size="20" fill="#374151">فقط شناور بودن</text>
+<rect x="60" y="80" width="220" height="130" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="170" y="130" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">یک پروژه</text>
+<text x="170" y="162" text-anchor="middle" font-size="20" fill="#374151">به قایق جهت می‌دهد</text>
+<text x="540" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
+<text x="290" y="155" text-anchor="middle" font-size="28" fill="#6b7280">←</text>
+<text x="420" y="255" text-anchor="middle" font-size="18" fill="#6b7280">از راست به چپ: دریای آرام  |  بی‌جهتی  |  یک پروژه</text>
+</svg>
