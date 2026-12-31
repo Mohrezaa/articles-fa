@@ -331,7 +331,8 @@ sup a{font-size:11px}
 .article-counters span{white-space:nowrap}
 
 /* ===== فاز ۲: یکپارچه‌سازی با سیستم طراحی مجله ===== */
-body{font-size:calc(var(--reader-font-size) * .97)}
+body{font-size:calc(var(--reader-font-size) * .97);line-height:2.02}
+@media (max-width:720px){body{font-size:calc(var(--reader-font-size) * .87);line-height:1.9}}
 a{color:var(--accent-dark)}
 h3{color:var(--accent-dark)}
 .game-card-title{color:var(--accent-dark)}
@@ -357,14 +358,20 @@ body.wide-reading .topbar-inner{max-width:calc(var(--reading) + 340px)}
 .toc-toggle{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:.25rem .9rem;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
 .toc.collapsed .toc-list{display:none}
 /* ابزارهای خواندن */
-.reading-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.reading-controls button{
-  border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);
-  padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;
-  font-size:13px;font-weight:600;min-height:38px;transition:border-color .15s ease,color .15s ease;
+.reading-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start}
+.reading-controls button,.reading-controls .reading-original,.reading-controls .action-pill{
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+  padding:.55rem 1.2rem;border-radius:999px;cursor:pointer;font-family:inherit;
+  font-size:15px;font-weight:600;min-height:46px;display:inline-flex;align-items:center;gap:7px;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;text-decoration:none;
 }
-.reading-controls button:hover{border-color:var(--accent);color:var(--accent-dark)}
-.reading-controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+.reading-controls button:hover,.reading-controls .reading-original:hover{border-color:var(--accent);color:var(--accent-dark);text-decoration:none}
+.reading-controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.reading-controls button[aria-pressed="true"]:hover{color:var(--on-accent)}
+@media (max-width:720px){
+  .reading-controls{gap:8px}
+  .reading-controls button,.reading-controls .reading-original,.reading-controls .action-pill{font-size:14.5px;padding:.5rem 1.05rem;min-height:44px}
+}
 /* پایان‌بندی: قبلی/بعدی + مقاله‌های دیگر + پاصفحه */
 .end-matter{max-width:calc(var(--reading) + 140px);margin:0 auto 8px;padding:0 18px}
 .end-matter .section-title{font-size:1.06rem;font-weight:800;margin:1.6rem 0 1rem}

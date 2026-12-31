@@ -164,7 +164,7 @@ def cover_svg(slug):
 '''
 
 
-ASSET_V = "20261224j"
+ASSET_V = "20270101a"
 
 
 def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None, jsonld=None):
@@ -456,11 +456,13 @@ def build():
     {byline}
   </div>
   <div class="reading-controls" role="group" aria-label="ابزارهای خواندن">
+    <button type="button" data-reading="share">اشتراک‌گذاری</button>
+    <button type="button" data-reading="print">چاپ / PDF</button>
     <button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>
     <button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>
     <button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>
     <button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>
-    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
+    {f'<a class="reading-original" target="_blank" rel="noopener" href="{html.escape(a["source_url"])}">نسخه‌ی اصلی <span aria-hidden="true">↗</span></a>' if a.get("source_url") else ""}
   </div>
   <details class="toc" id="article-toc" open>
     <summary>فهرست مطالب</summary>

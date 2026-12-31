@@ -2100,7 +2100,7 @@ ${circles}
 </svg>
 `;
 }
-const ASSET_V="20261224j";
+const ASSET_V="20270101a";
 function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null,jsonld=null){
   const font='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
   const css=rich?`rich-article.css?v=${ASSET_V}`:`style.css?v=${ASSET_V}`;
@@ -2323,11 +2323,13 @@ ${arts.map(a=>cardHtml(a,"",a.slug===featured.slug)).join("")}
     ${byline}
   </div>
   <div class="reading-controls" role="group" aria-label="ابزارهای خواندن">
+    <button type="button" data-reading="share">اشتراک‌گذاری</button>
+    <button type="button" data-reading="print">چاپ / PDF</button>
     <button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>
     <button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>
     <button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>
     <button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>
-    <button type="button" data-reading="print">🖨️ چاپ / PDF</button>
+    ${a.source_url?`<a class="reading-original" target="_blank" rel="noopener" href="${pyEsc(a.source_url)}">نسخه‌ی اصلی <span aria-hidden="true">↗</span></a>`:""}
   </div>
   <details class="toc" id="article-toc" open>
     <summary>فهرست مطالب</summary>
