@@ -223,7 +223,7 @@
     lastShare = now;
     post('/share', articleSlug);
   }
-  document.querySelectorAll('#shareX,#shareTelegram,#shareWhatsApp,#copyLinkBtn,#copy-link,.share a')
+  document.querySelectorAll('#shareX,#shareTelegram,#shareWhatsApp,#copyLinkBtn,#copy-link,.share a,[data-reading="share"]')
     .forEach(function (el) { el.addEventListener('click', countShare); });
   // اشتراک‌گذاری بومی گوشی، اگر مرورگر پشتیبانی کند
   if (navigator.share) {
@@ -262,26 +262,62 @@
   });
 })();
 
-// ابزارهای خواندن: اندازه‌ی متن، عرض، فهرست مطالب، چاپ (در مقاله‌های غنی تزریق می‌شود)
+// ابزارهای خواندن: اشتراک، چاپ، اندازه‌ی متن، عرض، فهرست، نسخه‌ی اصلی (همه‌ی مقاله‌ها)
 (function () {
   var article = document.querySelector('article');
   if (!article) return;
+  var SOURCE_URLS = {
+    'become-so-creative-it-feels-illegal': 'https://x.com/enisco/status/2135662314737356954',
+    'critical-thinking-hard-to-teach': 'https://x.com/CuriousMindsHub/status/2135857731622043901',
+    'first-principles-thinking': 'https://x.com/charureadss/status/2135264606809628968',
+    'fix-your-life-in-1-day': 'https://x.com/thedankoe/status/2010751592346030461',
+    'lost-in-your-20s': 'https://x.com/thedankoe/status/2132159151375876178',
+    'naval-get-rich-with-ai-2027': 'https://x.com/0xcodard/status/2138322744727261448',
+    'obsessed-to-succeed': 'https://ideas.profoundideas.com/p/you-need-to-be-obsessed-if-you-want',
+    'personal-brand-as-introvert': 'https://x.com/thedankoe/status/2138661934849540135',
+    'psychology-addictive-tech-storytelling': 'https://x.com/tuanle/status/2138636617468592502',
+    'reset-your-life-before-2027': 'https://x.com/the2027guy/status/2135234478079713342',
+    'reset-your-life-in-2027': 'https://x.com/IAmPascio/status/2134341479715713151',
+    'systems-thinking-to-win-at-life': 'https://x.com/LostInMaybe0/status/2132717548248690807',
+    'transform-your-life-in-2027': 'https://x.com/IAmPascio/status/2134341479715713151',
+    'what-your-procrastination-is-telling-you': 'https://x.com/charureadss/status/2134726374942486564',
+    'you-dont-lack-discipline': 'https://x.com/FitWithDrSam/status/2135022156337631346'
+  };
+  var slugM = location.pathname.match(/\/articles\/([a-z0-9-]+)\/?/);
+  var sourceUrl = slugM ? SOURCE_URLS[slugM[1]] : null;
   var isRich = !!document.querySelector('.article-toolbar');
   if (isRich && !document.querySelector('.reading-controls')) {
+    var toolbar = document.querySelector('.article-toolbar');
+    var group = toolbar.querySelector('.toolbar-group') || toolbar;
     var bar = document.createElement('div');
     bar.className = 'reading-controls';
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'ابزارهای خواندن');
-    bar.innerHTML =
+    // اشتراک و چاپ موجود به نوار منتقل می‌شوند تا ترتیب همه‌ی مقاله‌ها یکی باشد
+    var shareWrap = group.querySelector('.share-menu-wrap');
+    var printBtn = null;
+    group.querySelectorAll('button').forEach(function (b) {
+      if (/PDF|پرینت|چاپ/.test(b.textContent)) printBtn = b;
+    });
+    if (shareWrap) bar.appendChild(shareWrap);
+    else bar.innerHTML += '<button type="button" data-reading="share">اشتراک‌گذاری</button>';
+    if (printBtn) {
+      var span = printBtn.querySelector('span');
+      if (span) span.textContent = 'چاپ / PDF';
+      bar.appendChild(printBtn);
+    } else {
+      bar.innerHTML += '<button type="button" data-reading="print">چاپ / PDF</button>';
+    }
+    bar.innerHTML +=
       '<button type="button" data-reading="font-down" aria-label="کوچک‌تر کردن متن">الف−</button>' +
       '<button type="button" data-reading="font-up" aria-label="بزرگ‌تر کردن متن">الف+</button>' +
       '<button type="button" data-reading="width" aria-pressed="false">عرض بیشتر</button>' +
       '<button type="button" data-reading="toc" aria-pressed="true">فهرست مطالب</button>' +
-      (document.querySelector('.article-toolbar') &&
-       /PDF|پرینت|چاپ/.test(document.querySelector('.article-toolbar').textContent)
-        ? '' : '<button type="button" data-reading="print">🖨️ چاپ / PDF</button>');
-    var toolbar = document.querySelector('.article-toolbar');
-    var group = toolbar.querySelector('.toolbar-group') || toolbar;
+      (sourceUrl ? '<a class="reading-original" target="_blank" rel="noopener" href="' + sourceUrl + '">نسخه‌ی اصلی <span aria-hidden="true">↗</span></a>' : '');
+    // پیوند «نسخه‌ی اصلی» قدیمی داخل نوارابزار تکراری نشود
+    toolbar.querySelectorAll('a').forEach(function (a) {
+      if (!bar.contains(a) && /نسخه‌ی اصلی|نسخه اصلی/.test(a.textContent)) a.remove();
+    });
     group.appendChild(bar);
   }
   var toc = document.querySelector('.toc');
@@ -356,6 +392,16 @@
       syncTocButtons(tocVisible());
     }
     if (action === 'print') window.print();
+    if (action === 'share') {
+      var shareData = { title: document.title, url: location.href.split('#')[0] };
+      if (navigator.share) navigator.share(shareData).catch(function () {});
+      else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareData.url).then(function () {
+          var old = btn.textContent; btn.textContent = '✅ لینک کپی شد';
+          setTimeout(function () { btn.textContent = old; }, 2000);
+        }).catch(function () {});
+      }
+    }
   });
 })();
 
