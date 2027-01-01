@@ -275,6 +275,7 @@
     'naval-get-rich-with-ai-2027': 'https://x.com/0xcodard/status/2138322744727261448',
     'obsessed-to-succeed': 'https://ideas.profoundideas.com/p/you-need-to-be-obsessed-if-you-want',
     'personal-brand-as-introvert': 'https://x.com/thedankoe/status/2138661934849540135',
+    'profitable-personal-brand-without-influencer': 'https://x.com/hellboy_code/status/2139052259983937730',
     'psychology-addictive-tech-storytelling': 'https://x.com/tuanle/status/2138636617468592502',
     'reset-your-life-before-2027': 'https://x.com/the2027guy/status/2135234478079713342',
     'reset-your-life-in-2027': 'https://x.com/IAmPascio/status/2134341479715713151',
