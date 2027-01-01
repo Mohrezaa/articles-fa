@@ -2100,7 +2100,7 @@ ${circles}
 </svg>
 `;
 }
-const ASSET_V="20270101a";
+const ASSET_V="20270102a";
 function headHtml(title,desc,url,ogImage,prefix,rich=false,ogDesc=null,authorName=null,jsonld=null){
   const font='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
   const css=rich?`rich-article.css?v=${ASSET_V}`:`style.css?v=${ASSET_V}`;
@@ -2190,9 +2190,25 @@ function endMatterHtml(arts,idx){
 function countersHtml(slug){
   return `<span class="article-counters" data-counter-slug="${pyEsc(slug)}"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span>`;
 }
-function cardHtml(a,prefix="",isFeatured=false){
+function orderValue(a){
+  const value=String(a.order??"99").trim();
+  return /^\d+$/.test(value)?parseInt(value,10):99;
+}
+function paginationHtml(total,perPage=6){
+  const pages=Math.ceil(total/perPage);
+  if(pages<=1)return '<nav class="pagination" id="pagination" aria-label="صفحه‌بندی مقالات" hidden></nav>';
+  const buttons=['<button type="button" class="page-btn page-prev" data-page-action="prev" disabled aria-disabled="true" aria-label="صفحه‌ی قبلی">→ قبلی</button>'];
+  for(let page=1;page<=pages;page++){
+    const current=page===1?' class="page-btn active" aria-current="page"':' class="page-btn"';
+    buttons.push(`<button type="button"${current} data-page="${page}" aria-label="صفحه‌ی ${faNum(page)}">${faNum(page)}</button>`);
+  }
+  buttons.push('<button type="button" class="page-btn page-next" data-page-action="next" aria-label="صفحه‌ی بعدی">بعدی ←</button>');
+  return '<nav class="pagination" id="pagination" aria-label="صفحه‌بندی مقالات">'+buttons.join("")+"</nav>";
+}
+function cardHtml(a,prefix="",isFeatured=false,inList=false){
   const external=a.external_url?`<a class="external-link" target="_blank" rel="noopener" href="${a.external_url}">متن کامل در منبع اصلی ↗</a>`:"";
-  return `<article class="card" data-category="${pyEsc(a.category)}"
+  const listAttrs=inList?` data-order="${orderValue(a)}" data-slug="${pyEsc(a.slug)}"`:"";
+  return `<article class="card" data-category="${pyEsc(a.category)}"${listAttrs}
   data-search="${pyEsc(a.title+" "+a.excerpt+" "+a.tags.join(" "))}">
   <a class="card-cover" href="${prefix}articles/${a.slug}/index.html">
     <img src="${prefix}articles/${a.slug}/${a.cover||"cover.svg"}" alt="تصویر کاور مقاله‌ی ${pyEsc(a.title)}" loading="lazy">
@@ -2229,10 +2245,13 @@ async function buildSite(list,existingPaths=new Set(treePaths)){
   });
   arts.sort((x,y)=>String(x.order||"99")<String(y.order||"99")?-1:1);
   const featured=arts.find(a=>a.featured)||arts[0];
-  const categories=[];for(const a of arts)if(!categories.includes(a.category))categories.push(a.category);
+  // مقاله‌ی برگزیده بخش جداگانه دارد و در فهرست/صفحه‌بندی شمرده نمی‌شود.
+  const listArts=arts.filter(a=>a.slug!==featured.slug);
+  const newestArts=[...listArts].sort((x,y)=>orderValue(y)-orderValue(x));
+  const categories=[];for(const a of listArts)if(!categories.includes(a.category))categories.push(a.category);
   const out=new Map();
-  const chips=`<button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه <span class="chip-count">${faNum(arts.length)}</span></button>`+
-    categories.map(c=>`<button class="filter-chip" data-filter="${pyEsc(c)}" type="button" aria-pressed="false">${pyEsc(c)} <span class="chip-count">${faNum(arts.filter(a=>a.category===c).length)}</span></button>`).join("");
+  const chips=`<button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه <span class="chip-count">${faNum(listArts.length)}</span></button>`+
+    categories.map(c=>`<button class="filter-chip" data-filter="${pyEsc(c)}" type="button" aria-pressed="false">${pyEsc(c)} <span class="chip-count">${faNum(listArts.filter(a=>a.category===c).length)}</span></button>`).join("");
   let index=headHtml(`${SITE_TITLE} | ${TAGLINE}`,`${TAGLINE} — مقاله‌های خواندنی و کاربردی از ${AUTHOR}`,
     BASE_URL+"/",`${BASE_URL}/articles/${featured.slug}/${featured.cover||"cover.svg"}`,"",false,null,null,
     {"@context":"https://schema.org","@type":"WebSite","name":SITE_TITLE,"url":BASE_URL+"/","inLanguage":"fa","author":{"@type":"Person","name":AUTHOR}});
@@ -2263,13 +2282,20 @@ async function buildSite(list,existingPaths=new Set(treePaths)){
   <div class="toolbar" id="topics">
     <label class="search-box"><span class="visually-hidden">جستجو در مقالات</span>
     <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات"></label>
-    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو و فیلتر</button>
+    <label class="sort-box"><span>مرتب‌سازی</span>
+      <select id="sort" aria-label="مرتب‌سازی مقالات">
+        <option value="newest" selected>جدیدترین</option>
+        <option value="oldest">قدیمی‌ترین</option>
+      </select>
+    </label>
+    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو، فیلتر و مرتب‌سازی</button>
     <div class="filters" role="group" aria-label="فیلتر دسته‌بندی">${chips}</div>
   </div>
-  <p class="count muted" id="results-count" role="status" aria-live="polite">${faNum(arts.length)} مقاله</p>
+  <p class="count muted" id="results-count" role="status" aria-live="polite">${listArts.length?`نمایش ${faNum(1)} تا ${faNum(Math.min(6,listArts.length))} از ${faNum(listArts.length)} مقاله`:`${faNum(0)} مقاله`}</p>
   <div class="grid" id="cards">
-${arts.map(a=>cardHtml(a,"",a.slug===featured.slug)).join("")}
+${newestArts.map(a=>cardHtml(a,"",false,true)).join("")}
   </div>
+  ${paginationHtml(listArts.length)}
   <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد. <button id="no-results-reset" type="button">نمایش همه‌ی مقالات</button></p>
 </section>
 <section id="about" class="about-band" aria-label="درباره‌ی نویسنده">

@@ -188,6 +188,26 @@ main{max-width:var(--canvas);margin:0 auto;padding:6px 1.2rem 1.2rem}
 .filter-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 .chip-count{font-size:.82em;opacity:.75}
 .count{margin:.2rem 0 1rem}
+#articles{scroll-margin-top:76px}
+.sort-box{display:flex;align-items:center;gap:.5rem;font-family:var(--font-ui);
+  font-weight:700;color:var(--ink-muted);font-size:.95rem;min-width:0}
+#sort{padding:.45rem 1rem;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--ink);font-family:var(--font-ui);
+  font-size:.98rem;font-weight:700;min-height:44px;cursor:pointer;max-width:100%}
+#sort:hover{border-color:var(--accent)}
+.pagination{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:1.4rem 0 .4rem}
+.pagination[hidden]{display:none}
+.page-btn{min-width:44px;min-height:44px;padding:.45rem .95rem;border:1px solid var(--border);
+  background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer;
+  font-family:var(--font-ui);font-weight:700;font-size:.98rem;
+  transition:background .15s ease,color .15s ease,border-color .15s ease}
+.page-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-dark)}
+.page-btn.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.page-btn.active:hover{color:var(--on-accent)}
+.page-btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){
+  #sort{min-width:148px}
+}
 @media (min-width:900px){.filters{flex-wrap:wrap;overflow-x:visible}}
 
 /* ===== کارت‌های مقاله: شبکه‌ی تحریریه‌ای ۳/۲/۱ ===== */
@@ -348,7 +368,7 @@ body.wide-reading .article-wrap{max-width:calc(var(--reading) + 260px)}
 /* ===== چاپ / PDF ===== */
 @page{size:A4;margin:18mm 16mm}
 @media print{
-  .site-header,.site-footer,.reading-controls,.share,.toc,.prev-next,.related,#progress,.skip-link{display:none!important}
+  .site-header,.site-footer,.reading-controls,.share,.toc,.prev-next,.related,#progress,.skip-link,.toolbar,.pagination{display:none!important}
   body{background:#ffffff!important;color:#111111!important;font-size:11.5pt;line-height:1.85}
   main,.article-wrap{max-width:100%;padding:0}
   .article h1{text-align:right}

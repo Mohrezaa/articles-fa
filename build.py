@@ -164,7 +164,7 @@ def cover_svg(slug):
 '''
 
 
-ASSET_V = "20270101a"
+ASSET_V = "20270102a"
 
 
 def head(title, desc, url, og_image, prefix, rich=False, og_desc=None, author=None, jsonld=None):
@@ -245,10 +245,38 @@ def counters_html(slug):
 
 
 
-def card(a, prefix="", is_featured=False):
+def order_value(a):
+    value = str(a.get("order", "99")).strip()
+    return int(value) if value.isdigit() else 99
+
+
+def pagination_html(total, per_page=6):
+    pages = (total + per_page - 1) // per_page
+    if pages <= 1:
+        return '<nav class="pagination" id="pagination" aria-label="صفحه‌بندی مقالات" hidden></nav>'
+    buttons = [
+        '<button type="button" class="page-btn page-prev" data-page-action="prev" '
+        'disabled aria-disabled="true" aria-label="صفحه‌ی قبلی">→ قبلی</button>'
+    ]
+    for page in range(1, pages + 1):
+        current = ' class="page-btn active" aria-current="page"' if page == 1 else ' class="page-btn"'
+        buttons.append(
+            f'<button type="button"{current} data-page="{page}" '
+            f'aria-label="صفحه‌ی {fa_num(page)}">{fa_num(page)}</button>'
+        )
+    buttons.append(
+        '<button type="button" class="page-btn page-next" data-page-action="next" '
+        'aria-label="صفحه‌ی بعدی">بعدی ←</button>'
+    )
+    return ('<nav class="pagination" id="pagination" aria-label="صفحه‌بندی مقالات">'
+            + "".join(buttons) + "</nav>")
+
+
+def card(a, prefix="", is_featured=False, in_list=False):
     external = (f'<a class="external-link" target="_blank" rel="noopener" href="{a["external_url"]}">متن کامل در منبع اصلی ↗</a>'
                 if a.get("external_url") else "")
-    return f'''<article class="card" data-category="{html.escape(a['category'])}"
+    list_attrs = f' data-order="{order_value(a)}" data-slug="{html.escape(a["slug"])}"' if in_list else ""
+    return f'''<article class="card" data-category="{html.escape(a['category'])}"{list_attrs}
   data-search="{html.escape(a['title'] + ' ' + a['excerpt'] + ' ' + ' '.join(a['tags']))}">
   <a class="card-cover" href="{prefix}articles/{a['slug']}/index.html">
     <img src="{prefix}articles/{a['slug']}/{a.get('cover', 'cover.svg')}" alt="تصویر کاور مقاله‌ی {html.escape(a['title'])}" loading="lazy">
@@ -325,15 +353,18 @@ def build():
         sys.exit("هیچ مقاله‌ای در پوشه‌ی articles پیدا نشد.")
     articles.sort(key=lambda a: a.get("order", "99"))
     featured = next((a for a in articles if a["featured"]), articles[0])
+    # مقاله‌ی برگزیده بخش جداگانه دارد و در فهرست/صفحه‌بندی شمرده نمی‌شود.
+    list_articles = [a for a in articles if a["slug"] != featured["slug"]]
+    newest_articles = sorted(list_articles, key=order_value, reverse=True)
     categories = []
-    for a in articles:
+    for a in list_articles:
         if a["category"] not in categories:
             categories.append(a["category"])
 
     # ---------- صفحه‌ی اصلی ----------
-    cat_counts = {c: sum(1 for a in articles if a["category"] == c) for c in categories}
+    cat_counts = {c: sum(1 for a in list_articles if a["category"] == c) for c in categories}
     chips = (f'<button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه '
-             f'<span class="chip-count">{fa_num(len(articles))}</span></button>') + "".join(
+             f'<span class="chip-count">{fa_num(len(list_articles))}</span></button>') + "".join(
         f'<button class="filter-chip" data-filter="{html.escape(c)}" type="button" aria-pressed="false">'
         f'{html.escape(c)} <span class="chip-count">{fa_num(cat_counts[c])}</span></button>'
         for c in categories
@@ -370,13 +401,20 @@ def build():
   <div class="toolbar" id="topics">
     <label class="search-box"><span class="visually-hidden">جستجو در مقالات</span>
     <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات"></label>
-    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو و فیلتر</button>
+    <label class="sort-box"><span>مرتب‌سازی</span>
+      <select id="sort" aria-label="مرتب‌سازی مقالات">
+        <option value="newest" selected>جدیدترین</option>
+        <option value="oldest">قدیمی‌ترین</option>
+      </select>
+    </label>
+    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو، فیلتر و مرتب‌سازی</button>
     <div class="filters" role="group" aria-label="فیلتر دسته‌بندی">{chips}</div>
   </div>
-  <p class="count muted" id="results-count" role="status" aria-live="polite">{fa_num(len(articles))} مقاله</p>
+  <p class="count muted" id="results-count" role="status" aria-live="polite">{f"نمایش {fa_num(1)} تا {fa_num(min(6, len(list_articles)))} از {fa_num(len(list_articles))} مقاله" if list_articles else f"{fa_num(0)} مقاله"}</p>
   <div class="grid" id="cards">
-{''.join(card(a, is_featured=(a['slug'] == featured['slug'])) for a in articles)}
+{''.join(card(a, in_list=True) for a in newest_articles)}
   </div>
+  {pagination_html(len(list_articles))}
   <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد. <button id="no-results-reset" type="button">نمایش همه‌ی مقالات</button></p>
 </section>
 <section id="about" class="about-band" aria-label="درباره‌ی نویسنده">

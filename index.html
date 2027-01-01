@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20270101a">
+<link rel="stylesheet" href="assets/style.css?v=20270102a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"مقالات محمدرضا جلالی","url":"https://mohrezaa.github.io/articles-fa/","inLanguage":"fa","author":{"@type":"Person","name":"سید محمدرضا جلالی خیرآبادی"}}</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
@@ -65,220 +65,18 @@
   <div class="toolbar" id="topics">
     <label class="search-box"><span class="visually-hidden">جستجو در مقالات</span>
     <input id="search" type="search" placeholder="جستجو در مقالات…" aria-label="جستجو در مقالات"></label>
-    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو و فیلتر</button>
-    <div class="filters" role="group" aria-label="فیلتر دسته‌بندی"><button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه <span class="chip-count">۱۷</span></button><button class="filter-chip" data-filter="یادداشت" type="button" aria-pressed="false">یادداشت <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="تغییر رفتار و روان‌شناسی" type="button" aria-pressed="false">تغییر رفتار و روان‌شناسی <span class="chip-count">۴</span></button><button class="filter-chip" data-filter="تفکر و توسعه‌ی فردی" type="button" aria-pressed="false">تفکر و توسعه‌ی فردی <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="برنامه‌ریزی و توسعه‌ی فردی" type="button" aria-pressed="false">برنامه‌ریزی و توسعه‌ی فردی <span class="chip-count">۸</span></button><button class="filter-chip" data-filter="تغییر مسیر و هویت" type="button" aria-pressed="false">تغییر مسیر و هویت <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="آموزش و روان‌شناسی شناختی" type="button" aria-pressed="false">آموزش و روان‌شناسی شناختی <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="تغییر عادت و بازطراحی زندگی" type="button" aria-pressed="false">تغییر عادت و بازطراحی زندگی <span class="chip-count">۱</span></button></div>
+    <label class="sort-box"><span>مرتب‌سازی</span>
+      <select id="sort" aria-label="مرتب‌سازی مقالات">
+        <option value="newest" selected>جدیدترین</option>
+        <option value="oldest">قدیمی‌ترین</option>
+      </select>
+    </label>
+    <button id="filter-reset" type="button" hidden>✕ پاک کردن جستجو، فیلتر و مرتب‌سازی</button>
+    <div class="filters" role="group" aria-label="فیلتر دسته‌بندی"><button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">همه <span class="chip-count">۱۶</span></button><button class="filter-chip" data-filter="یادداشت" type="button" aria-pressed="false">یادداشت <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="تفکر و توسعه‌ی فردی" type="button" aria-pressed="false">تفکر و توسعه‌ی فردی <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="تغییر رفتار و روان‌شناسی" type="button" aria-pressed="false">تغییر رفتار و روان‌شناسی <span class="chip-count">۳</span></button><button class="filter-chip" data-filter="برنامه‌ریزی و توسعه‌ی فردی" type="button" aria-pressed="false">برنامه‌ریزی و توسعه‌ی فردی <span class="chip-count">۸</span></button><button class="filter-chip" data-filter="تغییر مسیر و هویت" type="button" aria-pressed="false">تغییر مسیر و هویت <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="آموزش و روان‌شناسی شناختی" type="button" aria-pressed="false">آموزش و روان‌شناسی شناختی <span class="chip-count">۱</span></button><button class="filter-chip" data-filter="تغییر عادت و بازطراحی زندگی" type="button" aria-pressed="false">تغییر عادت و بازطراحی زندگی <span class="chip-count">۱</span></button></div>
   </div>
-  <p class="count muted" id="results-count" role="status" aria-live="polite">۱۷ مقاله</p>
+  <p class="count muted" id="results-count" role="status" aria-live="polite">نمایش ۱ تا ۶ از ۱۶ مقاله</p>
   <div class="grid" id="cards">
-<article class="card" data-category="یادداشت"
-  data-search="خوش آمدید؛ اینجا قرار است چه بخوانیم؟ این سایت خانه‌ی تازه‌ی نوشته‌های من است؛ جایی برای مقاله‌های کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی. در این یادداشت می‌گویم چرا اینجا را ساختم و قرار است چه چیزی بخوانید. معرفی یادداشت آموزش">
-  <a class="card-cover" href="articles/khosh-amadid/index.html">
-    <img src="articles/khosh-amadid/cover.svg" alt="تصویر کاور مقاله‌ی خوش آمدید؛ اینجا قرار است چه بخوانیم؟" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">یادداشت</span>
-    <span>۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="khosh-amadid"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/khosh-amadid/index.html">خوش آمدید؛ اینجا قرار است چه بخوانیم؟</a></h3>
-    <p>این سایت خانه‌ی تازه‌ی نوشته‌های من است؛ جایی برای مقاله‌های کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی. در این یادداشت می‌گویم چرا اینجا را ساختم و قرار است چه چیزی بخوانید.</p>
-    <div class="card-foot"><span>نویسنده: سید محمدرضا جلالی خیرآبادی</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/khosh-amadid/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر رفتار و روان‌شناسی"
-  data-search="چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید ترجمه کامل و روان فارسی مقاله Dan Koe درباره تغییر هویت، ۹ مرحله رشد ذهن، سایبرنتیک و پروتکل عملی یک‌روزه برای بازطراحی زندگی. دن کو تغییر زندگی هویت توسعه فردی برنامه‌ریزی">
-  <a class="card-cover" href="articles/fix-your-life-in-1-day/index.html">
-    <img src="articles/fix-your-life-in-1-day/cover.jpg" alt="تصویر کاور مقاله‌ی چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span><span class="chip featured-chip">⭐ برگزیده</span>
-    <span>۲۳ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="fix-your-life-in-1-day"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/fix-your-life-in-1-day/index.html">چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید</a></h3>
-    <p>ترجمه کامل و روان فارسی مقاله Dan Koe درباره تغییر هویت، ۹ مرحله رشد ذهن، سایبرنتیک و پروتکل عملی یک‌روزه برای بازطراحی زندگی.</p>
-    <div class="card-foot"><span>نویسنده: DAN KOE</span><span>۱۲ ژانویه ۲۰۲۶</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/fix-your-life-in-1-day/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تفکر و توسعه‌ی فردی"
-  data-search="تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها مقاله‌ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها تفکر اصول اولیه حل مسئله توسعه فردی یادگیری تصمیم‌گیری">
-  <a class="card-cover" href="articles/first-principles-thinking/index.html">
-    <img src="articles/first-principles-thinking/cover.svg" alt="تصویر کاور مقاله‌ی تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تفکر و توسعه‌ی فردی</span>
-    <span>۱۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="first-principles-thinking"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/first-principles-thinking/index.html">تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها</a></h3>
-    <p>مقاله‌ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها</p>
-    <div class="card-foot"><span>نویسنده: Mohreza</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/first-principles-thinking/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر رفتار و روان‌شناسی"
-  data-search="اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟ گزارشی مستند و دقیق درباره‌ی اهمال‌کاری به‌عنوان اطلاعات؛ هیجان، زمان، ترس و طراحی شروع، در ۲۷ بخش با نمودار و جدول اهمال‌کاری تنظیم هیجان کمال‌گرایی بهره‌وری روان‌شناسی توسعه فردی">
-  <a class="card-cover" href="articles/what-your-procrastination-is-telling-you/index.html">
-    <img src="articles/what-your-procrastination-is-telling-you/cover.svg" alt="تصویر کاور مقاله‌ی اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
-    <span>۴۱ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="what-your-procrastination-is-telling-you"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/what-your-procrastination-is-telling-you/index.html">اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟</a></h3>
-    <p>گزارشی مستند و دقیق درباره‌ی اهمال‌کاری به‌عنوان اطلاعات؛ هیجان، زمان، ترس و طراحی شروع، در ۲۷ بخش با نمودار و جدول</p>
-    <div class="card-foot"><span>نویسنده: charu</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/what-your-procrastination-is-telling-you/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر رفتار و روان‌شناسی"
-  data-search="مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید اگر مدام شروع می‌کنید و رها می‌کنید، مشکل اغلب انضباط نیست؛ پنج الگوی محافظت و برنامه‌ی ۱۴روزه‌ی بررسی و تغییر الگو انضباط خودناتوان‌سازی اجتناب اهمال‌کاری روان‌شناسی توسعه فردی">
-  <a class="card-cover" href="articles/you-dont-lack-discipline/index.html">
-    <img src="articles/you-dont-lack-discipline/cover.jpg" alt="تصویر کاور مقاله‌ی مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
-    <span>۳۲ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="you-dont-lack-discipline"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/you-dont-lack-discipline/index.html">مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید</a></h3>
-    <p>اگر مدام شروع می‌کنید و رها می‌کنید، مشکل اغلب انضباط نیست؛ پنج الگوی محافظت و برنامه‌ی ۱۴روزه‌ی بررسی و تغییر الگو</p>
-    <div class="card-foot"><span>نویسنده: Sam Smith</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/you-dont-lack-discipline/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="چگونه با تفکر سیستمی در زندگی برنده شوید مشکل‌های تکراری را با تلاش بیشتر حل نکنید؛ رویداد، الگو و ساختار را ببینید، انباره و جریان و حلقه‌ها را بشناسید و در نقطه‌ی اهرمی مداخله کنید. تفکر سیستمی برنامه‌ریزی عادت‌ها توسعه فردی حل مسئله">
-  <a class="card-cover" href="articles/systems-thinking-to-win-at-life/index.html">
-    <img src="articles/systems-thinking-to-win-at-life/cover.jpg" alt="تصویر کاور مقاله‌ی چگونه با تفکر سیستمی در زندگی برنده شوید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۱۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="systems-thinking-to-win-at-life"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/systems-thinking-to-win-at-life/index.html">چگونه با تفکر سیستمی در زندگی برنده شوید</a></h3>
-    <p>مشکل‌های تکراری را با تلاش بیشتر حل نکنید؛ رویداد، الگو و ساختار را ببینید، انباره و جریان و حلقه‌ها را بشناسید و در نقطه‌ی اهرمی مداخله کنید.</p>
-    <div class="card-foot"><span>نویسنده: Rrrrrrrrrrrr</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/systems-thinking-to-win-at-life/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است) زندگیِ قابل‌تحمل می‌تواند بی‌سروصدا به سال‌ها تکرار تبدیل شود؛ امشب ضدچشم‌اندازتان را بنویسید و در ۱۰ روز پایانی سال، روزی فقط یک اقدام انجام دهید تا با روندی پیوسته وارد ۲۰۲۷ شوید. ریست زندگی برنامه‌ریزی عادت‌ها توسعه فردی ضدچشم‌انداز">
-  <a class="card-cover" href="articles/reset-your-life-before-2027/index.html">
-    <img src="articles/reset-your-life-before-2027/cover.jpg" alt="تصویر کاور مقاله‌ی چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است)" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="reset-your-life-before-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/reset-your-life-before-2027/index.html">چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است)</a></h3>
-    <p>زندگیِ قابل‌تحمل می‌تواند بی‌سروصدا به سال‌ها تکرار تبدیل شود؛ امشب ضدچشم‌اندازتان را بنویسید و در ۱۰ روز پایانی سال، روزی فقط یک اقدام انجام دهید تا با روندی پیوسته وارد ۲۰۲۷ شوید.</p>
-    <div class="card-foot"><span>نویسنده: The 2027 guy</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/reset-your-life-before-2027/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید ده عادتی که کلافگی‌تان را هر شب تخلیه می‌کنند تا هیچ‌وقت به نقطه‌ی تغییر نرسید؛ از بی‌حس کردن ساعت ۹ شب تا اعلام برنامه‌ها، و برای هر کدام کاری مشخص برای همین هفته. تغییر زندگی عادت‌ها توسعه فردی ۲۰۲۷ کلافگی">
-  <a class="card-cover" href="articles/transform-your-life-in-2027/index.html">
-    <img src="articles/transform-your-life-in-2027/cover.jpg" alt="تصویر کاور مقاله‌ی چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۳۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="transform-your-life-in-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/transform-your-life-in-2027/index.html">چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید</a></h3>
-    <p>ده عادتی که کلافگی‌تان را هر شب تخلیه می‌کنند تا هیچ‌وقت به نقطه‌ی تغییر نرسید؛ از بی‌حس کردن ساعت ۹ شب تا اعلام برنامه‌ها، و برای هر کدام کاری مشخص برای همین هفته.</p>
-    <div class="card-foot"><span>نویسنده: Pascio</span><span>۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/transform-your-life-in-2027/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر مسیر و هویت"
-  data-search="من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید. دن کو دهه بیست سردرگمی هویت حالت جریان کارآفرینی">
-  <a class="card-cover" href="articles/lost-in-your-20s/index.html">
-    <img src="articles/lost-in-your-20s/images/img_01.jpg" alt="تصویر کاور مقاله‌ی من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر مسیر و هویت</span>
-    <span>۱۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="lost-in-your-20s"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/lost-in-your-20s/index.html">من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید</a></h3>
-    <p>چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید.</p>
-    <div class="card-foot"><span>نویسنده: DAN KOE</span><span>۱۳ دسامبر ۲۰۲۶</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/lost-in-your-20s/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="آموزش و روان‌شناسی شناختی"
-  data-search="چرا آموزش تفکر انتقادی این‌قدر دشوار است؟ دنیل ویلینگهام توضیح می‌دهد چرا تفکر انتقادی مهارت عمومی نیست؛ ساختار سطحی مسئله گمراه‌کننده است و بدون دانش حوزه‌ای و تمرین، راهبردهای فراشناختی به‌تنهایی کافی نیستند. تفکر انتقادی آموزش روان‌شناسی شناختی دانش حوزه‌ای فراشناخت">
-  <a class="card-cover" href="articles/critical-thinking-hard-to-teach/index.html">
-    <img src="articles/critical-thinking-hard-to-teach/cover.jpg" alt="تصویر کاور مقاله‌ی چرا آموزش تفکر انتقادی این‌قدر دشوار است؟" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">آموزش و روان‌شناسی شناختی</span>
-    <span>۴۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="critical-thinking-hard-to-teach"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/critical-thinking-hard-to-teach/index.html">چرا آموزش تفکر انتقادی این‌قدر دشوار است؟</a></h3>
-    <p>دنیل ویلینگهام توضیح می‌دهد چرا تفکر انتقادی مهارت عمومی نیست؛ ساختار سطحی مسئله گمراه‌کننده است و بدون دانش حوزه‌ای و تمرین، راهبردهای فراشناختی به‌تنهایی کافی نیستند.</p>
-    <div class="card-foot"><span>نویسنده: Daniel T. Willingham</span><span>۳ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/critical-thinking-hard-to-teach/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="چطور آن‌قدر خلاق شوید که انگار خلاف قانون است ایده‌هایتان گم نشده‌اند؛ زیر شرطی‌شدن، بهره‌وریِ همیشگی و ورودی بی‌پایان دفن شده‌اند. حوصله‌سررفتگی واقعی، پروتکل هفت‌روزه و یک پروژه‌ی معنادار آن‌ها را برمی‌گرداند. خلاقیت حوصله‌سررفتگی دوپامین توسعه فردی تمرکز">
-  <a class="card-cover" href="articles/become-so-creative-it-feels-illegal/index.html">
-    <img src="articles/become-so-creative-it-feels-illegal/cover.jpg" alt="تصویر کاور مقاله‌ی چطور آن‌قدر خلاق شوید که انگار خلاف قانون است" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۲۶ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="become-so-creative-it-feels-illegal"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/become-so-creative-it-feels-illegal/index.html">چطور آن‌قدر خلاق شوید که انگار خلاف قانون است</a></h3>
-    <p>ایده‌هایتان گم نشده‌اند؛ زیر شرطی‌شدن، بهره‌وریِ همیشگی و ورودی بی‌پایان دفن شده‌اند. حوصله‌سررفتگی واقعی، پروتکل هفت‌روزه و یک پروژه‌ی معنادار آن‌ها را برمی‌گرداند.</p>
-    <div class="card-foot"><span>نویسنده: Enisco</span><span>۳ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/become-so-creative-it-feels-illegal/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس) بیشتر آدم‌ها فقط وقتی کار می‌کنند دستمزد می‌گیرند؛ ثروت یعنی دارایی‌ای که وقتی خوابید هم درآمدزایی می‌کند. قاعده‌های ناوال راویکانت برای ۲۰۲۷، با یک پرامپت آماده و برنامه‌ی هفت‌روزه‌ی شروع. ناوال راویکانت هوش مصنوعی ثروت اهرم توسعه فردی ۲۰۲۷">
-  <a class="card-cover" href="articles/naval-get-rich-with-ai-2027/index.html">
-    <img src="articles/naval-get-rich-with-ai-2027/cover.jpg" alt="تصویر کاور مقاله‌ی ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس)" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۲۶ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="naval-get-rich-with-ai-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/naval-get-rich-with-ai-2027/index.html">ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس)</a></h3>
-    <p>بیشتر آدم‌ها فقط وقتی کار می‌کنند دستمزد می‌گیرند؛ ثروت یعنی دارایی‌ای که وقتی خوابید هم درآمدزایی می‌کند. قاعده‌های ناوال راویکانت برای ۲۰۲۷، با یک پرامپت آماده و برنامه‌ی هفت‌روزه‌ی شروع.</p>
-    <div class="card-foot"><span>نویسنده: Codard</span><span>۱۰ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/naval-get-rich-with-ai-2027/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم دن کو، که خودش را به‌شدت درون‌گرا می‌داند، توضیح می‌دهد چطور بدون اینفلوئنسر شدن برند شخصی بسازید: امضای فکری، درخت موضوعی، هفت زاویه‌ی نوشتن و روتین روزانه‌ی انتشار پست‌هایی که مردم واقعاً می‌خوانند. دن کو برند شخصی درون‌گرایی تولید محتوا نوشتن توسعه فردی">
-  <a class="card-cover" href="articles/personal-brand-as-introvert/index.html">
-    <img src="articles/personal-brand-as-introvert/cover.jpg" alt="تصویر کاور مقاله‌ی چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۳۲ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="personal-brand-as-introvert"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/personal-brand-as-introvert/index.html">چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم</a></h3>
-    <p>دن کو، که خودش را به‌شدت درون‌گرا می‌داند، توضیح می‌دهد چطور بدون اینفلوئنسر شدن برند شخصی بسازید: امضای فکری، درخت موضوعی، هفت زاویه‌ی نوشتن و روتین روزانه‌ی انتشار پست‌هایی که مردم واقعاً می‌خوانند.</p>
-    <div class="card-foot"><span>نویسنده: DAN KOE</span><span>۱۰ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/personal-brand-as-introvert/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر رفتار و روان‌شناسی"
-  data-search="روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع توان لی، که برای برندها بیش از ۴ میلیارد بازدید گرفته است، روان‌شناسی داستان‌سرایی در فناوری را توضیح می‌دهد: چرا مغز داستان را به یاد می‌آورد، چهار اشتباه مدیران عامل و هفت گام رونمایی محصول با داستان‌سرایی، از نفرین دانش تا آزمون دو ثانیه. توان لی داستان‌سرایی روان‌شناسی بازاریابی رونمایی محصول هوش مصنوعی">
-  <a class="card-cover" href="articles/psychology-addictive-tech-storytelling/index.html">
-    <img src="articles/psychology-addictive-tech-storytelling/cover.jpg" alt="تصویر کاور مقاله‌ی روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
-    <span>۲۰ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="psychology-addictive-tech-storytelling"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/psychology-addictive-tech-storytelling/index.html">روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع</a></h3>
-    <p>توان لی، که برای برندها بیش از ۴ میلیارد بازدید گرفته است، روان‌شناسی داستان‌سرایی در فناوری را توضیح می‌دهد: چرا مغز داستان را به یاد می‌آورد، چهار اشتباه مدیران عامل و هفت گام رونمایی محصول با داستان‌سرایی، از نفرین دانش تا آزمون دو ثانیه.</p>
-    <div class="card-foot"><span>نویسنده: Tuan Le</span><span>۱۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/psychology-addictive-tech-storytelling/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
-  data-search="برای موفق شدن باید وسواس داشته باشید کریگ پری می‌گوید مشکل بیشتر آدم‌ها کم‌کاری نیست؛ خودشان را آن‌قدر پخش کرده‌اند که هیچ‌چیز تمام نمی‌شود. وسواس یعنی منابع محدودتان را روی یک چیز بگذارید، تنها گره اصلی‌تان را پیدا کنید و هرچه گره اصلی نیست حذف یا پارک کنید. کریگ پری وسواس تمرکز گره اصلی نظریه محدودیت‌ها توسعه فردی">
-  <a class="card-cover" href="articles/obsessed-to-succeed/index.html">
-    <img src="articles/obsessed-to-succeed/cover.jpg" alt="تصویر کاور مقاله‌ی برای موفق شدن باید وسواس داشته باشید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
-    <span>۱۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="obsessed-to-succeed"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/obsessed-to-succeed/index.html">برای موفق شدن باید وسواس داشته باشید</a></h3>
-    <p>کریگ پری می‌گوید مشکل بیشتر آدم‌ها کم‌کاری نیست؛ خودشان را آن‌قدر پخش کرده‌اند که هیچ‌چیز تمام نمی‌شود. وسواس یعنی منابع محدودتان را روی یک چیز بگذارید، تنها گره اصلی‌تان را پیدا کنید و هرچه گره اصلی نیست حذف یا پارک کنید.</p>
-    <div class="card-foot"><span>نویسنده: Craig Perry</span><span>۱۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/obsessed-to-succeed/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="تغییر عادت و بازطراحی زندگی"
-  data-search="چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷. تغییر زندگی عادت‌ها توسعه فردی ۲۰۲۷ بازطراحی زندگی">
-  <a class="card-cover" href="articles/reset-your-life-in-2027/index.html">
-    <img src="articles/reset-your-life-in-2027/images/img_01.jpg" alt="تصویر کاور مقاله‌ی چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید" loading="lazy">
-  </a>
-  <div class="card-body">
-    <div class="card-meta"><span class="chip">تغییر عادت و بازطراحی زندگی</span>
-    <span>۱۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="reset-your-life-in-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
-    <h3><a href="articles/reset-your-life-in-2027/index.html">چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید</a></h3>
-    <p>چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷.</p>
-    <div class="card-foot"><span>نویسنده: Pascio</span><span>۱۱ دی ۱۴۰۵</span></div>
-    <span class="card-actions"><a class="read-more" href="articles/reset-your-life-in-2027/index.html">مطالعه‌ی مقاله ←</a></span>
-  </div>
-</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی"
+<article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="19" data-slug="profitable-personal-brand-without-influencer"
   data-search="بدون اینفلوئنسر شدن، برند شخصی پول‌ساز بساز؛ ۴ سؤال + ۷ زاویه + ۳ قدم hellboy ‏(@hellboy_code) توضیح می‌دهد چطور بدون اینفلوئنسر شدن برند شخصی پول‌ساز بسازید: چهار سؤال امضای فکری، درخت موضوعی، هفت زاویه‌ی نوشتن یک ایده، مسیر اعتماد از غریبه تا مشتری و سه قدم ساده برای شروع انتشار روزانه. hellboy برند شخصی درون‌گرایی تولید محتوا نوشتن توسعه فردی">
   <a class="card-cover" href="articles/profitable-personal-brand-without-influencer/index.html">
     <img src="articles/profitable-personal-brand-without-influencer/cover.jpg" alt="تصویر کاور مقاله‌ی بدون اینفلوئنسر شدن، برند شخصی پول‌ساز بساز؛ ۴ سؤال + ۷ زاویه + ۳ قدم" loading="lazy">
@@ -291,8 +89,204 @@
     <div class="card-foot"><span>نویسنده: hellboy</span><span>۱۱ دی ۱۴۰۵</span></div>
     <span class="card-actions"><a class="read-more" href="articles/profitable-personal-brand-without-influencer/index.html">مطالعه‌ی مقاله ←</a></span>
   </div>
+</article><article class="card" data-category="تغییر عادت و بازطراحی زندگی" data-order="18" data-slug="reset-your-life-in-2027"
+  data-search="چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷. تغییر زندگی عادت‌ها توسعه فردی ۲۰۲۷ بازطراحی زندگی">
+  <a class="card-cover" href="articles/reset-your-life-in-2027/index.html">
+    <img src="articles/reset-your-life-in-2027/images/img_01.jpg" alt="تصویر کاور مقاله‌ی چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تغییر عادت و بازطراحی زندگی</span>
+    <span>۱۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="reset-your-life-in-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/reset-your-life-in-2027/index.html">چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید</a></h3>
+    <p>چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷.</p>
+    <div class="card-foot"><span>نویسنده: Pascio</span><span>۱۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/reset-your-life-in-2027/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="17" data-slug="obsessed-to-succeed"
+  data-search="برای موفق شدن باید وسواس داشته باشید کریگ پری می‌گوید مشکل بیشتر آدم‌ها کم‌کاری نیست؛ خودشان را آن‌قدر پخش کرده‌اند که هیچ‌چیز تمام نمی‌شود. وسواس یعنی منابع محدودتان را روی یک چیز بگذارید، تنها گره اصلی‌تان را پیدا کنید و هرچه گره اصلی نیست حذف یا پارک کنید. کریگ پری وسواس تمرکز گره اصلی نظریه محدودیت‌ها توسعه فردی">
+  <a class="card-cover" href="articles/obsessed-to-succeed/index.html">
+    <img src="articles/obsessed-to-succeed/cover.jpg" alt="تصویر کاور مقاله‌ی برای موفق شدن باید وسواس داشته باشید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۱۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="obsessed-to-succeed"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/obsessed-to-succeed/index.html">برای موفق شدن باید وسواس داشته باشید</a></h3>
+    <p>کریگ پری می‌گوید مشکل بیشتر آدم‌ها کم‌کاری نیست؛ خودشان را آن‌قدر پخش کرده‌اند که هیچ‌چیز تمام نمی‌شود. وسواس یعنی منابع محدودتان را روی یک چیز بگذارید، تنها گره اصلی‌تان را پیدا کنید و هرچه گره اصلی نیست حذف یا پارک کنید.</p>
+    <div class="card-foot"><span>نویسنده: Craig Perry</span><span>۱۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/obsessed-to-succeed/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="تغییر رفتار و روان‌شناسی" data-order="16" data-slug="psychology-addictive-tech-storytelling"
+  data-search="روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع توان لی، که برای برندها بیش از ۴ میلیارد بازدید گرفته است، روان‌شناسی داستان‌سرایی در فناوری را توضیح می‌دهد: چرا مغز داستان را به یاد می‌آورد، چهار اشتباه مدیران عامل و هفت گام رونمایی محصول با داستان‌سرایی، از نفرین دانش تا آزمون دو ثانیه. توان لی داستان‌سرایی روان‌شناسی بازاریابی رونمایی محصول هوش مصنوعی">
+  <a class="card-cover" href="articles/psychology-addictive-tech-storytelling/index.html">
+    <img src="articles/psychology-addictive-tech-storytelling/cover.jpg" alt="تصویر کاور مقاله‌ی روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
+    <span>۲۰ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="psychology-addictive-tech-storytelling"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/psychology-addictive-tech-storytelling/index.html">روان‌شناسی داستان‌سرایی اعتیادآور در دنیای فناوری؛ یک مسترکلاس جامع</a></h3>
+    <p>توان لی، که برای برندها بیش از ۴ میلیارد بازدید گرفته است، روان‌شناسی داستان‌سرایی در فناوری را توضیح می‌دهد: چرا مغز داستان را به یاد می‌آورد، چهار اشتباه مدیران عامل و هفت گام رونمایی محصول با داستان‌سرایی، از نفرین دانش تا آزمون دو ثانیه.</p>
+    <div class="card-foot"><span>نویسنده: Tuan Le</span><span>۱۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/psychology-addictive-tech-storytelling/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="15" data-slug="personal-brand-as-introvert"
+  data-search="چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم دن کو، که خودش را به‌شدت درون‌گرا می‌داند، توضیح می‌دهد چطور بدون اینفلوئنسر شدن برند شخصی بسازید: امضای فکری، درخت موضوعی، هفت زاویه‌ی نوشتن و روتین روزانه‌ی انتشار پست‌هایی که مردم واقعاً می‌خوانند. دن کو برند شخصی درون‌گرایی تولید محتوا نوشتن توسعه فردی">
+  <a class="card-cover" href="articles/personal-brand-as-introvert/index.html">
+    <img src="articles/personal-brand-as-introvert/cover.jpg" alt="تصویر کاور مقاله‌ی چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۳۲ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="personal-brand-as-introvert"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/personal-brand-as-introvert/index.html">چطور به‌عنوان یک درون‌گرا برند شخصی بسازیم</a></h3>
+    <p>دن کو، که خودش را به‌شدت درون‌گرا می‌داند، توضیح می‌دهد چطور بدون اینفلوئنسر شدن برند شخصی بسازید: امضای فکری، درخت موضوعی، هفت زاویه‌ی نوشتن و روتین روزانه‌ی انتشار پست‌هایی که مردم واقعاً می‌خوانند.</p>
+    <div class="card-foot"><span>نویسنده: DAN KOE</span><span>۱۰ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/personal-brand-as-introvert/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="14" data-slug="naval-get-rich-with-ai-2027"
+  data-search="ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس) بیشتر آدم‌ها فقط وقتی کار می‌کنند دستمزد می‌گیرند؛ ثروت یعنی دارایی‌ای که وقتی خوابید هم درآمدزایی می‌کند. قاعده‌های ناوال راویکانت برای ۲۰۲۷، با یک پرامپت آماده و برنامه‌ی هفت‌روزه‌ی شروع. ناوال راویکانت هوش مصنوعی ثروت اهرم توسعه فردی ۲۰۲۷">
+  <a class="card-cover" href="articles/naval-get-rich-with-ai-2027/index.html">
+    <img src="articles/naval-get-rich-with-ai-2027/cover.jpg" alt="تصویر کاور مقاله‌ی ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس)" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۲۶ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="naval-get-rich-with-ai-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/naval-get-rich-with-ai-2027/index.html">ناوال راویکانت: چطور در ۲۰۲۷ با هوش مصنوعی ثروتمند شوید (بدون تکیه بر شانس)</a></h3>
+    <p>بیشتر آدم‌ها فقط وقتی کار می‌کنند دستمزد می‌گیرند؛ ثروت یعنی دارایی‌ای که وقتی خوابید هم درآمدزایی می‌کند. قاعده‌های ناوال راویکانت برای ۲۰۲۷، با یک پرامپت آماده و برنامه‌ی هفت‌روزه‌ی شروع.</p>
+    <div class="card-foot"><span>نویسنده: Codard</span><span>۱۰ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/naval-get-rich-with-ai-2027/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="13" data-slug="become-so-creative-it-feels-illegal"
+  data-search="چطور آن‌قدر خلاق شوید که انگار خلاف قانون است ایده‌هایتان گم نشده‌اند؛ زیر شرطی‌شدن، بهره‌وریِ همیشگی و ورودی بی‌پایان دفن شده‌اند. حوصله‌سررفتگی واقعی، پروتکل هفت‌روزه و یک پروژه‌ی معنادار آن‌ها را برمی‌گرداند. خلاقیت حوصله‌سررفتگی دوپامین توسعه فردی تمرکز">
+  <a class="card-cover" href="articles/become-so-creative-it-feels-illegal/index.html">
+    <img src="articles/become-so-creative-it-feels-illegal/cover.jpg" alt="تصویر کاور مقاله‌ی چطور آن‌قدر خلاق شوید که انگار خلاف قانون است" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۲۶ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="become-so-creative-it-feels-illegal"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/become-so-creative-it-feels-illegal/index.html">چطور آن‌قدر خلاق شوید که انگار خلاف قانون است</a></h3>
+    <p>ایده‌هایتان گم نشده‌اند؛ زیر شرطی‌شدن، بهره‌وریِ همیشگی و ورودی بی‌پایان دفن شده‌اند. حوصله‌سررفتگی واقعی، پروتکل هفت‌روزه و یک پروژه‌ی معنادار آن‌ها را برمی‌گرداند.</p>
+    <div class="card-foot"><span>نویسنده: Enisco</span><span>۳ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/become-so-creative-it-feels-illegal/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="آموزش و روان‌شناسی شناختی" data-order="12" data-slug="critical-thinking-hard-to-teach"
+  data-search="چرا آموزش تفکر انتقادی این‌قدر دشوار است؟ دنیل ویلینگهام توضیح می‌دهد چرا تفکر انتقادی مهارت عمومی نیست؛ ساختار سطحی مسئله گمراه‌کننده است و بدون دانش حوزه‌ای و تمرین، راهبردهای فراشناختی به‌تنهایی کافی نیستند. تفکر انتقادی آموزش روان‌شناسی شناختی دانش حوزه‌ای فراشناخت">
+  <a class="card-cover" href="articles/critical-thinking-hard-to-teach/index.html">
+    <img src="articles/critical-thinking-hard-to-teach/cover.jpg" alt="تصویر کاور مقاله‌ی چرا آموزش تفکر انتقادی این‌قدر دشوار است؟" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">آموزش و روان‌شناسی شناختی</span>
+    <span>۴۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="critical-thinking-hard-to-teach"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/critical-thinking-hard-to-teach/index.html">چرا آموزش تفکر انتقادی این‌قدر دشوار است؟</a></h3>
+    <p>دنیل ویلینگهام توضیح می‌دهد چرا تفکر انتقادی مهارت عمومی نیست؛ ساختار سطحی مسئله گمراه‌کننده است و بدون دانش حوزه‌ای و تمرین، راهبردهای فراشناختی به‌تنهایی کافی نیستند.</p>
+    <div class="card-foot"><span>نویسنده: Daniel T. Willingham</span><span>۳ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/critical-thinking-hard-to-teach/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="تغییر مسیر و هویت" data-order="11" data-slug="lost-in-your-20s"
+  data-search="من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید. دن کو دهه بیست سردرگمی هویت حالت جریان کارآفرینی">
+  <a class="card-cover" href="articles/lost-in-your-20s/index.html">
+    <img src="articles/lost-in-your-20s/images/img_01.jpg" alt="تصویر کاور مقاله‌ی من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تغییر مسیر و هویت</span>
+    <span>۱۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="lost-in-your-20s"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/lost-in-your-20s/index.html">من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید</a></h3>
+    <p>چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید.</p>
+    <div class="card-foot"><span>نویسنده: DAN KOE</span><span>۱۳ دسامبر ۲۰۲۶</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/lost-in-your-20s/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="10" data-slug="transform-your-life-in-2027"
+  data-search="چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید ده عادتی که کلافگی‌تان را هر شب تخلیه می‌کنند تا هیچ‌وقت به نقطه‌ی تغییر نرسید؛ از بی‌حس کردن ساعت ۹ شب تا اعلام برنامه‌ها، و برای هر کدام کاری مشخص برای همین هفته. تغییر زندگی عادت‌ها توسعه فردی ۲۰۲۷ کلافگی">
+  <a class="card-cover" href="articles/transform-your-life-in-2027/index.html">
+    <img src="articles/transform-your-life-in-2027/cover.jpg" alt="تصویر کاور مقاله‌ی چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۳۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="transform-your-life-in-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/transform-your-life-in-2027/index.html">چطور در ۲۰۲۷ زندگی‌تان را از این رو به آن رو کنید</a></h3>
+    <p>ده عادتی که کلافگی‌تان را هر شب تخلیه می‌کنند تا هیچ‌وقت به نقطه‌ی تغییر نرسید؛ از بی‌حس کردن ساعت ۹ شب تا اعلام برنامه‌ها، و برای هر کدام کاری مشخص برای همین هفته.</p>
+    <div class="card-foot"><span>نویسنده: Pascio</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/transform-your-life-in-2027/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="9" data-slug="reset-your-life-before-2027"
+  data-search="چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است) زندگیِ قابل‌تحمل می‌تواند بی‌سروصدا به سال‌ها تکرار تبدیل شود؛ امشب ضدچشم‌اندازتان را بنویسید و در ۱۰ روز پایانی سال، روزی فقط یک اقدام انجام دهید تا با روندی پیوسته وارد ۲۰۲۷ شوید. ریست زندگی برنامه‌ریزی عادت‌ها توسعه فردی ضدچشم‌انداز">
+  <a class="card-cover" href="articles/reset-your-life-before-2027/index.html">
+    <img src="articles/reset-your-life-before-2027/cover.jpg" alt="تصویر کاور مقاله‌ی چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است)" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۸ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="reset-your-life-before-2027"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/reset-your-life-before-2027/index.html">چطور پیش از ۲۰۲۷ زندگی‌تان را ریست کنید (۱۰ روز مانده است)</a></h3>
+    <p>زندگیِ قابل‌تحمل می‌تواند بی‌سروصدا به سال‌ها تکرار تبدیل شود؛ امشب ضدچشم‌اندازتان را بنویسید و در ۱۰ روز پایانی سال، روزی فقط یک اقدام انجام دهید تا با روندی پیوسته وارد ۲۰۲۷ شوید.</p>
+    <div class="card-foot"><span>نویسنده: The 2027 guy</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/reset-your-life-before-2027/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="برنامه‌ریزی و توسعه‌ی فردی" data-order="8" data-slug="systems-thinking-to-win-at-life"
+  data-search="چگونه با تفکر سیستمی در زندگی برنده شوید مشکل‌های تکراری را با تلاش بیشتر حل نکنید؛ رویداد، الگو و ساختار را ببینید، انباره و جریان و حلقه‌ها را بشناسید و در نقطه‌ی اهرمی مداخله کنید. تفکر سیستمی برنامه‌ریزی عادت‌ها توسعه فردی حل مسئله">
+  <a class="card-cover" href="articles/systems-thinking-to-win-at-life/index.html">
+    <img src="articles/systems-thinking-to-win-at-life/cover.jpg" alt="تصویر کاور مقاله‌ی چگونه با تفکر سیستمی در زندگی برنده شوید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">برنامه‌ریزی و توسعه‌ی فردی</span>
+    <span>۱۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="systems-thinking-to-win-at-life"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/systems-thinking-to-win-at-life/index.html">چگونه با تفکر سیستمی در زندگی برنده شوید</a></h3>
+    <p>مشکل‌های تکراری را با تلاش بیشتر حل نکنید؛ رویداد، الگو و ساختار را ببینید، انباره و جریان و حلقه‌ها را بشناسید و در نقطه‌ی اهرمی مداخله کنید.</p>
+    <div class="card-foot"><span>نویسنده: Rrrrrrrrrrrr</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/systems-thinking-to-win-at-life/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="تغییر رفتار و روان‌شناسی" data-order="7" data-slug="you-dont-lack-discipline"
+  data-search="مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید اگر مدام شروع می‌کنید و رها می‌کنید، مشکل اغلب انضباط نیست؛ پنج الگوی محافظت و برنامه‌ی ۱۴روزه‌ی بررسی و تغییر الگو انضباط خودناتوان‌سازی اجتناب اهمال‌کاری روان‌شناسی توسعه فردی">
+  <a class="card-cover" href="articles/you-dont-lack-discipline/index.html">
+    <img src="articles/you-dont-lack-discipline/cover.jpg" alt="تصویر کاور مقاله‌ی مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
+    <span>۳۲ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="you-dont-lack-discipline"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/you-dont-lack-discipline/index.html">مشکل شما کمبود انضباط نیست؛ دارید در برابر چیزی از خودتان محافظت می‌کنید</a></h3>
+    <p>اگر مدام شروع می‌کنید و رها می‌کنید، مشکل اغلب انضباط نیست؛ پنج الگوی محافظت و برنامه‌ی ۱۴روزه‌ی بررسی و تغییر الگو</p>
+    <div class="card-foot"><span>نویسنده: Sam Smith</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/you-dont-lack-discipline/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="تغییر رفتار و روان‌شناسی" data-order="6" data-slug="what-your-procrastination-is-telling-you"
+  data-search="اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟ گزارشی مستند و دقیق درباره‌ی اهمال‌کاری به‌عنوان اطلاعات؛ هیجان، زمان، ترس و طراحی شروع، در ۲۷ بخش با نمودار و جدول اهمال‌کاری تنظیم هیجان کمال‌گرایی بهره‌وری روان‌شناسی توسعه فردی">
+  <a class="card-cover" href="articles/what-your-procrastination-is-telling-you/index.html">
+    <img src="articles/what-your-procrastination-is-telling-you/cover.svg" alt="تصویر کاور مقاله‌ی اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تغییر رفتار و روان‌شناسی</span>
+    <span>۴۱ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="what-your-procrastination-is-telling-you"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/what-your-procrastination-is-telling-you/index.html">اهمال‌کاری‌تان چه چیزی می‌خواهد به شما بگوید؟</a></h3>
+    <p>گزارشی مستند و دقیق درباره‌ی اهمال‌کاری به‌عنوان اطلاعات؛ هیجان، زمان، ترس و طراحی شروع، در ۲۷ بخش با نمودار و جدول</p>
+    <div class="card-foot"><span>نویسنده: charu</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/what-your-procrastination-is-telling-you/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="تفکر و توسعه‌ی فردی" data-order="5" data-slug="first-principles-thinking"
+  data-search="تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها مقاله‌ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها تفکر اصول اولیه حل مسئله توسعه فردی یادگیری تصمیم‌گیری">
+  <a class="card-cover" href="articles/first-principles-thinking/index.html">
+    <img src="articles/first-principles-thinking/cover.svg" alt="تصویر کاور مقاله‌ی تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">تفکر و توسعه‌ی فردی</span>
+    <span>۱۷ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="first-principles-thinking"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/first-principles-thinking/index.html">تفکر اصول اولیه؛ از فرض‌ها تا پاسخ‌ها</a></h3>
+    <p>مقاله‌ای درباره‌ی تفکر اصول اولیه؛ شانزده گام از فرض‌ها تا پاسخ‌ها</p>
+    <div class="card-foot"><span>نویسنده: Mohreza</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/first-principles-thinking/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
+</article><article class="card" data-category="یادداشت" data-order="1" data-slug="khosh-amadid"
+  data-search="خوش آمدید؛ اینجا قرار است چه بخوانیم؟ این سایت خانه‌ی تازه‌ی نوشته‌های من است؛ جایی برای مقاله‌های کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی. در این یادداشت می‌گویم چرا اینجا را ساختم و قرار است چه چیزی بخوانید. معرفی یادداشت آموزش">
+  <a class="card-cover" href="articles/khosh-amadid/index.html">
+    <img src="articles/khosh-amadid/cover.svg" alt="تصویر کاور مقاله‌ی خوش آمدید؛ اینجا قرار است چه بخوانیم؟" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span class="chip">یادداشت</span>
+    <span>۵ دقیقه مطالعه</span><span class="article-counters" data-counter-slug="khosh-amadid"><span data-counter="views">👁 — بازدید</span><span data-counter="shares">↗ — اشتراک‌گذاری</span></span></div>
+    <h3><a href="articles/khosh-amadid/index.html">خوش آمدید؛ اینجا قرار است چه بخوانیم؟</a></h3>
+    <p>این سایت خانه‌ی تازه‌ی نوشته‌های من است؛ جایی برای مقاله‌های کاربردی درباره‌ی آموزش، هوش مصنوعی، برنامه‌ریزی و توسعه‌ی فردی. در این یادداشت می‌گویم چرا اینجا را ساختم و قرار است چه چیزی بخوانید.</p>
+    <div class="card-foot"><span>نویسنده: سید محمدرضا جلالی خیرآبادی</span><span>۱ دی ۱۴۰۵</span></div>
+    <span class="card-actions"><a class="read-more" href="articles/khosh-amadid/index.html">مطالعه‌ی مقاله ←</a></span>
+  </div>
 </article>
   </div>
+  <nav class="pagination" id="pagination" aria-label="صفحه‌بندی مقالات"><button type="button" class="page-btn page-prev" data-page-action="prev" disabled aria-disabled="true" aria-label="صفحه‌ی قبلی">→ قبلی</button><button type="button" class="page-btn active" aria-current="page" data-page="1" aria-label="صفحه‌ی ۱">۱</button><button type="button" class="page-btn" data-page="2" aria-label="صفحه‌ی ۲">۲</button><button type="button" class="page-btn" data-page="3" aria-label="صفحه‌ی ۳">۳</button><button type="button" class="page-btn page-next" data-page-action="next" aria-label="صفحه‌ی بعدی">بعدی ←</button></nav>
   <p id="no-results" class="muted center" hidden>مقاله‌ای با این جستجو پیدا نشد. <button id="no-results-reset" type="button">نمایش همه‌ی مقالات</button></p>
 </section>
 <section id="about" class="about-band" aria-label="درباره‌ی نویسنده">
@@ -315,6 +309,6 @@
     <p class="footer-credit muted">نوشته‌ها از سید محمدرضا جلالی خیرآبادی · منتشرشده روی GitHub Pages</p>
   </div>
 </footer>
-<script src="assets/app.js?v=20270101a"></script>
+<script src="assets/app.js?v=20270102a"></script>
 </body>
 </html>

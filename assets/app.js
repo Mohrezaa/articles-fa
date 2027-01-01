@@ -21,16 +21,24 @@
   });
 })();
 
-// جستجو و فیلتر دسته‌بندی در صفحه‌ی اصلی
+// جستجو، فیلتر دسته‌بندی، مرتب‌سازی و صفحه‌بندی در صفحه‌ی اصلی
+// مقاله‌ی برگزیده بخش جداگانه دارد و در این فهرست نیست؛ هر صفحه ۶ مقاله.
 (function () {
   var search = document.getElementById('search');
+  var grid = document.getElementById('cards');
   var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
-  if (!cards.length) return;
+  if (!grid || !cards.length) return;
   var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
   var noResults = document.getElementById('no-results');
-  var activeFilter = 'all';
+  var pagination = document.getElementById('pagination');
+  var sortSelect = document.getElementById('sort');
   var resetBtn = document.getElementById('filter-reset');
   var countEl = document.getElementById('results-count');
+  var PAGE_SIZE = 6;
+  var activeFilter = 'all';
+  var sortMode = 'newest';
+  var currentPage = 1;
+  cards.forEach(function (card, i) { card.dataset.index = String(i); });
   function faNum(n) {
     try { return Number(n).toLocaleString('fa-IR'); }
     catch (e) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
@@ -41,24 +49,74 @@
       .replace(/[ً-ٰٟ]/g, '').replace(/‌/g, ' ')
       .toLowerCase();
   }
+  function orderValue(card) {
+    var n = parseInt(card.dataset.order, 10);
+    return isNaN(n) ? 99 : n;
+  }
+  function sortedCards() {
+    return cards.slice().sort(function (a, b) {
+      var d = orderValue(a) - orderValue(b);
+      if (d) return sortMode === 'oldest' ? d : -d;
+      return Number(a.dataset.index) - Number(b.dataset.index);
+    });
+  }
+  function renderPagination(totalPages) {
+    if (!pagination) return;
+    if (totalPages <= 1) {
+      pagination.hidden = true;
+      pagination.innerHTML = '';
+      return;
+    }
+    pagination.hidden = false;
+    var html = '<button type="button" class="page-btn page-prev" data-page-action="prev"' +
+      (currentPage === 1 ? ' disabled aria-disabled="true"' : '') +
+      ' aria-label="صفحه‌ی قبلی">→ قبلی</button>';
+    for (var page = 1; page <= totalPages; page++) {
+      html += '<button type="button" class="page-btn' + (page === currentPage ? ' active' : '') +
+        '" data-page="' + page + '"' +
+        (page === currentPage ? ' aria-current="page"' : '') +
+        ' aria-label="صفحه‌ی ' + faNum(page) + '">' + faNum(page) + '</button>';
+    }
+    html += '<button type="button" class="page-btn page-next" data-page-action="next"' +
+      (currentPage === totalPages ? ' disabled aria-disabled="true"' : '') +
+      ' aria-label="صفحه‌ی بعدی">بعدی ←</button>';
+    pagination.innerHTML = html;
+  }
   function apply() {
     var q = norm(search ? search.value.trim() : '');
-    var visible = 0;
-    cards.forEach(function (card) {
+    var ordered = sortedCards();
+    ordered.forEach(function (card) { grid.appendChild(card); });
+    var matched = ordered.filter(function (card) {
       var okCat = activeFilter === 'all' || card.dataset.category === activeFilter;
       var okQ = !q || norm(card.dataset.search).indexOf(q) !== -1;
-      var show = okCat && okQ;
-      card.style.display = show ? '' : 'none';
-      if (show) visible++;
+      return okCat && okQ;
     });
-    if (noResults) noResults.hidden = visible !== 0;
-    if (countEl) countEl.textContent = faNum(visible) + ' مقاله';
-    var dirty = (search && search.value.trim()) || activeFilter !== 'all';
+    var total = matched.length;
+    var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+    var start = (currentPage - 1) * PAGE_SIZE;
+    var pageCards = matched.slice(start, start + PAGE_SIZE);
+    cards.forEach(function (card) {
+      card.style.display = pageCards.indexOf(card) !== -1 ? '' : 'none';
+    });
+    if (noResults) noResults.hidden = total !== 0;
+    if (countEl) {
+      countEl.textContent = total
+        ? 'نمایش ' + faNum(start + 1) + ' تا ' + faNum(start + pageCards.length) +
+          ' از ' + faNum(total) + ' مقاله'
+        : faNum(0) + ' مقاله';
+    }
+    renderPagination(totalPages);
+    var dirty = (search && search.value.trim()) || activeFilter !== 'all' || sortMode !== 'newest';
     if (resetBtn) resetBtn.hidden = !dirty;
   }
   function resetAll() {
     if (search) search.value = '';
     activeFilter = 'all';
+    sortMode = 'newest';
+    if (sortSelect) sortSelect.value = 'newest';
+    currentPage = 1;
     chips.forEach(function (c) {
       var on = c.dataset.filter === 'all';
       c.classList.toggle('active', on);
@@ -69,8 +127,12 @@
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
   var noResultsReset = document.getElementById('no-results-reset');
   if (noResultsReset) noResultsReset.addEventListener('click', resetAll);
-  if (search) search.addEventListener('input', apply);
-  apply();
+  if (search) search.addEventListener('input', function () { currentPage = 1; apply(); });
+  if (sortSelect) sortSelect.addEventListener('change', function () {
+    sortMode = sortSelect.value === 'oldest' ? 'oldest' : 'newest';
+    currentPage = 1;
+    apply();
+  });
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       chips.forEach(function (c) {
@@ -80,9 +142,33 @@
       chip.classList.add('active');
       chip.setAttribute('aria-pressed', 'true');
       activeFilter = chip.dataset.filter;
+      currentPage = 1;
       apply();
     });
   });
+  if (pagination) pagination.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn || btn.disabled || !pagination.contains(btn)) return;
+    var target = currentPage;
+    if (btn.dataset.page) target = parseInt(btn.dataset.page, 10);
+    else if (btn.dataset.pageAction === 'prev') target = currentPage - 1;
+    else if (btn.dataset.pageAction === 'next') target = currentPage + 1;
+    if (!target || target === currentPage) return;
+    var action = btn.dataset.pageAction || '';
+    currentPage = target;
+    apply();
+    var section = document.getElementById('articles');
+    if (section) section.scrollIntoView({ block: 'start' });
+    var selector = action
+      ? '[data-page-action="' + action + '"]'
+      : '[data-page="' + currentPage + '"]';
+    var nextBtn = pagination.querySelector(selector);
+    if (nextBtn && nextBtn.disabled) {
+      nextBtn = pagination.querySelector('[data-page="' + currentPage + '"]');
+    }
+    if (nextBtn) nextBtn.focus({ preventScroll: true });
+  });
+  apply();
 })();
 
 // نوار پیشرفت مطالعه + کپی لینک در صفحه‌ی مقاله
